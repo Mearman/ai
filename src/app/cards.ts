@@ -10,6 +10,7 @@ import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, placeCardPin, showsCardPins } from "./cardpin.ts";
+import { placePinMark } from "./pinning.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
@@ -298,6 +299,7 @@ export function infoOff(n: NodeView): void {
     n.artBg.style.opacity = "";
     n.stripGroup.style.opacity = "";
     n.titleEl.style.opacity = "";
+    if (n.pinMark !== undefined) n.pinMark.style.opacity = "";
     n.stripGroup.setAttribute("clip-path", "url(#cardclip)");
     n.titleEl.setAttribute("clip-path", "url(#cardclip)");
     n.stripBg.setAttribute("x", "0");
@@ -668,6 +670,8 @@ function growFocus(frame: TitleFrame, n: NodeView, strip: StripGeometry): void {
   n.titleEl.setAttribute("y", String(bb - sh / 2 + TITLE_BASELINE_FACTOR * fs + (hy + TITLE_BASELINE_FACTOR * tfs - (bb - sh / 2 + TITLE_BASELINE_FACTOR * fs)) * qt));
   n.stripGroup.style.opacity = String(bo);
   n.titleEl.style.opacity = "1";
+  /* the corner marker belongs to the card on the map: it fades as the card grows to fill the window */
+  if (n.pinMark !== undefined) n.pinMark.style.opacity = String(1 - ip);
   /* the pin button rides at the right end of the bar and dissolves with it; the maximised layout has its own beside the heading */
   placeCardPin(ctx, n, pinSize === 0 || bo <= 0 ? null : { x: L(visR, lx + vw) - pad - pinSize / 2, y: bb - sh / 2, opacity: bo });
   const headingPinLive = tp > HEADING_PIN_LIVE;
@@ -713,11 +717,13 @@ function stickTitle(frame: TitleFrame, n: NodeView): void {
       n.stuck = false;
       stripBlank(n);
       placeCardPin(ctx, n, null);
+      placePinMark(n, k);
     }
 
     return;
   }
   n.stuck = true;
+  placePinMark(n, k);
   const strip = placeStrip(ctx, n, r);
   if (n === focus) growFocus(frame, n, strip);
 }
