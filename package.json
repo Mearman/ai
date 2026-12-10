@@ -1,5 +1,8 @@
 {
   "name": "ai",
+  "dependencies": {
+    "@vanilla-extract/dynamic": "2.1.5"
+  },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
@@ -36,8 +39,5 @@
     "test:search": "SEARCH_TESTS=1 vitest run test/search.test.ts",
     "typecheck": "tsc"
   },
-  "type": "module",
-  "dependencies": {
-    "@vanilla-extract/dynamic": "2.1.5"
-  }
+  "type": "module"
 }
