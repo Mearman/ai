@@ -26,9 +26,9 @@ export function renderVisual(id: string): string {
     inner = null;
     console.warn("visual failed:", id, e);
   }
-  if (inner == null) inner = R(120, 50, 80, 56, { f: "card", s: "mut", sw: 2, rx: 8, dash: "6 4" }) + T(160, 82, "?", { fs: 28, f: "mut", keep: true });
+  if (inner == null) inner = R({ x: 120, y: 50, w: 80, h: 56 }, { f: "card", s: "mut", sw: 2, rx: 8, dash: "6 4" }) + T(160, 82, "?", { fs: 28, f: "mut", keep: true });
 
-  return R(0, 0, 320, 180, { f: "bg" }) + inner;
+  return R({ x: 0, y: 0, w: 320, h: 180 }, { f: "bg" }) + inner;
 }
 
 /** The caption explaining a concept's visual, or an empty string when it has none. */
@@ -36,4 +36,3 @@ export function caption(id: string): string {
   return VIS[id]?.cap || "";
 }
 
-export { detailLayer, detailVisible, visualRoot, visualVars } from "./visuals.css";

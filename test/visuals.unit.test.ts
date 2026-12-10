@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import original from "./visuals-original.json";
-import { caption, detailLayer, detailVisible, renderVisual, visualIds, visualRoot } from "../src/visuals/index";
-import { fillClass, strokeClass, tokens } from "../src/visuals/visuals.css";
+import { caption, renderVisual, visualIds } from "../src/visuals/render";
+import { detailLayer, detailVisible, fillClass, strokeClass, tokens, visualRoot } from "../src/visuals/visuals.css";
 
 // Maps each generated class name back to the literal the original markup used.
 const literals = new Map<string, string>([
