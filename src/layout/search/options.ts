@@ -22,11 +22,19 @@ export interface ResolvedSearchOptions {
   readonly rows: Readonly<Record<string, number>>;
 }
 
+/** Pixels of edge length that one crossing is worth in the shipped layout. */
+const DEFAULT_LAMBDA = 114;
+/** Iterations of the slot annealing that computed the shipped layout. */
+const DEFAULT_ANNEAL = 60000;
+/** Seed of the annealing that computed the shipped layout. */
+const DEFAULT_SEED = 99;
+
+/** The search settings with the shipped layout's value for every one that is left out. */
 export function resolveSearchOptions(options: SearchOptions): ResolvedSearchOptions {
   return {
-    lambda: options.lambda || 114,
-    anneal: options.anneal || 60000,
-    seed: options.seed || 99,
+    lambda: options.lambda ?? DEFAULT_LAMBDA,
+    anneal: options.anneal ?? DEFAULT_ANNEAL,
+    seed: options.seed ?? DEFAULT_SEED,
     freeRows: options.freeRows === true,
     rows: options.rows ?? optimisedRows,
   };

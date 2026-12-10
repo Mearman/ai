@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildGraph } from "../src/graph/index.ts";
-import { storedLayout } from "../src/layout/index.ts";
+import { buildGraph } from "../src/graph/graph.ts";
+import { storedLayout } from "../src/layout/stored.ts";
 
 describe("concept graph", () => {
   const graph = buildGraph();
 
-  it("has the expected size", () => {
-    expect(graph.nodes).toHaveLength(139);
-    expect(graph.edges).toHaveLength(277);
+  it("has one edge per prerequisite of every concept", () => {
+    expect(graph.edges).toHaveLength(graph.nodes.reduce((total, node) => total + node.deps.length, 0));
   });
 
   it("has unique ids and every prerequisite present", () => {

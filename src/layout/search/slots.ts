@@ -1,17 +1,49 @@
 import { categoryKeys } from "../../data/categories.ts";
-import { compareStrings } from "../../graph/index.ts";
-import type { Graph } from "../../graph/index.ts";
+import { compareStrings } from "../../graph/compare.ts";
+import type { Graph, GraphNode } from "../../graph/graph.ts";
 import { at } from "../at.ts";
 import { LEVELH, SLOTW } from "../constants.ts";
-import type { Placed } from "../types.ts";
+import { orient } from "../geometry.ts";
+import type { Placed, Point } from "../types.ts";
+import { createRandom, temperature } from "./annealing.ts";
 import type { ResolvedSearchOptions } from "./options.ts";
 
-export interface SearchNode extends Placed {
+/** A card during the slot search: its place in the layout plus the scratch state of the ordering sweeps. */
+export class SearchNode implements Placed {
+  readonly node: GraphNode;
+
+  col: number;
+
+  s: number;
+
+  x = 0;
+
+  y = 0;
+
   /** Position within its row, centred on zero, used by the ordering sweeps. */
-  yc: number;
+  yc = 0;
+
   /** Barycentre or median of the neighbours' positions. */
-  bc: number;
-  inc: SearchEdge[];
+  bc = 0;
+
+  inc: SearchEdge[] = [];
+
+  constructor(node: GraphNode, col: number) {
+    this.node = node;
+    this.col = col;
+    this.s = 0;
+  }
+
+  /** Moves the card to slot `s` of its row. */
+  setSlot(s: number): void {
+    this.s = s;
+  }
+
+  /** Moves the card to slot `s` of row `col`. */
+  setPosition(col: number, s: number): void {
+    this.col = col;
+    this.s = s;
+  }
 }
 
 export interface SearchEdge {
@@ -33,10 +65,20 @@ export interface SlotMetrics {
 const CROSS = 1;
 const HIT = 2;
 const THR = 0.52;
-
-function orient(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
-  return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-}
+/** Half a row: an edge leaves the lower half of its source row and enters the upper half of its target row. */
+const HALF_ROW = 0.5;
+/** Empty slots a row has beyond the number of cards in the fullest row. */
+const SPARE_SLOTS = 3;
+/** Sweeps of the starting order of the rows. */
+const ORDER_SWEEPS = 14;
+/** Passes of the greedy refinement before it stops. */
+const MAX_OPTIMISE_PASSES = 60;
+/** A move must lower the cost by more than this to count as a gain. */
+const MIN_GAIN = -1e-9;
+/** Temperature at the start and the end of the slot annealing, in cost units. */
+const SLOT_TEMPERATURE = { start: 4, end: 0.02 } as const;
+/** Chance that an annealing step changes a card's row instead of its slot, when rows are free. */
+const ROW_CHANGE_ODDS = 0.35;
 
 function cross(e: SearchEdge, f: SearchEdge): number {
   const a1 = e.a;
@@ -44,37 +86,39 @@ function cross(e: SearchEdge, f: SearchEdge): number {
   const a2 = f.a;
   const b2 = f.b;
   if (a1 === a2 || b1 === b2 || a1 === b2 || b1 === a2) return 0;
-  if (b1.col < a2.col + 0.5 || b2.col < a1.col + 0.5) return 0;
-  const x1 = a1.s;
-  const y1 = a1.col + 0.5;
-  const x2 = b1.s;
-  const y2 = b1.col;
-  const x3 = a2.s;
-  const y3 = a2.col + 0.5;
-  const x4 = b2.s;
-  const y4 = b2.col;
-  const d1 = orient(x3, y3, x4, y4, x1, y1);
-  const d2 = orient(x3, y3, x4, y4, x2, y2);
+  if (b1.col < a2.col + HALF_ROW || b2.col < a1.col + HALF_ROW) return 0;
+  const p1: Point = [a1.s, a1.col + HALF_ROW];
+  const p2: Point = [b1.s, b1.col];
+  const p3: Point = [a2.s, a2.col + HALF_ROW];
+  const p4: Point = [b2.s, b2.col];
+  const d1 = orient(p3, p4, p1);
+  const d2 = orient(p3, p4, p2);
   if (d1 * d2 >= 0) return 0;
-  const d3 = orient(x1, y1, x2, y2, x3, y3);
-  const d4 = orient(x1, y1, x2, y2, x4, y4);
+  const d3 = orient(p1, p2, p3);
+  const d4 = orient(p1, p2, p4);
 
   return d3 * d4 < 0 ? 1 : 0;
 }
 
 /** Whether `n` lies in a row strictly between e's endpoints and in the way of the straight edge. */
 function hit(e: SearchEdge, n: SearchNode): number {
-  const y1 = e.a.col + 0.5;
+  const y1 = e.a.col + HALF_ROW;
   const y2 = e.b.col;
   const x1 = e.a.s;
   const x2 = e.b.s;
   const k = (x2 - x1) / (y2 - y1);
   const xt = x1 + k * (n.col - y1);
-  const xb = x1 + k * (n.col + 0.5 - y1);
+  const xb = x1 + k * (n.col + HALF_ROW - y1);
   const lo = xt < xb ? xt : xb;
   const hi = xt < xb ? xb : xt;
 
   return hi > n.s - THR && lo < n.s + THR ? 1 : 0;
+}
+
+/** Where a card goes: a row and a slot within it. */
+interface Spot {
+  readonly row: number;
+  readonly slot: number;
 }
 
 /**
@@ -114,7 +158,7 @@ export class SlotSearch {
     for (let i = 0; i < this.nc; i++) this.cols.push([]);
     for (const n of nodes) at(this.cols, n.col).push(n);
     const maxRows = Math.max(...this.cols.map((c) => c.length));
-    this.nslot = maxRows + 3;
+    this.nslot = maxRows + SPARE_SLOTS;
     this.len = SLOTW / options.lambda;
     this.vlen = LEVELH / options.lambda;
     this.edges = graph.edges.map((e, i) => ({ i, a: this.lookup(e.from), b: this.lookup(e.to), mark: 0 }));
@@ -134,11 +178,8 @@ export class SlotSearch {
 
   /** Starting order of each row: deterministic barycentre or median sweeps. */
   orderRows(useMedian: boolean): void {
-    const catIdx: readonly string[] = categoryKeys;
     const setY = (c: readonly SearchNode[]): void => {
-      c.forEach((n, i) => {
-        n.yc = i - (c.length - 1) / 2;
-      });
+      for (const [i, n] of c.entries()) n.yc = i - (c.length - 1) / 2;
     };
     const agg = (v: readonly number[]): number | null => {
       if (v.length === 0) return null;
@@ -152,7 +193,7 @@ export class SlotSearch {
       const c = at(this.cols, index);
       for (const n of c) {
         const a = agg((useKids ? n.node.kids : n.node.deps).map((id) => this.lookup(id).yc));
-        n.bc = a === null ? n.yc : a;
+        n.bc = a ?? n.yc;
       }
       c.sort((a, b) => a.bc - b.bc || compareStrings(a.node.label, b.node.label));
       setY(c);
@@ -160,11 +201,12 @@ export class SlotSearch {
     for (const c of this.cols) {
       c.sort(
         (a, b) =>
-          catIdx.indexOf(a.node.area) - catIdx.indexOf(b.node.area) || compareStrings(a.node.label, b.node.label),
+          categoryKeys.indexOf(a.node.area) - categoryKeys.indexOf(b.node.area) ||
+          compareStrings(a.node.label, b.node.label),
       );
       setY(c);
     }
-    for (let it = 0; it < 14; it++) {
+    for (let it = 0; it < ORDER_SWEEPS; it++) {
       for (let ci = 1; ci < this.nc; ci++) sweep(ci, false);
       for (let cj = this.nc - 2; cj >= 0; cj--) sweep(cj, true);
     }
@@ -216,7 +258,7 @@ export class SlotSearch {
       for (let r = ei.a.col + 1; r < ei.b.col; r++) for (const k of at(this.cols, r)) h += hit(ei, k);
     }
     let plen = 0;
-    for (const e of E) plen += Math.hypot((e.a.s - e.b.s) * SLOTW, (e.b.col - e.a.col - 0.5) * LEVELH);
+    for (const e of E) plen += Math.hypot((e.a.s - e.b.s) * SLOTW, (e.b.col - e.a.col - HALF_ROW) * LEVELH);
 
     return {
       crossings: c,
@@ -235,10 +277,10 @@ export class SlotSearch {
       for (let s = 0; s < this.nslot; s++) row.push(null);
       const members = at(this.cols, r);
       const off = Math.floor((this.nslot - members.length) / 2);
-      members.forEach((n, i) => {
+      for (const [i, n] of members.entries()) {
         n.s = off + i;
         row[off + i] = n;
-      });
+      }
       this.occ.push(row);
     }
   }
@@ -249,9 +291,9 @@ export class SlotSearch {
     const m = row[t] ?? null;
     const s0 = n.s;
     row[t] = n;
-    n.s = t;
+    n.setSlot(t);
     row[s0] = m;
-    if (m) m.s = s0;
+    if (m) m.setSlot(s0);
   }
 
   private rebuild(): void {
@@ -274,11 +316,11 @@ export class SlotSearch {
   }
 
   restore(sn: readonly (readonly [number, number])[]): void {
-    this.nodes.forEach((n, i) => {
+    for (const [i, n] of this.nodes.entries()) {
       const entry = at(sn, i);
       n.col = entry[0];
       n.s = entry[1];
-    });
+    }
     this.rebuild();
   }
 
@@ -302,101 +344,16 @@ export class SlotSearch {
     const a = at(this.cols, n.col);
     a.splice(a.indexOf(n), 1);
     at(this.occ, n.col)[n.s] = null;
-    n.col = r;
-    n.s = t;
+    n.setPosition(r, t);
     at(this.occ, r)[t] = n;
     at(this.cols, r).push(n);
   }
 
-  /** Greedy refinement: every card tries every slot of its row, and every row it may take when rows are free. */
-  optimise(): void {
-    for (let pass = 0; pass < 60; pass++) {
-      let improved = false;
-      for (let r = 0; r < this.nc; r++) {
-        const list = at(this.cols, r).slice();
-        for (const n of list) {
-          let best = -1;
-          let bestD = -1e-9;
-          for (let t = 0; t < this.nslot; t++) {
-            if (t === n.s) continue;
-            const m = at(this.occ, r)[t] ?? null;
-            const M = m ? [n, m] : [n];
-            const s0 = n.s;
-            const before = this.localCost(M);
-            this.place(n, t);
-            const d = this.localCost(M) - before;
-            this.place(n, s0);
-            if (d < bestD) {
-              bestD = d;
-              best = t;
-            }
-          }
-          if (best >= 0) {
-            this.place(n, best);
-            improved = true;
-          }
-        }
-      }
-      if (this.options.freeRows) {
-        /* rows are not given either: each card tries every row it may take, in every free slot */
-        for (const n of this.nodes) {
-          const rg = this.rowRange(n);
-          const c0 = n.col;
-          const s0 = n.s;
-          let bestR = -1;
-          let bestT = -1;
-          let bestD = -1e-9;
-          for (let rr = rg[0]; rr <= rg[1]; rr++) {
-            if (rr === c0) continue;
-            for (let t = 0; t < this.nslot; t++) {
-              if (at(this.occ, rr)[t]) continue;
-              const before = this.localCost([n]);
-              this.moveTo(n, rr, t);
-              const d = this.localCost([n]) - before;
-              this.moveTo(n, c0, s0);
-              if (d < bestD) {
-                bestD = d;
-                bestR = rr;
-                bestT = t;
-              }
-            }
-          }
-          if (bestR >= 0) {
-            this.moveTo(n, bestR, bestT);
-            improved = true;
-          }
-        }
-      }
-      if (!improved) break;
-    }
-  }
-
-  /** Simulated annealing with a fixed-seed pseudo-random generator, so the result is reproducible. */
-  anneal(iters: number): void {
-    let seed = this.options.seed;
-    const rnd = (): number => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-
-      return seed / 4294967296;
-    };
-    for (let it = 0; it < iters; it++) {
-      const T = 4 * Math.pow(0.02 / 4, it / iters);
-      const n = at(this.nodes, Math.floor(rnd() * this.nodes.length));
-      const t = Math.floor(rnd() * this.nslot);
-      if (this.options.freeRows && rnd() < 0.35) {
-        /* a change of row: to any row between the card's prerequisites and dependants */
-        const rg = this.rowRange(n);
-        if (rg[1] <= rg[0]) continue;
-        const rr = rg[0] + Math.floor(rnd() * (rg[1] - rg[0] + 1));
-        if (rr === n.col || at(this.occ, rr)[t]) continue;
-        const c0 = n.col;
-        const s00 = n.s;
-        const b0 = this.localCost([n]);
-        this.moveTo(n, rr, t);
-        const d0 = this.localCost([n]) - b0;
-        if (d0 > 0 && rnd() >= Math.exp(-d0 / T)) this.moveTo(n, c0, s00);
-        continue;
-      }
+  /** The slot of its row that lowers the cost most when `n` swaps into it, or -1 when none does. */
+  private bestSlot(n: SearchNode): number {
+    let best = -1;
+    let bestD = MIN_GAIN;
+    for (let t = 0; t < this.nslot; t++) {
       if (t === n.s) continue;
       const m = at(this.occ, n.col)[t] ?? null;
       const M = m ? [n, m] : [n];
@@ -404,7 +361,119 @@ export class SlotSearch {
       const before = this.localCost(M);
       this.place(n, t);
       const d = this.localCost(M) - before;
-      if (d > 0 && rnd() >= Math.exp(-d / T)) this.place(n, s0);
+      this.place(n, s0);
+      if (d < bestD) {
+        bestD = d;
+        best = t;
+      }
+    }
+
+    return best;
+  }
+
+  /** The free spot in another row `n` may take that lowers the cost most, if any does. */
+  private bestRowMove(n: SearchNode): Spot | undefined {
+    const rg = this.rowRange(n);
+    const c0 = n.col;
+    const s0 = n.s;
+    let best: Spot | undefined;
+    let bestD = MIN_GAIN;
+    for (let rr = rg[0]; rr <= rg[1]; rr++) {
+      if (rr === c0) continue;
+      for (let t = 0; t < this.nslot; t++) {
+        if (at(this.occ, rr)[t]) continue;
+        const before = this.localCost([n]);
+        this.moveTo(n, rr, t);
+        const d = this.localCost([n]) - before;
+        this.moveTo(n, c0, s0);
+        if (d < bestD) {
+          bestD = d;
+          best = { row: rr, slot: t };
+        }
+      }
+    }
+
+    return best;
+  }
+
+  /** Every card tries every slot of its row; whether any card moved. */
+  private improveSlots(): boolean {
+    let improved = false;
+    for (let r = 0; r < this.nc; r++) {
+      for (const n of at(this.cols, r).slice()) {
+        const best = this.bestSlot(n);
+        if (best >= 0) {
+          this.place(n, best);
+          improved = true;
+        }
+      }
+    }
+
+    return improved;
+  }
+
+  /** Rows are not given either: each card tries every row it may take, in every free slot; whether any card moved. */
+  private improveRows(): boolean {
+    let improved = false;
+    for (const n of this.nodes) {
+      const best = this.bestRowMove(n);
+      if (best !== undefined) {
+        this.moveTo(n, best.row, best.slot);
+        improved = true;
+      }
+    }
+
+    return improved;
+  }
+
+  /** Greedy refinement: every card tries every slot of its row, and every row it may take when rows are free. */
+  optimise(): void {
+    for (let pass = 0; pass < MAX_OPTIMISE_PASSES; pass++) {
+      const slotsImproved = this.improveSlots();
+      const rowsImproved = this.options.freeRows && this.improveRows();
+      if (!slotsImproved && !rowsImproved) break;
+    }
+  }
+
+  /** One annealing step that moves `n` to another row, in slot `t`, and keeps the move by the Metropolis rule. */
+  private annealRowChange(n: SearchNode, t: number, T: number, rnd: () => number): void {
+    /* a change of row: to any row between the card's prerequisites and dependants */
+    const rg = this.rowRange(n);
+    if (rg[1] <= rg[0]) return;
+    const rr = rg[0] + Math.floor(rnd() * (rg[1] - rg[0] + 1));
+    if (rr === n.col || at(this.occ, rr)[t]) return;
+    const c0 = n.col;
+    const s00 = n.s;
+    const b0 = this.localCost([n]);
+    this.moveTo(n, rr, t);
+    const d0 = this.localCost([n]) - b0;
+    if (d0 > 0 && rnd() >= Math.exp(-d0 / T)) this.moveTo(n, c0, s00);
+  }
+
+  /** One annealing step that swaps `n` into slot `t` of its row, kept by the Metropolis rule. */
+  private annealSlotSwap(n: SearchNode, t: number, T: number, rnd: () => number): void {
+    const m = at(this.occ, n.col)[t] ?? null;
+    const M = m ? [n, m] : [n];
+    const s0 = n.s;
+    const before = this.localCost(M);
+    this.place(n, t);
+    const d = this.localCost(M) - before;
+    if (d > 0 && rnd() >= Math.exp(-d / T)) this.place(n, s0);
+  }
+
+  /** Simulated annealing with a fixed-seed pseudo-random generator, so the result is reproducible. */
+  anneal(iters: number): void {
+    const rnd = createRandom(this.options.seed);
+    for (let it = 0; it < iters; it++) {
+      const T = temperature(SLOT_TEMPERATURE.start, SLOT_TEMPERATURE.end, it / iters);
+      const n = at(this.nodes, Math.floor(rnd() * this.nodes.length));
+      const t = Math.floor(rnd() * this.nslot);
+      if (this.options.freeRows && rnd() < ROW_CHANGE_ODDS) {
+        this.annealRowChange(n, t, T, rnd);
+        continue;
+      }
+      if (t === n.s) continue;
+      this.annealSlotSwap(n, t, T, rnd);
     }
   }
 
@@ -436,11 +505,7 @@ export class SlotSearch {
     this.restore(bestSnap);
     this.anneal(this.options.anneal);
     this.optimise();
-    const polished = this.metrics();
-    if (polished.cost < bestM.cost) {
-      bestM = polished;
-      bestSnap = this.snap();
-    }
+    if (this.metrics().cost < bestM.cost) bestSnap = this.snap();
     this.restore(bestSnap);
     this.dropEmptyRows();
 

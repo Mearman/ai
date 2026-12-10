@@ -9,6 +9,9 @@ const TITLE = "Machine learning and neural networks, from first principles: depe
 /** Hosts the built files may name: the sources linked from concept data, and namespace or schema identifiers. */
 const NAMED_HOSTS = new Set(["arxiv.org", "doi.org", "en.wikipedia.org", "simple.wikipedia.org", "www.w3.org", "json-schema.org"]);
 
+/** Time allowed for the production build that the tests inspect. */
+const BUILD_TIMEOUT_MS = 120_000;
+
 let html = "";
 let assets: { name: string; text: string }[] = [];
 
@@ -18,7 +21,7 @@ beforeAll(async () => {
   html = readFileSync(join(outDir, "index.html"), "utf8");
   const dir = join(outDir, "assets");
   assets = readdirSync(dir).map((name) => ({ name, text: readFileSync(join(dir, name), "utf8") }));
-}, 120_000);
+}, BUILD_TIMEOUT_MS);
 
 describe("built page", () => {
   it("tells Dark Reader to leave the page alone and declares both colour schemes", () => {
@@ -43,7 +46,7 @@ describe("built page", () => {
         expect(text.includes(call), `${name} contains ${call}`).toBe(false);
       }
       for (const match of text.matchAll(/https?:\/\/([a-z0-9.-]+)/g)) {
-        expect(NAMED_HOSTS.has(match[1] ?? ""), `${name} names ${match[1]}`).toBe(true);
+        expect(NAMED_HOSTS.has(match[1] ?? ""), `${name} names ${match[1] ?? ""}`).toBe(true);
       }
     }
   });

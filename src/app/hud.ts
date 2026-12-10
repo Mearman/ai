@@ -1,6 +1,6 @@
 import { categories, categoryKeys } from "../data/categories.ts";
 import type { CategoryKey } from "../data/categories.ts";
-import { NODEH, NODEW } from "../layout/index.ts";
+import { NODEH, NODEW } from "../layout/constants.ts";
 import * as hudStyles from "../styles/hud.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement } from "./dom.ts";

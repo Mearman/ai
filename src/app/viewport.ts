@@ -1,4 +1,4 @@
-import { NODEH, NODEW } from "../layout/index.ts";
+import { NODEH, NODEW } from "../layout/constants.ts";
 import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
 import { buildNearPictures, stickTitles } from "./cards.ts";

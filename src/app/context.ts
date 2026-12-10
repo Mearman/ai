@@ -1,5 +1,6 @@
-import { buildGraph } from "../graph/index.ts";
-import { computeLayout, NODEH, NODEW } from "../layout/index.ts";
+import { buildGraph } from "../graph/graph.ts";
+import { computeLayout } from "../layout/layout.ts";
+import { NODEH, NODEW } from "../layout/constants.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as hudStyles from "../styles/hud.css.ts";
 import { createNodeView } from "./cards.ts";

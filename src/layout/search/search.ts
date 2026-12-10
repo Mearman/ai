@@ -1,12 +1,11 @@
-import type { Graph } from "../../graph/index.ts";
+import type { Graph } from "../../graph/graph.ts";
 import { Router } from "../router.ts";
 import type { StoredLayout } from "../types.ts";
 import { polishAnchors, repairAnchors } from "./anchors.ts";
 import { resolveSearchOptions } from "./options.ts";
 import type { SearchOptions } from "./options.ts";
 import { initialRows } from "./rows.ts";
-import { SlotSearch } from "./slots.ts";
-import type { SearchNode } from "./slots.ts";
+import { SearchNode, SlotSearch } from "./slots.ts";
 
 /**
  * Searches for a layout of the graph: rows, then slots within rows, then lanes and anchors for the edges. The result
@@ -19,7 +18,7 @@ export function searchLayout(graph: Graph, options: SearchOptions = {}): StoredL
     const col = rows.get(node.id);
     if (col === undefined) throw new Error(`no row for ${node.id}`);
 
-    return { node, col, s: 0, x: 0, y: 0, yc: 0, bc: 0, inc: [] };
+    return new SearchNode(node, col);
   });
   const metrics = new SlotSearch(graph, nodes, resolved).run();
 
