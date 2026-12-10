@@ -84,7 +84,7 @@ export interface EdgeView {
   readonly el: SVGPathElement;
   readonly hit: SVGPathElement;
   /** The timeline route, set while the edge is drawn in the timeline. */
-  timelinePoints: Point[] | null;
+  timelinePoints: readonly Point[] | null;
   /** The x of the source and target anchors in the timeline. */
   timelineAnchors: readonly [number, number] | null;
   timelinePath: string | null;

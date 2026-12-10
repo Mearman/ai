@@ -1,6 +1,8 @@
 import { NODEH, NODEW } from "../layout/constants.ts";
 import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
+import { CONTROLS_INSET } from "./constants.ts";
+import { easeInOutCubic, prefersReducedMotion } from "./motion.ts";
 import { buildNearPictures, stickTitles } from "./cards.ts";
 import { placeColumns } from "./timeline.ts";
 import { placeEndChips, selectEdge, select, syncHits, render } from "./selection.ts";
@@ -10,56 +12,119 @@ import type { Ctx, NodeView } from "./types.ts";
 export const KMIN = 0.1;
 export const KMAX = 14;
 
-const LOD_NAMES = ["Overview", "Cards", "Close-up", "Detail"] as const;
+/** Below this zoom the cards collapse to flat blocks (the overview), and edges are drawn without their line hops. */
+const OVERVIEW_ZOOM = 0.6;
 
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+/** Above this zoom the labels inside the pictures appear. */
+const CLOSE_UP_ZOOM = 1.3;
+
+/** When one card fills more than this fraction of the view, its explanation is shown. */
+const DETAIL_FILL = 0.6;
+
+/** The corner radius of a card, in the card's units, and the on-screen size, in pixels, it is capped at as you zoom in. */
+const CARD_CORNER_RADIUS = 9;
+const CORNER_SCREEN_RADIUS = 12;
+
+/** A corner radius that has moved less than this is not applied again, and is written to this many decimals. */
+const CORNER_RADIUS_EPSILON = 0.005;
+const CORNER_RADIUS_DECIMALS = 3;
+
+/** The opening view: at most this zoom, at most this multiple of the width that fits, and at least this zoom. */
+const START_ZOOM_MAX = 0.85;
+const START_ZOOM_WIDTH_FILL = 1.6;
+const START_ZOOM_MIN = 0.5;
+
+/** How long after the last zoom change the view settles on a card or the whole map, in milliseconds. */
+const SETTLE_DELAY_MS = 200;
+
+/** A card that has grown less or more than these fractions of the way to the window is left as it is when the view settles. */
+const SETTLE_PROGRESS_MIN = 0.015;
+const SETTLE_PROGRESS_MAX = 0.985;
+
+/** From this fraction of the way to the window a settling card carries on to fill it. */
+const SETTLE_SELECT_PROGRESS = 0.45;
+
+/** The share of the window a card shrinks to when the view settles back to the map, and how long that flight takes. */
+const SETTLE_CARD_FILL = 0.58;
+const SETTLE_FLIGHT_MS = 450;
+
+/** A wheel in lines scrolls this many pixels a line. */
+const WHEEL_LINE_PIXELS = 16;
+
+/** The wheel delta unit that means lines rather than pixels. */
+const WHEEL_DELTA_LINES = 1;
+
+/** The zoom per wheel pixel, with and without the control key (a pinch on a trackpad). */
+const WHEEL_ZOOM_PINCH = 0.01;
+const WHEEL_ZOOM_SCROLL = 0.0016;
+
+/** A card this far (as a fraction) into filling the window has nothing further to zoom into or drag. */
+const FILLED_PROGRESS = 0.95;
+
+/** The pointer must move this many pixels before a press becomes a drag. */
+const DRAG_THRESHOLD = 5;
+
+/** The zoom factor of the zoom buttons. */
+const ZOOM_BUTTON_STEP = 1.35;
+
+/** A card this far into filling the window is left through the map, not selected, when filtering. */
+const LEAVE_FOCUS_PROGRESS = 0.3;
+
+/** How long the flight back to the whole map takes, in milliseconds. */
+const LEAVE_FOCUS_FLIGHT_MS = 600;
+
+const LOD_OVERVIEW = 0;
+const LOD_CARDS = 1;
+const LOD_CLOSE_UP = 2;
+const LOD_DETAIL = 3;
+
+const LOD_NAMES = ["Overview", "Cards", "Close-up", "Detail"] as const;
 
 /** Shows the overview titles only at the overview level of detail. */
 export function updateLabels(ctx: Ctx): void {
-  ctx.overviewLabels.setAttribute("display", ctx.lod === 0 ? "inline" : "none");
+  ctx.overviewLabels.setAttribute("display", ctx.lod === LOD_OVERVIEW ? "inline" : "none");
 }
 
 /**
  * Level of detail.
- * 0 overview (zoom < 0.6): cards collapse to flat category-coloured blocks, no pictures or titles.
- * 1 cards (0.6 - 1.3): picture + title strip; a card's picture is only built once it has been near the viewport.
- * 2 close-up (> 1.3): labels inside the pictures appear.
- * 3 detail (a card fills > 60% of the view): the card's explanation is shown beside its picture.
- * Edges drop their line hops below 0.55 zoom, where the 8 px bumps would be 4 px or less.
+ * 0 overview (zoom below 0.6): cards collapse to flat category-coloured blocks, no pictures or titles.
+ * 1 cards (zoom from 0.6 to 1.3): picture and title strip; a card's picture is only built once it has been near the viewport.
+ * 2 close-up (zoom above 1.3): labels inside the pictures appear.
+ * 3 detail (a card fills more than 60% of the view): the card's explanation is shown beside its picture.
+ * Edges drop their line hops in the overview, where the 8 px bumps would be under 5 px.
  */
 function updateLOD(ctx: Ctx): void {
   const k = ctx.view.k;
   const rr = ctx.shell.stage.getBoundingClientRect();
   const fill = Math.max((NODEH * k) / rr.height, (NODEW * k) / rr.width);
-  const lod = k < 0.6 ? 0 : fill > 0.6 ? 3 : k > 1.3 ? 2 : 1; /* 3: one card fills the view and its explanation is shown */
+  /* detail: one card fills the view and its explanation is shown */
+  const lod = k < OVERVIEW_ZOOM ? LOD_OVERVIEW : fill > DETAIL_FILL ? LOD_DETAIL : k > CLOSE_UP_ZOOM ? LOD_CLOSE_UP : LOD_CARDS;
   if (lod !== ctx.lod) {
     ctx.lod = lod;
-    ctx.shell.svg.classList.toggle(states.lod0, lod === 0);
-    ctx.shell.svg.classList.toggle(detailVisible, lod >= 2);
-    ctx.shell.detailLevel.textContent = LOD_NAMES[lod] ?? "";
+    ctx.shell.svg.classList.toggle(states.lod0, lod === LOD_OVERVIEW);
+    ctx.shell.svg.classList.toggle(detailVisible, lod >= LOD_CLOSE_UP);
+    ctx.shell.detailLevel.textContent = LOD_NAMES[lod];
   }
   updateLabels(ctx);
-  const wantPlain = k < 0.6;
+  const wantPlain = k < OVERVIEW_ZOOM;
   if (wantPlain !== ctx.plainEdges) {
     ctx.plainEdges = wantPlain;
     for (const e of ctx.edges) e.el.setAttribute("d", wantPlain ? e.route.dPlain : e.route.d);
     syncHits(ctx);
   }
-  if (lod >= 1) buildNearPictures(ctx);
+  if (lod >= LOD_CARDS) buildNearPictures(ctx);
 }
 
 /** Applies the view transform to the drawing and everything that follows it. */
 export function apply(ctx: Ctx): void {
   const t = ctx.view;
-  ctx.shell.viewport.setAttribute("transform", `translate(${t.x},${t.y}) scale(${t.k})`);
+  ctx.shell.viewport.setAttribute("transform", `translate(${String(t.x)},${String(t.y)}) scale(${String(t.k)})`);
   /* corner radius stays a few pixels on screen however far you zoom, so a sticky title bar is never cut by a huge curve */
-  const rx = Math.min(9, 12 / t.k);
-  if (Math.abs(rx - ctx.cornerRadius) > 0.005) {
+  const rx = Math.min(CARD_CORNER_RADIUS, CORNER_SCREEN_RADIUS / t.k);
+  if (Math.abs(rx - ctx.cornerRadius) > CORNER_RADIUS_EPSILON) {
     ctx.cornerRadius = rx;
-    ctx.cardClipRect.setAttribute("rx", rx.toFixed(3));
-    for (const n of ctx.nodes) n.bodyEl.setAttribute("rx", rx.toFixed(3));
+    ctx.cardClipRect.setAttribute("rx", rx.toFixed(CORNER_RADIUS_DECIMALS));
+    for (const n of ctx.nodes) n.bodyEl.setAttribute("rx", rx.toFixed(CORNER_RADIUS_DECIMALS));
   }
   updateLOD(ctx);
   placeEndChips(ctx);
@@ -86,30 +151,37 @@ export function zoomAt(ctx: Ctx, px: number, py: number, factor: number): void {
 export function fit(ctx: Ctx): void {
   const t = ctx.view;
   const r = ctx.shell.stage.getBoundingClientRect();
-  const top = 64;
-  const k = Math.min(r.width / ctx.width, (r.height - top) / ctx.height);
+  
+  const k = Math.min(r.width / ctx.width, (r.height - CONTROLS_INSET) / ctx.height);
   t.k = k;
   t.x = (r.width - ctx.width * k) / 2;
-  t.y = top + (r.height - top - ctx.height * k) / 2;
+  t.y = CONTROLS_INSET + (r.height - CONTROLS_INSET - ctx.height * k) / 2;
   apply(ctx);
 }
 
 export function startView(ctx: Ctx): void {
   const t = ctx.view;
   const r = ctx.shell.stage.getBoundingClientRect();
-  let k = Math.min(0.85, (r.width / ctx.width) * 1.6);
-  k = Math.max(k, 0.5);
+  let k = Math.min(START_ZOOM_MAX, (r.width / ctx.width) * START_ZOOM_WIDTH_FILL);
+  k = Math.max(k, START_ZOOM_MIN);
   t.k = k;
   t.x = (r.width - ctx.width * k) / 2;
-  t.y = 64;
+  t.y = CONTROLS_INSET;
   apply(ctx);
+}
+
+/** Where the camera ends a flight: the world point that comes to the centre of the view, and the zoom. */
+export interface CameraTarget {
+  readonly x: number;
+  readonly y: number;
+  readonly k: number;
 }
 
 /**
  * Smooth camera move: the world point under the view centre travels in a straight line while the zoom
  * changes geometrically, eased in and out; any wheel or drag cancels it.
  */
-export function flyTo(ctx: Ctx, wx: number, wy: number, k: number, msIn: number): void {
+export function flyTo(ctx: Ctx, { x: wx, y: wy, k }: CameraTarget, msIn: number): void {
   const t = ctx.view;
   const r = ctx.shell.stage.getBoundingClientRect();
   const cx = r.width / 2;
@@ -119,19 +191,20 @@ export function flyTo(ctx: Ctx, wx: number, wy: number, k: number, msIn: number)
   const k0 = t.k;
   let t0: number | null = null;
   const id = ++ctx.flight;
-  const ms = reducedMotion() ? 0 : msIn;
-  if (!ms) {
+  const ms = prefersReducedMotion() ? 0 : msIn;
+  if (ms === 0) {
     t.k = k;
     t.x = cx - wx * k;
     t.y = cy - wy * k;
     apply(ctx);
+
     return;
   }
   const step = (now: number): void => {
     if (id !== ctx.flight) return;
-    if (t0 === null) t0 = now;
+    t0 ??= now;
     const u = Math.min(1, (now - t0) / ms);
-    const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const e = easeInOutCubic(u);
     const kk = k0 * Math.pow(k / k0, e);
     const px = w0x + (wx - w0x) * e;
     const py = w0y + (wy - w0y) * e;
@@ -154,22 +227,24 @@ function cancelFly(ctx: Ctx): void {
  */
 export function settleSoon(ctx: Ctx): void {
   window.clearTimeout(ctx.settleTimer);
-  ctx.settleTimer = window.setTimeout(() => settle(ctx), 200);
+  ctx.settleTimer = window.setTimeout(() => { settle(ctx); }, SETTLE_DELAY_MS);
 }
 
 function settle(ctx: Ctx): void {
-  if (ctx.pointers.size || (ctx.drag && ctx.drag.moved)) {
+  if (ctx.pointers.size > 0 || ctx.drag?.moved === true) {
     settleSoon(ctx);
+
     return;
   }
   const n: NodeView | null = ctx.focusNode;
-  if (!n || ctx.focusProgress <= 0.015 || ctx.focusProgress >= 0.985) return;
-  if (ctx.focusProgress >= 0.45) {
+  if (n === null || ctx.focusProgress <= SETTLE_PROGRESS_MIN || ctx.focusProgress >= SETTLE_PROGRESS_MAX) return;
+  if (ctx.focusProgress >= SETTLE_SELECT_PROGRESS) {
     select(ctx, n.id);
+
     return;
   }
   const r = ctx.shell.stage.getBoundingClientRect();
-  flyTo(ctx, n.x + NODEW / 2, n.y + NODEH / 2, 0.58 / Math.max(NODEH / r.height, NODEW / r.width), 450);
+  flyTo(ctx, { x: n.x + NODEW / 2, y: n.y + NODEH / 2, k: SETTLE_CARD_FILL / Math.max(NODEH / r.height, NODEW / r.width) }, SETTLE_FLIGHT_MS);
 }
 
 function closest(target: EventTarget | null, selector: string): Element | null {
@@ -180,17 +255,17 @@ function closest(target: EventTarget | null, selector: string): Element | null {
 export function bindViewportEvents(ctx: Ctx): void {
   const { svg, stage, zoomIn, zoomOut, zoomFit, minimap, minimapSvg } = ctx.shell;
   const t = ctx.view;
-  svg.addEventListener("wheel", () => cancelFly(ctx), true);
-  svg.addEventListener("pointerdown", () => cancelFly(ctx), true);
+  svg.addEventListener("wheel", () => { cancelFly(ctx); }, true);
+  svg.addEventListener("pointerdown", () => { cancelFly(ctx); }, true);
 
   svg.addEventListener(
     "wheel",
     (e) => {
       e.preventDefault();
       const r = svg.getBoundingClientRect();
-      const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-      if (d < 0 && ctx.focusProgress > 0.95) return; /* a card that fills the window has nothing further to zoom into */
-      zoomAt(ctx, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey ? 0.01 : 0.0016)));
+      const d = e.deltaMode === WHEEL_DELTA_LINES ? e.deltaY * WHEEL_LINE_PIXELS : e.deltaY;
+      if (d < 0 && ctx.focusProgress > FILLED_PROGRESS) return; /* a card that fills the window has nothing further to zoom into */
+      zoomAt(ctx, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey ? WHEEL_ZOOM_PINCH : WHEEL_ZOOM_SCROLL)));
       settleSoon(ctx);
     },
     { passive: false },
@@ -208,7 +283,7 @@ export function bindViewportEvents(ctx: Ctx): void {
         tx: t.x,
         ty: t.y,
         moved: false,
-        node: nd ? nd.getAttribute("data-id") : null,
+        node: nd === null ? null : nd.getAttribute("data-id"),
         edge: edgeIndex === null || edgeIndex === undefined ? null : Number(edgeIndex),
         id: e.pointerId,
       };
@@ -217,14 +292,14 @@ export function bindViewportEvents(ctx: Ctx): void {
       const [a, b] = p;
       if (a === undefined || b === undefined) throw new Error("Pinch needs two pointers");
       ctx.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
-      if (ctx.drag) ctx.drag.moved = true;
+      if (ctx.drag !== null) ctx.drag.moved = true;
     }
   });
 
   svg.addEventListener("pointermove", (e) => {
     if (!ctx.pointers.has(e.pointerId)) return;
     ctx.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (ctx.pointers.size === 2 && ctx.pinch) {
+    if (ctx.pointers.size === 2 && ctx.pinch !== null) {
       const [a, b] = Array.from(ctx.pointers.values());
       if (a === undefined || b === undefined) throw new Error("Pinch needs two pointers");
       const d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -232,18 +307,19 @@ export function bindViewportEvents(ctx: Ctx): void {
       zoomAt(ctx, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / ctx.pinch.d);
       settleSoon(ctx);
       ctx.pinch.d = d;
+
       return;
     }
     const drag = ctx.drag;
-    if (drag && ctx.pointers.size === 1) {
+    if (drag !== null && ctx.pointers.size === 1) {
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) > 5) {
+      if (!drag.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
         drag.moved = true;
         svg.setPointerCapture(e.pointerId);
         svg.classList.add(states.panning);
       }
-      if (drag.moved && ctx.focusProgress < 0.95) {
+      if (drag.moved && ctx.focusProgress < FILLED_PROGRESS) {
         t.x = drag.tx + dx;
         t.y = drag.ty + dy;
         apply(ctx);
@@ -256,13 +332,13 @@ export function bindViewportEvents(ctx: Ctx): void {
     ctx.pointers.delete(e.pointerId);
     if (ctx.pointers.size < 2) ctx.pinch = null;
     const drag = ctx.drag;
-    if (drag && drag.id === e.pointerId) {
+    if (drag?.id === e.pointerId) {
       if (!drag.moved && e.type === "pointerup") {
-        if (drag.node) select(ctx, drag.node);
+        if (drag.node !== null) select(ctx, drag.node);
         else if (drag.edge !== null) selectEdge(ctx, drag.edge);
-        else if (ctx.selected || ctx.selectedEdge) {
+        else if (ctx.selected !== null || ctx.selectedEdge !== null) {
           ctx.selectedEdge = null;
-          if (ctx.selected) select(ctx, null);
+          if (ctx.selected !== null) select(ctx, null);
           else render(ctx);
         }
       }
@@ -276,15 +352,15 @@ export function bindViewportEvents(ctx: Ctx): void {
 
   zoomIn.onclick = () => {
     const r = stage.getBoundingClientRect();
-    zoomAt(ctx, r.width / 2, r.height / 2, 1.35);
+    zoomAt(ctx, r.width / 2, r.height / 2, ZOOM_BUTTON_STEP);
     settleSoon(ctx);
   };
   zoomOut.onclick = () => {
     const r = stage.getBoundingClientRect();
-    zoomAt(ctx, r.width / 2, r.height / 2, 1 / 1.35);
+    zoomAt(ctx, r.width / 2, r.height / 2, 1 / ZOOM_BUTTON_STEP);
     settleSoon(ctx);
   };
-  zoomFit.onclick = () => fit(ctx);
+  zoomFit.onclick = () => { fit(ctx); };
 
   const miniMove = (e: PointerEvent): void => {
     const r = minimapSvg.getBoundingClientRect();
@@ -314,11 +390,11 @@ export function bindViewportEvents(ctx: Ctx): void {
 
 /** Filtering dims whole cards, so it first returns from a focused card to the whole map. */
 export function leaveFocus(ctx: Ctx): void {
-  if (!ctx.selected && ctx.focusProgress < 0.3) return;
-  if (ctx.selected) select(ctx, null);
+  if (ctx.selected === null && ctx.focusProgress < LEAVE_FOCUS_PROGRESS) return;
+  if (ctx.selected !== null) select(ctx, null);
   const r = ctx.shell.stage.getBoundingClientRect();
-  const top = 64;
-  const k = Math.min(r.width / ctx.width, (r.height - top) / ctx.height);
-  const ty = top + (r.height - top - ctx.height * k) / 2;
-  flyTo(ctx, ctx.width / 2, (r.height / 2 - ty) / k, k, 600);
+  
+  const k = Math.min(r.width / ctx.width, (r.height - CONTROLS_INSET) / ctx.height);
+  const ty = CONTROLS_INSET + (r.height - CONTROLS_INSET - ctx.height * k) / 2;
+  flyTo(ctx, { x: ctx.width / 2, y: (r.height / 2 - ty) / k, k }, LEAVE_FOCUS_FLIGHT_MS);
 }
