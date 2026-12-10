@@ -4,7 +4,7 @@ import { prose } from "../data/prose.ts";
 import { references } from "../data/references.ts";
 import { years } from "../data/years.ts";
 import { NODEH, NODEW } from "../layout/index.ts";
-import { caption, renderVisual } from "../visuals/index.ts";
+import { caption, renderVisual } from "../visuals/render.ts";
 import { detailVisible, fillClass, visualRoot } from "../visuals/visuals.css.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";

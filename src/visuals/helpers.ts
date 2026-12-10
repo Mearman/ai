@@ -111,8 +111,68 @@ export interface Net {
 
 export type Point = [number, number];
 
+/** A rectangle by its top-left corner and size. */
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** An ellipse by its centre and radii. */
+export interface Ellipse {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+}
+
+/** A straight segment between two points. */
+export interface Segment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+/** A grid by its top-left corner, row and column counts and cell size. */
+export interface GridBox {
+  x: number;
+  y: number;
+  rows: number;
+  cols: number;
+  cw: number;
+  ch: number;
+}
+
+/** The element of `list` at `index`; throws when there is none, so a slip in the drawing data fails loudly. */
+export function nth<T>(list: readonly T[], index: number): T {
+  const value = list[index];
+  if (value === undefined) throw new Error(`No element at index ${String(index)}`);
+
+  return value;
+}
+
+/** The entry of `table` under `key`; throws when there is none. */
+export function lookup<T>(table: Readonly<Record<string, T>>, key: string): T {
+  const value = table[key];
+  if (value === undefined) throw new Error(`No entry under key ${key}`);
+
+  return value;
+}
+
+/** Whether a flag given as a boolean or a number is switched on. */
+function on(flag: boolean | number | undefined): boolean {
+  return flag !== undefined && flag !== false && flag !== 0;
+}
+
 function n(v: number): number {
   return Math.round(v * 100) / 100;
+}
+
+/** `n` as markup text. */
+function m(v: number): string {
+  return String(n(v));
 }
 
 export function esc(t: string | number): string {
@@ -120,71 +180,75 @@ export function esc(t: string | number): string {
 }
 
 export function flat(x: Markup): string {
-  return Array.isArray(x) ? x.map(flat).join("") : x == null || x === false ? "" : String(x);
+  if (Array.isArray(x)) return x.map(flat).join("");
+
+  return x === null || x === undefined || x === false ? "" : String(x);
 }
 
 function at(o: Readonly<ShapeOptions>): string {
-  let s = ` class="${fillClass[o.f || "none"]} ${strokeClass[o.s || "none"]}${o.cls ? ` ${o.cls}` : ""}"`;
-  if (o.s) s += ` stroke-width="${o.sw == null ? 2 : o.sw}"`;
-  if (o.op != null) s += ` opacity="${o.op}"`;
-  if (o.dash) s += ` stroke-dasharray="${o.dash}"`;
+  const extra = o.cls === undefined || o.cls === "" ? "" : ` ${o.cls}`;
+  let s = ` class="${fillClass[o.f ?? "none"]} ${strokeClass[o.s ?? "none"]}${extra}"`;
+  if (o.s !== undefined && o.s !== null) s += ` stroke-width="${String(o.sw ?? 2)}"`;
+  if (o.op !== undefined) s += ` opacity="${String(o.op)}"`;
+  if (o.dash !== undefined && o.dash !== null && o.dash !== "") s += ` stroke-dasharray="${o.dash}"`;
 
   return s;
 }
 
 /* ---- primitives ---- */
-export function R(x: number, y: number, w: number, h: number, o: Readonly<ShapeOptions> = {}): string {
-  return `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${o.rx != null ? ` rx="${o.rx}"` : ""}${at(o)}/>`;
+export function R({ x, y, w, h }: Readonly<Box>, o: Readonly<ShapeOptions> = {}): string {
+  return `<rect x="${m(x)}" y="${m(y)}" width="${m(w)}" height="${m(h)}"${o.rx === undefined ? "" : ` rx="${String(o.rx)}"`}${at(o)}/>`;
 }
 export function C(x: number, y: number, r: number, o: Readonly<ShapeOptions> = {}): string {
-  return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}"${at(o)}/>`;
+  return `<circle cx="${m(x)}" cy="${m(y)}" r="${m(r)}"${at(o)}/>`;
 }
-export function E(x: number, y: number, rx: number, ry: number, o: Readonly<ShapeOptions> = {}): string {
-  return `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}"${at(o)}/>`;
+export function E({ x, y, rx, ry }: Readonly<Ellipse>, o: Readonly<ShapeOptions> = {}): string {
+  return `<ellipse cx="${m(x)}" cy="${m(y)}" rx="${m(rx)}" ry="${m(ry)}"${at(o)}/>`;
 }
-export function L(x1: number, y1: number, x2: number, y2: number, options: Readonly<ShapeOptions> = {}): string {
-  const o = { ...options, s: options.s ? options.s : "ink" };
+export function L({ x1, y1, x2, y2 }: Readonly<Segment>, options: Readonly<ShapeOptions> = {}): string {
+  const o = { ...options, s: options.s ?? "ink" };
 
-  return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"${at(o)}/>`;
+  return `<line x1="${m(x1)}" y1="${m(y1)}" x2="${m(x2)}" y2="${m(y2)}"${at(o)}/>`;
 }
 /** Polyline through the points, or a polygon when `o.closed`. */
 export function P(pts: readonly Point[], options: Readonly<PolyOptions> = {}): string {
-  const d = pts.map((p) => `${n(p[0])},${n(p[1])}`).join(" ");
-  const o = !options.closed && !options.s ? { ...options, s: "ink" as const } : options;
+  const d = pts.map((p) => `${m(p[0])},${m(p[1])}`).join(" ");
+  const o = !on(options.closed) && (options.s === undefined || options.s === null) ? { ...options, s: "ink" as const } : options;
 
-  return `<${o.closed ? "polygon" : "polyline"} points="${d}"${at(o)}/>`;
+  return `<${on(o.closed) ? "polygon" : "polyline"} points="${d}"${at(o)}/>`;
 }
 /** Raw path data. */
 export function D(d: string, options: Readonly<ShapeOptions> = {}): string {
-  const o = !options.s && !options.f ? { ...options, s: "ink" as const } : options;
+  const o = (options.s === undefined || options.s === null) && (options.f === undefined || options.f === null) ? { ...options, s: "ink" as const } : options;
 
   return `<path d="${d}"${at(o)}/>`;
 }
 /** Arrow from (x1,y1) to (x2,y2) with a filled head of size `o.hs` (default 7). */
-export function A(x1: number, y1: number, x2: number, y2: number, o: Readonly<ArrowOptions> = {}): string {
-  const s = o.s || "ink";
-  const hs = o.hs || 7;
+export function A({ x1, y1, x2, y2 }: Readonly<Segment>, o: Readonly<ArrowOptions> = {}): string {
+  const s = o.s ?? "ink";
+  const hs = o.hs ?? 7;
   const dx = x2 - x1;
   const dy = y2 - y1;
-  const len = Math.hypot(dx, dy) || 1;
+  const hyp = Math.hypot(dx, dy);
+  const len = hyp === 0 || Number.isNaN(hyp) ? 1 : hyp;
   const ux = dx / len;
   const uy = dy / len;
   const bx = x2 - ux * hs;
   const by = y2 - uy * hs;
   const px = -uy * hs * 0.55;
   const py = ux * hs * 0.55;
-  const line = L(x1, y1, bx + ux * 1, by + uy * 1, { s, sw: o.sw == null ? 2 : o.sw, ...(o.op === undefined ? {} : { op: o.op }), ...(o.dash === undefined ? {} : { dash: o.dash }) });
-  const head = `<polygon points="${n(x2)},${n(y2)} ${n(bx + px)},${n(by + py)} ${n(bx - px)},${n(by - py)}" class="${fillClass[s]} ${strokeClass.none}"${o.op != null ? ` opacity="${o.op}"` : ""}/>`;
+  const line = L({ x1, y1, x2: bx + ux * 1, y2: by + uy * 1 }, { s, sw: o.sw ?? 2, ...(o.op === undefined ? {} : { op: o.op }), ...(o.dash === undefined ? {} : { dash: o.dash }) });
+  const head = `<polygon points="${m(x2)},${m(y2)} ${m(bx + px)},${m(by + py)} ${m(bx - px)},${m(by - py)}" class="${fillClass[s]} ${strokeClass.none}"${o.op === undefined ? "" : ` opacity="${String(o.op)}"`}/>`;
 
   return line + head;
 }
 const ANCHOR = { m: "middle", s: "start", e: "end" } as const;
 /** Text, always in the detail layer unless `o.keep`. */
 export function T(x: number, y: number, str: string | number, o: Readonly<TextOptions> = {}): string {
-  const a = ANCHOR[o.a || "m"];
-  const t = `<text x="${n(x)}" y="${n(y)}" font-size="${o.fs || 11}" text-anchor="${a}" class="${fillClass[o.f || "ink"]}"${o.b ? ' font-weight="700"' : ""}${o.i ? ' font-style="italic"' : ""}${o.op != null ? ` opacity="${o.op}"` : ""}>${esc(str)}</text>`;
+  const a = ANCHOR[o.a ?? "m"];
+  const t = `<text x="${m(x)}" y="${m(y)}" font-size="${String(o.fs ?? 11)}" text-anchor="${a}" class="${fillClass[o.f ?? "ink"]}"${on(o.b) ? ' font-weight="700"' : ""}${on(o.i) ? ' font-style="italic"' : ""}${o.op === undefined ? "" : ` opacity="${String(o.op)}"`}>${esc(str)}</text>`;
 
-  return o.keep ? t : `<g class="${detailLayer}">${t}</g>`;
+  return o.keep === true ? t : `<g class="${detailLayer}">${t}</g>`;
 }
 /** Wraps anything in the detail layer. */
 export function DET(s: Markup): string {
@@ -193,49 +257,57 @@ export function DET(s: Markup): string {
 /** Group with a transform: translate by `x,y`, rotate by `r` degrees, scale by `s`, opacity `op`. */
 export function G(children: Markup, o: Readonly<GroupOptions> = {}): string {
   const t: string[] = [];
-  if (o.x || o.y) t.push(`translate(${n(o.x || 0)},${n(o.y || 0)})`);
-  if (o.r) t.push(`rotate(${o.r})`);
-  if (o.s != null) t.push(`scale(${o.s})`);
+  const tx = o.x ?? 0;
+  const ty = o.y ?? 0;
+  if (tx !== 0 || ty !== 0) t.push(`translate(${m(tx)},${m(ty)})`);
+  if (o.r !== undefined && o.r !== 0) t.push(`rotate(${String(o.r)})`);
+  if (o.s !== undefined) t.push(`scale(${String(o.s)})`);
 
-  return `<g${t.length ? ` transform="${t.join(" ")}"` : ""}${o.op != null ? ` opacity="${o.op}"` : ""}>${flat(children)}</g>`;
+  return `<g${t.length > 0 ? ` transform="${t.join(" ")}"` : ""}${o.op === undefined ? "" : ` opacity="${String(o.op)}"`}>${flat(children)}</g>`;
 }
 
 /* ---- composite helpers ---- */
 /** Grid of cells; `fn(r,c)` returns the cell's style or nothing to leave it empty. */
-export function GRID(x: number, y: number, rows: number, cols: number, cw: number, ch: number, fn: (r: number, c: number) => CellStyle | null | undefined | false, o: Readonly<GridOptions> = {}): string {
-  const gap = o.gap == null ? 1.5 : o.gap;
+export function GRID({ x, y, rows, cols, cw, ch }: Readonly<GridBox>, fn: (r: number, c: number) => CellStyle | null | undefined | false, o: Readonly<GridOptions> = {}): string {
+  const gap = o.gap ?? 1.5;
   const out: string[] = [];
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
       const v = fn(r, c);
-      if (!v) continue;
+      if (v === null || v === undefined || v === false) continue;
       const cx = x + c * (cw + gap);
       const cy = y + r * (ch + gap);
-      out.push(R(cx, cy, cw, ch, { f: v.f || "a", ...(v.s === undefined ? {} : { s: v.s }), sw: v.sw || 1, ...(v.op === undefined ? {} : { op: v.op }), rx: o.rx == null ? 1.5 : o.rx }));
-      if (v.t != null) out.push(T(cx + cw / 2, cy + ch / 2 + 3.5, v.t, { fs: o.fs || 9, f: v.tf || "ink" }));
+      out.push(R({ x: cx, y: cy, w: cw, h: ch }, { f: v.f ?? "a", ...(v.s === undefined ? {} : { s: v.s }), sw: v.sw ?? 1, ...(v.op === undefined ? {} : { op: v.op }), rx: o.rx ?? 1.5 }));
+      if (v.t !== undefined) out.push(T(cx + cw / 2, cy + ch / 2 + 3.5, v.t, { fs: o.fs ?? 9, f: v.tf ?? "ink" }));
     }
 
   return out.join("");
 }
+/** The colour of item `i` when `f` is one colour or a list cycled over the items, `fallback` when unset. */
+function cycled(f: Colour | readonly (Colour | undefined)[] | undefined, i: number, fallback: Colour): Colour | undefined {
+  if (f === undefined) return fallback;
+
+  return typeof f === "string" ? f : f[i % f.length];
+}
 /** Vertical bar chart of `vals` (0..max). */
-export function BARS(x: number, y: number, w: number, h: number, vals: readonly number[], o: BarOptions = {}): string {
-  const max = o.max || Math.max.apply(null, vals as number[]);
-  const gap = o.gap == null ? 3 : o.gap;
+export function BARS({ x, y, w, h }: Readonly<Box>, vals: readonly number[], o: BarOptions = {}): string {
+  const max = o.max ?? Math.max(...vals);
+  const gap = o.gap ?? 3;
   const bw = (w - gap * (vals.length - 1)) / vals.length;
   const out: string[] = [];
   vals.forEach((v, i) => {
     const bh = Math.max(0.5, (h * v) / max);
-    const f = Array.isArray(o.f) ? o.f[i % o.f.length] : o.f || "a";
-    out.push(R(x + i * (bw + gap), y + h - bh, bw, bh, { ...(f === undefined ? {} : { f }), rx: o.rx == null ? 1.5 : o.rx, ...(o.op === undefined ? {} : { op: o.op }) }));
+    const f = cycled(o.f, i, "a");
+    out.push(R({ x: x + i * (bw + gap), y: y + h - bh, w: bw, h: bh }, { ...(f === undefined ? {} : { f }), rx: o.rx ?? 1.5, ...(o.op === undefined ? {} : { op: o.op }) }));
   });
-  if (o.base !== false) out.push(L(x - 2, y + h, x + w + 2, y + h, { s: "mut", sw: 1.5 }));
+  if (o.base !== false) out.push(L({ x1: x - 2, y1: y + h, x2: x + w + 2, y2: y + h }, { s: "mut", sw: 1.5 }));
 
   return out.join("");
 }
 /** Sampled curve; `fn(t)` for t in 0..1 returns 0..1 (0 is the bottom of the box). */
-export function CURVE(x: number, y: number, w: number, h: number, fn: (t: number) => number, options: Readonly<CurveOptions> = {}): string {
-  const o = options.s === undefined && !options.f ? { ...options, s: "a" as const } : options;
-  const N = o.n || 48;
+export function CURVE({ x, y, w, h }: Readonly<Box>, fn: (t: number) => number, options: Readonly<CurveOptions> = {}): string {
+  const o = options.s === undefined && (options.f === undefined || options.f === null) ? { ...options, s: "a" as const } : options;
+  const N = o.n ?? 48;
   const pts: Point[] = [];
   for (let i = 0; i <= N; i++) {
     const t = i / N;
@@ -245,31 +317,31 @@ export function CURVE(x: number, y: number, w: number, h: number, fn: (t: number
   return P(pts, o);
 }
 /** L-shaped axes. */
-export function AXES(x: number, y: number, w: number, h: number, o: Readonly<AxesOptions> = {}): string {
-  const s = o.s || "mut";
+export function AXES({ x, y, w, h }: Readonly<Box>, o: Readonly<AxesOptions> = {}): string {
+  const s = o.s ?? "mut";
 
-  return L(x, y, x, y + h, { s, sw: 1.5 }) + L(x, y + h, x + w, y + h, { s, sw: 1.5 });
+  return L({ x1: x, y1: y, x2: x, y2: y + h }, { s, sw: 1.5 }) + L({ x1: x, y1: y + h, x2: x + w, y2: y + h }, { s, sw: 1.5 });
 }
 /** Row of token boxes labelled by `labels`. */
 export function TOKS(x: number, y: number, labels: readonly (string | number | null | undefined)[], o: TokenOptions = {}): string {
-  const w = o.w || 34;
-  const h = o.h || 20;
-  const gap = o.gap == null ? 4 : o.gap;
+  const w = o.w ?? 34;
+  const h = o.h ?? 20;
+  const gap = o.gap ?? 4;
   const out: string[] = [];
   labels.forEach((t, i) => {
-    const f = Array.isArray(o.f) ? o.f[i % o.f.length] : o.f || "card";
+    const f = cycled(o.f, i, "card");
     const bx = x + i * (w + gap);
-    out.push(R(bx, y, w, h, { ...(f === undefined ? {} : { f }), s: o.s || "ink", sw: o.sw || 1.5, rx: 4, ...(o.op === undefined ? {} : { op: o.op }) }));
-    if (t != null && t !== "") out.push(T(bx + w / 2, y + h / 2 + 4, t, { fs: o.fs || 10 }));
+    out.push(R({ x: bx, y, w, h }, { ...(f === undefined ? {} : { f }), s: o.s ?? "ink", sw: o.sw ?? 1.5, rx: 4, ...(o.op === undefined ? {} : { op: o.op }) }));
+    if (t !== null && t !== undefined && t !== "") out.push(T(bx + w / 2, y + h / 2 + 4, t, { fs: o.fs ?? 10 }));
   });
 
   return out.join("");
 }
 /** Neuron layers; `layers` holds the unit count of each. `pos[l][i]` is the position of unit i of layer l. */
-export function NET(x: number, y: number, w: number, h: number, layers: readonly number[], o: NetOptions = {}): Net {
+export function NET({ x, y, w, h }: Readonly<Box>, layers: readonly number[], o: NetOptions = {}): Net {
   const pos: [number, number][][] = [];
   const out: string[] = [];
-  const r = o.r || 5;
+  const r = o.r ?? 5;
   layers.forEach((cnt, l) => {
     const col: [number, number][] = [];
     for (let i = 0; i < cnt; i++) col.push([x + (layers.length === 1 ? w / 2 : (l * w) / (layers.length - 1)), y + (cnt === 1 ? h / 2 : (i * h) / (cnt - 1))]);
@@ -277,10 +349,10 @@ export function NET(x: number, y: number, w: number, h: number, layers: readonly
   });
   if (o.edges !== false)
     for (let l = 0; l < pos.length - 1; l++)
-      for (const p of pos[l] ?? []) for (const q of pos[l + 1] ?? []) out.push(L(p[0], p[1], q[0], q[1], { s: "mut", sw: 1, op: o.eop == null ? 0.6 : o.eop }));
+      for (const p of pos[l] ?? []) for (const q of pos[l + 1] ?? []) out.push(L({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, { s: "mut", sw: 1, op: o.eop ?? 0.6 }));
   pos.forEach((col, l) => {
     col.forEach((p) => {
-      const f = (o.f?.[l]) || "card";
+      const f = o.f?.[l] ?? "card";
       out.push(C(p[0], p[1], r, { f, s: "ink", sw: 1.5 }));
     });
   });
