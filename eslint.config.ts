@@ -13,8 +13,8 @@ export default defineConfig(
   },
   ...exadev,
   {
-    // Concept pictures and the stored data are literal coordinates and measurements; naming each one
-    // would hide the drawing behind constants without making it clearer.
+    /* Concept pictures and the stored data are literal coordinates and measurements; naming each one
+       would hide the drawing behind constants without making it clearer. */
     files: ["src/visuals/**/*.ts", "src/data/**/*.ts"],
     rules: { "@typescript-eslint/no-magic-numbers": "off" },
   },
