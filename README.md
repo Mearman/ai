@@ -20,6 +20,8 @@ Prerequisites: Node.js 22.12 or later and pnpm. Install with `pnpm install`, the
 | `pnpm build` | Type-checks, then builds the site into `dist/`. |
 | `pnpm commitlint` | Checks commit messages against the Conventional Commits types in `release.config.ts`. |
 | `pnpm release` | Runs semantic-release, which tags the next version and creates a GitHub Release from the commits since the last tag. |
+| `pnpm check:pwa` | Serves the build, lets the service worker install, then reloads the page offline and checks every card renders. Needs the Playwright Chromium. |
+| `pnpm icons` | Renders the PNG icons in `public/` from `assets/icon.svg`. |
 | `pnpm golden:capture` | Records the rendered graph of a page into a JSON fixture (see below). |
 
 `pnpm test:search` runs the slow layout-search tests and `pnpm precompute-layout` recomputes the stored layout. Both are long-running and are not part of CI.
@@ -38,6 +40,7 @@ The stored layout is checked against the graph by a signature, and a mismatch th
 ## Conventions and checks
 
 - `test/golden.json` records node positions, routed edge paths and the computed style of every card element in both colour schemes, taken from the original single-file page (commit 2961972). The tests and `scripts/compare-golden.ts` compare the build against it. A difference is a bug in the code, never a reason to edit the fixture.
+- The page is an installable PWA. `vite-plugin-pwa` precaches every built file (page, script, stylesheet, manifest and icons) and serves the page for navigations inside `/ai/`, so it opens offline once it has loaded. A new version is fetched in the background and takes over on the next load. Edit `assets/icon.svg` and run `pnpm icons` to change the icons.
 - The page makes no network requests of its own and has no analytics or third-party scripts.
 - `index.html` declares `darkreader-lock` and `color-scheme` meta tags so the Dark Reader extension leaves the page's own light and dark themes alone.
 - `dist/` is never committed. CI builds the site and deploys it to GitHub Pages on a push to `main`.
