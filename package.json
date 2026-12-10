@@ -37,13 +37,14 @@
     "compare:golden": "node scripts/compare-golden.ts",
     "compare:interaction": "node scripts/compare-interaction.ts",
     "dev": "vite",
+    "fixtures:regenerate": "node scripts/regenerate-fixtures.ts",
     "golden:capture": "node scripts/capture-golden.ts",
     "icons": "node scripts/make-icons.ts",
     "lint": "eslint .",
     "precompute-layout": "node scripts/precompute-layout.ts",
     "release": "semantic-release",
     "test": "vitest run",
-    "test:search": "SEARCH_TESTS=1 vitest run test/search.test.ts",
+    "test:search": "SEARCH_TESTS=1 vitest run test/search.unit.test.ts",
     "typecheck": "tsc"
   },
   "type": "module"
