@@ -25,6 +25,9 @@ const WHEEL_LIMIT = 40;
 /** The smallest side, in pixels, of the pin button's hit area when zoomed in. */
 const MIN_HIT_SIDE = 24;
 
+/** The largest width, in pixels, the pin marker in a pinned card's corner may have however far the view is zoomed in. */
+const MAX_MARK_WIDTH = 26;
+
 let site: ServedSite;
 let browser: Browser;
 
@@ -189,6 +192,28 @@ describe("the pin button on a card's title bar", () => {
   );
 
   it(
+    "leaves the marker in a pinned card's corner at a screen size zoomed in and fades it as the card fills the window",
+    async () => {
+      const context = await desktop();
+      const page = await open(context, `${site.url}#pin=${CARD}`);
+      const mark = page.locator(`#nodes > [data-id="${CARD}"] > g[class*="nodePin"]`);
+      expect(await mark.count()).toBe(1);
+      await page.locator("#zfit").click();
+      await zoomOnCard(page, CARD, COMFORTABLE_ZOOM);
+      const zoomed = await mark.boundingBox();
+      if (zoomed === null) throw new Error("The marker is not on screen");
+      expect(zoomed.width).toBeLessThanOrEqual(MAX_MARK_WIDTH);
+
+      await page.goto(`${site.url}#pin=${CARD}&sel=${CARD}`);
+      await page.reload();
+      await page.waitForSelector("#nodes > [data-id]");
+      expect(await mark.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+      await context.close();
+    },
+    SESSION_TIMEOUT_MS,
+  );
+
+  it(
     "has a twin beside the heading of the maximised card that shows the same state",
     async () => {
       const context = await desktop();
@@ -200,6 +225,10 @@ describe("the pin button on a card's title bar", () => {
       expect(await pinnedIds(page)).toEqual([CARD]);
       expect(await twin.getAttribute("aria-pressed")).toBe("true");
       expect(await pinButton(page, CARD).isVisible()).toBe(false);
+      const heading = await page.locator("foreignObject h2").boundingBox();
+      const twinBox = await twin.boundingBox();
+      if (heading === null || twinBox === null) throw new Error("The heading is not on screen");
+      expect(twinBox.x).toBeGreaterThanOrEqual(heading.x + heading.width);
       await twin.click();
       expect(await pinnedIds(page)).toEqual([]);
       await context.close();

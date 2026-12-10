@@ -431,7 +431,7 @@ export const infoYear = style({
 });
 
 /** The heading's place and the pin button beside it. */
-export const infoHeadingRow = style({ display: "flex", alignItems: "center", gap: ".5em" });
+export const infoHeadingRow = style({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".5em" });
 
 export const infoHeading = style({
   margin: "0 0 .45em",
