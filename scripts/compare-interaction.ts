@@ -116,7 +116,7 @@ const readState = (states: readonly string[]): PageState => {
 };
 
 /** Ids of the toolbar controls this build adds to the original page. */
-const ADDED_CONTROL_IDS: readonly string[] = ["pin"];
+const ADDED_CONTROL_IDS: readonly string[] = ["pin", "theme"];
 
 /** Removes the controls this build adds to the toolbar and lets the page lay itself out again. Runs in the page. */
 const removeAddedControls = (ids: readonly string[]): void => {
