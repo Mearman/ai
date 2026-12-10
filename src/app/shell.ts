@@ -76,10 +76,10 @@ export function buildShell(root: HTMLElement): Shell {
   const clearArea = htmlElement("button", { id: "clr", type: "button" }, ["Show all"]);
   clearArea.classList.add(hud.clearArea);
   clearArea.hidden = true;
-  const filterHeading = panelHeading([htmlElement("b", {}, ["Filter by area"]), clearArea]);
+  const filterHeading = panelHeading([panelLabel("Filter by area"), clearArea]);
   const legend = htmlElement("div", { id: "legend", role: "group", "aria-label": "Filter by area" });
   legend.classList.add(hud.legend);
-  const keyHeading = panelHeading([htmlElement("b", {}, ["Colours when a concept is selected"])]);
+  const keyHeading = panelHeading([panelLabel("Colours when a concept is selected")]);
   keyHeading.classList.add(hud.panelHeadingKey);
   const key = htmlElement("div", { id: "keyrow" });
   key.classList.add(hud.key);
@@ -129,6 +129,12 @@ function modeButton(mode: string, text: string, pressed: boolean): HTMLButtonEle
   button.classList.add(hud.modeButton);
 
   return button;
+}
+
+function panelLabel(text: string): HTMLElement {
+  const label = htmlElement("b", {}, [text]);
+  label.classList.add(hud.panelHeadingLabel);
+  return label;
 }
 
 function panelHeading(children: readonly (Node | string)[]): HTMLDivElement {

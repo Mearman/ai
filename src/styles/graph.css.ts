@@ -98,7 +98,6 @@ export const timelineEdge = style({
     [`&${states.all}`]: { stroke: vars.edge, strokeWidth: 1.4, opacity: 0.7 },
     [`&${states.pre}`]: { stroke: vars.pre },
     [`&${states.post}`]: { stroke: vars.post },
-    [`&${states.late}`]: { strokeDasharray: "7 5" },
     [`&${states.hl}`]: { stroke: vars.fg, strokeWidth: 3.2, opacity: 1 },
     [`&${states.dim}`]: { opacity: 0.1 },
   },
@@ -193,27 +192,6 @@ export const overviewLabel = style({
 
 export const labels = style({ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" });
 
-export const labelLeaders = style({
-  position: "absolute",
-  inset: 0,
-  width: "100%",
-  height: "100%",
-  overflow: "visible",
-  pointerEvents: "none",
-});
-
-export const leader = style({
-  fill: "none",
-  stroke: vars.mut,
-  strokeWidth: 2,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  selectors: {
-    [`&${states.pre}`]: { stroke: vars.pre },
-    [`&${states.post}`]: { stroke: vars.post },
-  },
-});
-
 export const label = style({
   position: "absolute",
   left: 0,
@@ -252,7 +230,6 @@ export const labelDot = style({
   height: 10,
   borderRadius: "50%",
   display: "inline-block",
-  background: accent,
 });
 
 export const endChips = style({
@@ -292,39 +269,6 @@ export const endChipDot = style({
   borderRadius: "50%",
   background: accent,
 });
-
-export const edgeInfo = style({
-  position: "absolute",
-  left: "50%",
-  bottom: 18,
-  transform: "translateX(-50%)",
-  display: "none",
-  alignItems: "center",
-  gap: 8,
-  padding: "7px 12px",
-  borderRadius: 10,
-  background: vars.card,
-  border: `1px solid ${vars.line}`,
-  boxShadow: "0 2px 12px rgba(0,0,0,.18)",
-  font: `13px ${sans}`,
-  color: vars.fg,
-  zIndex: 5,
-  maxWidth: "90vw",
-});
-
-export const edgeInfoName = style({ fontWeight: 600 });
-export const edgeInfoButton = style({
-  font: "inherit",
-  color: "inherit",
-  background: "none",
-  border: 0,
-  padding: 0,
-  textDecoration: "underline",
-  cursor: "pointer",
-  fontWeight: 600,
-});
-export const edgeInfoArrow = style({ color: vars.mut, whiteSpace: "nowrap" });
-export const edgeInfoNote = style({ color: vars.mut, whiteSpace: "normal" });
 
 // Maximised card
 
@@ -422,7 +366,6 @@ export const infoAreaDot = style({
   borderRadius: "50%",
   display: "inline-block",
   flex: "none",
-  background: accent,
 });
 
 export const infoYear = style({
