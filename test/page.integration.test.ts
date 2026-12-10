@@ -9,7 +9,7 @@ const TITLE = "Machine learning and neural networks, from first principles: depe
 /** Hosts the built files may name: the sources linked from concept data, and namespace or schema identifiers. */
 const NAMED_HOSTS = new Set(["arxiv.org", "doi.org", "en.wikipedia.org", "simple.wikipedia.org", "www.w3.org", "json-schema.org"]);
 
-/** Time allowed for the production build that the tests inspect. */
+/** The most a full production build of the page may take inside `beforeAll`. */
 const BUILD_TIMEOUT_MS = 120_000;
 
 let html = "";
@@ -46,7 +46,7 @@ describe("built page", () => {
         expect(text.includes(call), `${name} contains ${call}`).toBe(false);
       }
       for (const match of text.matchAll(/https?:\/\/([a-z0-9.-]+)/g)) {
-        expect(NAMED_HOSTS.has(match[1] ?? ""), `${name} names ${match[1] ?? ""}`).toBe(true);
+        expect(NAMED_HOSTS.has(match[1] ?? ""), `${name} names ${String(match[1])}`).toBe(true);
       }
     }
   });
