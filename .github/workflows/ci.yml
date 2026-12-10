@@ -34,7 +34,10 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm compare:golden
-      - run: pnpm compare:interaction
+      - name: Compare interaction with the original page
+        run: |
+          git show 2961972:index.html > "$RUNNER_TEMP/original.html"
+          pnpm compare:interaction "$RUNNER_TEMP/original.html" "$RUNNER_TEMP/interaction"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
