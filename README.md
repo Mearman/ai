@@ -1,16 +1,42 @@
 # ai
 
 > Interactive dependency graph of machine learning and neural network concepts.
-> Static HTML, no build step.
+> TypeScript · vanilla-extract · Vite · GitHub Pages
 
 ## What it is
 
-`index.html` is a single self-contained page titled "Machine learning and neural networks, from first principles: dependency graph". It shows about 140 concepts as a graph, where each edge points from a concept to the ideas it depends on. Entries link out to arXiv, DOI and Wikipedia sources.
+A page titled "Machine learning and neural networks, from first principles: dependency graph". It shows about 140 concepts as a graph, where each edge points from a concept to the ideas it depends on, either layered by dependency or laid out as a timeline. Entries link out to arXiv, DOI and Wikipedia sources.
 
 Published at <https://mearman.github.io/ai/>.
 
-## Working on it
+## Getting started
 
-- There is no build, dependency install or test. Edit `index.html` and open it in a browser.
-- The page must stay one file with no external scripts, analytics or tracking.
-- GitHub Pages serves the `main` branch root. A push to `main` republishes the site.
+Prerequisites: Node.js 22.12 or later and pnpm. Install with `pnpm install`, then `pnpm dev` serves the page with hot reload.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm typecheck` | Type-checks the project with `tsc` (strict). |
+| `pnpm test` | Runs the Vitest suite. |
+| `pnpm build` | Type-checks, then builds the site into `dist/`. |
+| `pnpm golden:capture` | Records the rendered graph of a page into a JSON fixture (see below). |
+
+`pnpm test:search` runs the slow layout-search tests and `pnpm precompute-layout` recomputes the stored layout. Both are long-running and are not part of CI.
+
+## Architecture
+
+- `src/data/` holds the concepts, categories, prose, references, emergence years and the stored layout as typed modules.
+- `src/graph/` builds the graph (order, depth, ancestors and descendants) from the data.
+- `src/layout/` turns the graph and the stored layout into card positions and routed edge paths, with no DOM access. `src/layout/search/` is the search that produces a stored layout; it does not reproduce the current stored layout exactly (see issue 1 in this repository).
+- `src/visuals/` draws each concept's picture as SVG markup, and holds the colour tokens for the pictures.
+- `src/app/` is the DOM: pan and zoom, cards, the maximised card, edge labels, the timeline, search and the area filter.
+- `src/styles/` is the vanilla-extract styling. Class names are generated, so TypeScript imports them; do not write class names as strings.
+
+The stored layout is checked against the graph by a signature, and a mismatch throws instead of falling back to a search at load time.
+
+## Conventions and checks
+
+- `test/golden.json` records node positions, routed edge paths and the computed style of every card element in both colour schemes, taken from the original single-file page (commit 2961972). The tests and `scripts/compare-golden.mjs` compare the build against it. A difference is a bug in the code, never a reason to edit the fixture.
+- The page makes no network requests of its own and has no analytics or third-party scripts.
+- `index.html` declares `darkreader-lock` and `color-scheme` meta tags so the Dark Reader extension leaves the page's own light and dark themes alone.
+- `dist/` is never committed. CI builds the site and deploys it to GitHub Pages on a push to `main`.
+- Commits use Conventional Commits.
