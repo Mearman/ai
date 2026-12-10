@@ -60,9 +60,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:search
 
+  # deploy and release wait for the build only: the layout search takes minutes and is a required check on pull requests, so a slow
+  # runner on main must not hold back the site.
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [build, test-search]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -76,7 +78,7 @@ jobs:
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [build, test-search]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
