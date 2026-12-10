@@ -61,11 +61,11 @@ describe("progressive web app", () => {
     for (const icon of manifest.icons) expect(existsSync(join(outDir, icon.src)), icon.src).toBe(true);
   });
 
-  it("links the manifest and a theme colour for each colour scheme", () => {
+  it("links the manifest and one theme colour that the theme control keeps current", () => {
     const html = readFileSync(join(outDir, "index.html"), "utf8");
     expect(html).toContain('<link rel="manifest" href="/ai/manifest.webmanifest">');
-    expect(html).toContain('media="(prefers-color-scheme: light)" content="#fafaf7"');
-    expect(html).toContain('media="(prefers-color-scheme: dark)" content="#131316"');
+    expect(html).toContain('<meta name="theme-color" content="#fafaf7">');
+    expect(html.match(/<meta name="theme-color"/g)).toHaveLength(1);
     expect(html).toContain('<meta name="darkreader-lock">');
   });
 
