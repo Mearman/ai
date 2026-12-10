@@ -58,6 +58,7 @@ function cross(e: SearchEdge, f: SearchEdge): number {
   if (d1 * d2 >= 0) return 0;
   const d3 = orient(x1, y1, x2, y2, x3, y3);
   const d4 = orient(x1, y1, x2, y2, x4, y4);
+
   return d3 * d4 < 0 ? 1 : 0;
 }
 
@@ -72,6 +73,7 @@ function hit(e: SearchEdge, n: SearchNode): number {
   const xb = x1 + k * (n.col + 0.5 - y1);
   const lo = xt < xb ? xt : xb;
   const hi = xt < xb ? xb : xt;
+
   return hi > n.s - THR && lo < n.s + THR ? 1 : 0;
 }
 
@@ -83,16 +85,25 @@ function hit(e: SearchEdge, n: SearchNode): number {
  */
 export class SlotSearch {
   cols: SearchNode[][] = [];
+
   occ: (SearchNode | null)[][] = [];
+
   nc: number;
+
   readonly edges: SearchEdge[];
+
   readonly nslot: number;
+
   private readonly len: number;
+
   private readonly vlen: number;
+
   private stamp = 0;
+
   private readonly byId = new Map<string, SearchNode>();
 
   readonly nodes: readonly SearchNode[];
+
   private readonly options: ResolvedSearchOptions;
 
   constructor(graph: Graph, nodes: readonly SearchNode[], options: ResolvedSearchOptions) {
@@ -117,6 +128,7 @@ export class SlotSearch {
   private lookup(id: string): SearchNode {
     const found = this.byId.get(id);
     if (found === undefined) throw new Error(`no card for ${id}`);
+
     return found;
   }
 
@@ -128,14 +140,16 @@ export class SlotSearch {
         n.yc = i - (c.length - 1) / 2;
       });
     };
-    const agg = (v: number[]): number | null => {
+    const agg = (v: readonly number[]): number | null => {
       if (v.length === 0) return null;
       if (!useMedian) return v.reduce((a, b) => a + b, 0) / v.length;
-      v.sort((a, b) => a - b);
-      const m = v.length >> 1;
-      return v.length % 2 ? at(v, m) : (at(v, m - 1) + at(v, m)) / 2;
+      const sorted = [...v].sort((a, b) => a - b);
+      const m = sorted.length >> 1;
+
+      return sorted.length % 2 ? at(sorted, m) : (at(sorted, m - 1) + at(sorted, m)) / 2;
     };
-    const sweep = (c: SearchNode[], useKids: boolean): void => {
+    const sweep = (index: number, useKids: boolean): void => {
+      const c = at(this.cols, index);
       for (const n of c) {
         const a = agg((useKids ? n.node.kids : n.node.deps).map((id) => this.lookup(id).yc));
         n.bc = a === null ? n.yc : a;
@@ -151,8 +165,8 @@ export class SlotSearch {
       setY(c);
     }
     for (let it = 0; it < 14; it++) {
-      for (let ci = 1; ci < this.nc; ci++) sweep(at(this.cols, ci), false);
-      for (let cj = this.nc - 2; cj >= 0; cj--) sweep(at(this.cols, cj), true);
+      for (let ci = 1; ci < this.nc; ci++) sweep(ci, false);
+      for (let cj = this.nc - 2; cj >= 0; cj--) sweep(cj, true);
     }
   }
 
@@ -184,6 +198,7 @@ export class SlotSearch {
         if (n.col > f.a.col && n.col < f.b.col) tot += HIT * hit(f, n);
       }
     }
+
     return tot;
   }
 
@@ -202,6 +217,7 @@ export class SlotSearch {
     }
     let plen = 0;
     for (const e of E) plen += Math.hypot((e.a.s - e.b.s) * SLOTW, (e.b.col - e.a.col - 0.5) * LEVELH);
+
     return {
       crossings: c,
       hits: h,
@@ -278,6 +294,7 @@ export class SlotSearch {
       const c2 = this.lookup(kid).col - 1;
       if (c2 < hi) hi = c2;
     }
+
     return [lo, hi];
   }
 
@@ -359,6 +376,7 @@ export class SlotSearch {
     let seed = this.options.seed;
     const rnd = (): number => {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+
       return seed / 4294967296;
     };
     for (let it = 0; it < iters; it++) {
@@ -425,6 +443,7 @@ export class SlotSearch {
     }
     this.restore(bestSnap);
     this.dropEmptyRows();
+
     return this.metrics();
   }
 }

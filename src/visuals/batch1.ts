@@ -1,15 +1,16 @@
 import { DET, R, C, E, L, P, D, A, T, GRID, BARS, CURVE, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
 
 export const batch1: Record<string, Visual> = {};
-const VIS = batch1;
-function head(x: number,y: number,ux: number,uy: number,col?: Colour){ var l=Math.hypot(ux,uy)||1; ux/=l; uy/=l; var bx=x-ux*8,by=y-uy*8,px=-uy*4.5,py=ux*4.5;
+
+function head(x: number,y: number,ux: number,uy: number,col?: Colour){ const l=Math.hypot(ux,uy)||1; ux/=l; uy/=l; const bx=x-ux*8,by=y-uy*8,px=-uy*4.5,py=ux*4.5;
+
   return P([[x,y],[bx+px,by+py],[bx-px,by-py]],{closed:true,f:col||"ink"}); }
 function clamp(v: number,a: number,b: number){ return Math.max(a,Math.min(b,v)); }
 
-VIS.linalg = {
+batch1.linalg = {
   cap: "A matrix times a vector: each output entry is the dot product of one matrix row with the vector (here 2*1 + 1*2 + 0*3 = 4). Stacked dot products are what every neural-network layer computes.",
   draw: function(){
-    var W=[[1,0,2],[2,1,0],[0,1,1]], x=[1,2,3], y=[7,4,5], out=[];
+    const W=[[1,0,2],[2,1,0],[0,1,1]], x=[1,2,3], y=[7,4,5], out=[];
     out.push(GRID(30,36,3,3,26,26,function(r,c){ return {f:"a",op:0.2+0.2*W[r]![c]!,t:W[r]![c],fs:11}; }));
     out.push(GRID(146,36,3,1,26,26,function(r){ return {f:"b",op:0.35+0.15*r,t:x[r],fs:11}; }));
     out.push(GRID(214,36,3,1,26,26,function(r){ return {f:"c",op:0.3+0.1*r,t:y[r],fs:11}; }));
@@ -20,31 +21,33 @@ VIS.linalg = {
     out.push(R(211,61.5,32,31,{s:"ink",sw:2,rx:4,dash:"4 3"}));
     out.push(T(160,134,"row · x  =  2·1 + 1·2 + 0·3  =  4",{fs:11}));
     out.push(T(160,152,"dot product = multiply pairs, then add",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.calc = {
+batch1.calc = {
   cap: "The derivative is the slope of the tangent: a tiny step dx (amber) changes the output by dy (green) = slope * dx. The chain rule multiplies such slopes along a chain of functions.",
   draw: function(){
-    var out=[], ax=30, ay=20, w=260, h=105;
+    const out=[], ax=30, ay=20, w=260, h=105;
     out.push(AXES(ax,ay,w,h));
     out.push(CURVE(ax,ay,w,h,function(t){return t*t;},{s:"a",sw:3}));
-    var px=186, py=87.2, m=-0.4846;
+    const px=186, py=87.2, m=-0.4846;
     out.push(L(120,py+m*(120-px),270,py+m*(270-px),{s:"d",sw:2}));
     out.push(L(px,py,226,py,{s:"b",sw:3}), L(226,py,226,py+m*40,{s:"c",sw:3}));
     out.push(C(px,py,4.5,{f:"ink"}));
     out.push(T(206,104,"dx",{fs:11,f:"b",b:1}), T(236,80,"dy",{fs:11,f:"c",b:1}));
     out.push(T(52,40,"loss(w)",{fs:11,a:"s"}), T(104,136,"tangent slope = dy/dx",{fs:10,f:"d",a:"s"}));
     out.push(T(160,156,"chain rule: dL/dx = dL/dg · dg/dx",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.prob = {
+batch1.prob = {
   cap: "Areas are probabilities: P(rain)=0.3 sets the column width, P(umbrella | rain)=0.8 sets the height inside it, and their product is the joint area. All four areas sum to 1.",
   draw: function(){
-    var out=[], x0=24,y0=26,W=150,H=100, wr=0.3*W, ws=0.7*W;
+    const out=[], x0=24,y0=26,W=150,H=100, wr=0.3*W, ws=0.7*W;
     out.push(R(x0,y0,wr,0.8*H,{f:"b",s:"bg",sw:1.5}), R(x0,y0+0.8*H,wr,0.2*H,{f:"mut",op:0.5,s:"bg",sw:1.5}));
     out.push(R(x0+wr,y0,ws,0.1*H,{f:"b",s:"bg",sw:1.5}), R(x0+wr,y0+0.1*H,ws,0.9*H,{f:"mut",op:0.5,s:"bg",sw:1.5}));
     out.push(R(x0,y0,W,H,{s:"ink",sw:2}));
@@ -53,78 +56,83 @@ VIS.prob = {
     out.push(R(196,38,10,10,{f:"b"}), T(212,47,"umbrella",{a:"s",fs:10}), R(196,56,10,10,{f:"mut",op:0.5}), T(212,65,"no umbrella",{a:"s",fs:10}));
     out.push(T(196,92,"P(rain, umb.)",{a:"s",fs:10}), T(196,106,"= P(rain)·P(umb | rain)",{a:"s",fs:10}), T(196,120,"= 0.3 × 0.8 = 0.24",{a:"s",fs:10,b:1}));
     out.push(T(160,152,"joint = marginal × conditional;  areas sum to 1",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.stats = {
+batch1.stats = {
   cap: "Single samples (blue) scatter widely around the true mean; the average of n=5 samples (green) is much tighter, by a factor of sqrt(5). Averaging more data shrinks sampling noise.",
   draw: function(){
-    var out=[], x=20,w=280,y=20,h=105, s=0.17, g=function(t: number,sg: number){return Math.exp(-Math.pow((t-0.5)/sg,2)/2);};
+    const out=[], x=20,w=280,y=20,h=105, s=0.17, g=function(t: number,sg: number){return Math.exp(-Math.pow((t-0.5)/sg,2)/2);};
     out.push(L(x,y+h,x+w,y+h,{s:"mut",sw:1.5}));
     out.push(CURVE(x,y,w,h,function(t){return 0.45*g(t,s);},{s:"a",sw:2.5}));
     out.push(CURVE(x,y,w,h,function(t){return 1.0*g(t,s/Math.sqrt(5));},{s:"c",sw:2.5}));
     out.push(L(160,y+4,160,y+h+8,{s:"ink",sw:1.5,dash:"4 3"}));
-    for(var i=0;i<6;i++){ var t=0.5+(rnd(i+11)-0.5)*0.62; out.push(C(x+t*w,y+h+9,4,{f:"a"})); }
+    for(let i=0;i<6;i++){ const t=0.5+(rnd(i+11)-0.5)*0.62; out.push(C(x+t*w,y+h+9,4,{f:"a"})); }
     out.push(C(x+0.5*w+6,y+h+9,4,{f:"c",s:"ink",sw:1}));
     out.push(T(8,34,"samples",{a:"s",f:"a",fs:10,b:1}), T(8,48,"spread σ",{a:"s",f:"a",fs:10}));
     out.push(T(204,34,"mean of 5",{a:"s",f:"c",fs:10,b:1}), T(204,48,"spread σ/√5",{a:"s",f:"c",fs:10}));
     out.push(T(166,16,"true mean",{a:"s",fs:9,f:"mut"}));
     out.push(T(160,160,"more samples, narrower estimate",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.info = {
+batch1.info = {
   cap: "Entropy is the average surprise (-log2 p) in bits. A uniform 4-way choice needs 2 bits; a peaked distribution is more predictable and needs only about 1.36 bits.",
   draw: function(){
-    var out=[], u=[.25,.25,.25,.25], k=[.7,.1,.1,.1];
-    function H(p: number[]){return -p.reduce(function(a: number,v: number){return a+v*Math.log(v)/Math.LN2;},0);}
+    const out=[], u=[.25,.25,.25,.25], k=[.7,.1,.1,.1];
+    function H(p: readonly number[]){return -p.reduce(function(a: number,v: number){return a+v*Math.log(v)/Math.LN2;},0);}
     out.push(BARS(24,25,124,90,u,{f:"a",max:0.7,gap:8}), BARS(172,25,124,90,k,{f:"e",max:0.7,gap:8}));
     out.push(T(86,134,"uniform: H = "+H(u).toFixed(2)+" bits",{fs:11,b:1}), T(234,134,"peaked: H = "+H(k).toFixed(2)+" bits",{fs:11,b:1}));
     out.push(T(160,154,"H = −Σ p · log₂ p   (average surprise)",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.optim = {
+batch1.optim = {
   cap: "Contours are equal-loss rings. The gradient (pink) points uphill, so we step the opposite way (green), toward the minimum. Too large a step overshoots and zig-zags across the narrow valley.",
   draw: function(){
-    var out=[], cx=160, cy=80;
+    const out=[], cx=160, cy=80;
     [20,45,70,95].forEach(function(r,i){ out.push(E(cx,cy,r,r/2,{s:"mut",sw:1.5,op:0.9})); });
-    var dx=-65, dy=-28, pts: Point[]=[[cx+dx,cy+dy]];
-    for(var i=0;i<4;i++){ dx=dx-0.6*dx/2; dy=dy-0.6*2*dy; pts.push([cx+dx,cy+dy]); }
+    let dx=-65, dy=-28, pts: Point[]=[[cx+dx,cy+dy]];
+    for(let i=0;i<4;i++){ dx=dx-0.6*dx/2; dy=dy-0.6*2*dy; pts.push([cx+dx,cy+dy]); }
     out.push(P(pts,{s:"mut",sw:1.5,dash:"3 3"}));
-    pts.forEach(function(p,i){ out.push(C(p[0]!,p[1]!,i?3:4.5,{f:i?"mut":"ink"})); });
+    pts.forEach(function(p,i){ out.push(C(p[0],p[1],i?3:4.5,{f:i?"mut":"ink"})); });
     out.push(A(95,52,81,28,{s:"d",sw:3}), A(95,52,109,76,{s:"c",sw:3}));
     out.push(C(cx,cy,4.5,{f:"c",s:"ink",sw:1.5}), T(cx+12,cy+4,"min",{a:"s",fs:10}));
     out.push(T(8,150,"gradient: steepest uphill",{a:"s",f:"d",fs:10,b:1}), T(8,165,"step = − η · gradient (downhill)",{a:"s",f:"c",fs:10,b:1}));
+
     return out;
   }
 };
 
-VIS.numerics = {
+batch1.numerics = {
   cap: "Each format splits its bits into sign, exponent (range) and mantissa (precision). bf16 keeps fp32's range with far fewer bits; fp8 has very little of both, so careful scaling is needed.",
   draw: function(){
-    var out=[], u=5.2, x0=58, rows=[["fp32",1,8,23,"±3e38 · 7 digits"],["bf16",1,8,7,"±3e38 · 2 digits"],["fp16",1,5,10,"±65504 · 3 digits"],["fp8",1,4,3,"±448 · 1 digit"]] as const;
+    const out=[], u=5.2, x0=58, rows=[["fp32",1,8,23,"±3e38 · 7 digits"],["bf16",1,8,7,"±3e38 · 2 digits"],["fp16",1,5,10,"±65504 · 3 digits"],["fp8",1,4,3,"±448 · 1 digit"]] as const;
     rows.forEach(function(r,i){
-      var y=22+i*27, x=x0;
-      out.push(T(x0-6,y+14,r[0]!,{a:"e",fs:11,b:1}));
-      out.push(R(x,y,r[1]!*u,18,{f:"d",s:"ink",sw:1.2})); x+=r[1]!*u;
-      out.push(R(x,y,r[2]!*u,18,{f:"b",s:"ink",sw:1.2})); x+=r[2]!*u;
-      out.push(R(x,y,r[3]!*u,18,{f:"a",s:"ink",sw:1.2})); x+=r[3]!*u;
-      out.push(T(x+6,y+13,r[4]!,{a:"s",fs:9}));
+      let y=22+i*27, x=x0;
+      out.push(T(x0-6,y+14,r[0],{a:"e",fs:11,b:1}));
+      out.push(R(x,y,r[1]*u,18,{f:"d",s:"ink",sw:1.2})); x+=r[1]*u;
+      out.push(R(x,y,r[2]*u,18,{f:"b",s:"ink",sw:1.2})); x+=r[2]*u;
+      out.push(R(x,y,r[3]*u,18,{f:"a",s:"ink",sw:1.2})); x+=r[3]*u;
+      out.push(T(x+6,y+13,r[4],{a:"s",fs:9}));
     });
     out.push(DET([R(58,134,10,10,{f:"d"}), T(72,143,"sign",{a:"s",fs:9}), R(110,134,10,10,{f:"b"}), T(124,143,"exponent = range",{a:"s",fs:9}), R(210,134,10,10,{f:"a"}), T(224,143,"mantissa = precision",{a:"s",fs:9})]));
+
     return out;
   }
 };
 
-VIS.lowrank = {
+batch1.lowrank = {
   cap: "A big 8x8 matrix (64 numbers) is approximated by a tall 8x2 times a wide 2x8 matrix (32 numbers). The singular values on the right drop fast, so keeping the first two captures most of the matrix.",
   draw: function(){
-    var out=[];
-    var u1=function(r: number){return .5+.45*Math.sin(r*1.3);}, v1=function(c: number){return .5+.45*Math.cos(c*1.1);}, u2=function(r: number){return .5+.45*Math.cos(r*.8+1);}, v2=function(c: number){return .5+.45*Math.sin(c*.9+2);};
+    const out=[];
+    const u1=function(r: number){return .5+.45*Math.sin(r*1.3);}, v1=function(c: number){return .5+.45*Math.cos(c*1.1);}, u2=function(r: number){return .5+.45*Math.cos(r*.8+1);}, v2=function(c: number){return .5+.45*Math.sin(c*.9+2);};
     out.push(GRID(14,38,8,8,8,8,function(r,c){ return {f:"a",op:0.1+0.85*clamp((u1(r)*v1(c)+.5*u2(r)*v2(c))/1.0,0,1)}; },{gap:1,rx:1}));
     out.push(T(50,30,"W  8×8",{fs:10,b:1}), T(100,76,"≈",{fs:22}));
     out.push(GRID(116,38,8,2,10,8,function(r,c){ return {f:"b",op:0.15+0.8*(c?u2(r):u1(r))*0.9}; },{gap:1,rx:1}), T(126,30,"U 8×2",{fs:10,b:1}));
@@ -133,58 +141,64 @@ VIS.lowrank = {
     out.push(BARS(246,38,56,72,[1,.55,.2,.1,.05],{f:["b","b","mut","mut","mut"] as const,gap:4,max:1}));
     out.push(T(274,30,"singular values",{fs:9}), T(262,124,"keep",{fs:9,f:"b"}));
     out.push(T(100,128,"64 numbers  →  2 × (8+8) = 32",{fs:11}));
+
     return out;
   }
 };
 
-VIS.symbols = {
+batch1.symbols = {
   cap: "The same word cut at three levels: one word-token, three subwords, or eleven characters. Smaller units mean a tiny vocabulary but long sequences; bigger units mean short sequences but a huge vocabulary.",
   draw: function(){
-    var out=[], x0=56, cw=20, word="unhappiness";
+    const out=[], x0=56, cw=20, word="unhappiness";
     out.push(R(x0,24,220,24,{f:"a",op:0.35,s:"a",sw:1.5,rx:4}), T(x0+110,41,word,{fs:12}));
-    ([["un",2],["happi",5],["ness",4]] as const).reduce(function(x,p){ out.push(R(x+1,60,p[1]!*cw-2,24,{f:"e",op:0.35,s:"e",sw:1.5,rx:4}), T(x+p[1]!*cw/2,77,p[0]!,{fs:12})); return x+p[1]!*cw; },x0);
+    ([["un",2],["happi",5],["ness",4]] as const).reduce(function(x,p){ out.push(R(x+1,60,p[1]*cw-2,24,{f:"e",op:0.35,s:"e",sw:1.5,rx:4}), T(x+p[1]*cw/2,77,p[0],{fs:12}));
+
+ return x+p[1]*cw; },x0);
     word.split("").forEach(function(ch,i){ out.push(R(x0+i*cw+1,96,cw-2,24,{f:"b",op:0.4,s:"b",sw:1.5,rx:3}), T(x0+i*cw+cw/2,113,ch,{fs:11})); });
     out.push(T(50,41,"word",{a:"e",fs:10,b:1}), T(50,77,"subword",{a:"e",fs:10,b:1}), T(50,113,"char",{a:"e",fs:10,b:1}));
     out.push(T(284,41,"1",{a:"s",fs:12,b:1}), T(284,77,"3",{a:"s",fs:12,b:1}), T(284,113,"11",{a:"s",fs:12,b:1}));
     out.push(T(160,140,"vocabulary:  huge   ·   ~50k   ·   ~100",{fs:10,f:"mut"}), T(160,156,"tokens per word:  1  ·  3  ·  11",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.autoreg = {
+batch1.autoreg = {
   cap: "Each row predicts the next token (green, dashed) from all tokens before it (blue). Multiplying these step-by-step conditional probabilities gives the probability of the whole sentence.",
   draw: function(){
-    var out=[], toks=["The","cat","sat","on","mat"], w=34, g=4;
-    for(var i=0;i<4;i++){
-      var y=18+i*29;
-      for(var j=0;j<=i;j++) out.push(R(12+j*(w+g),y,w,20,{f:"a",op:0.3,s:"a",sw:1.5,rx:4}), T(12+j*(w+g)+w/2,y+14,toks[j]!,{fs:10}));
+    const out=[], toks=["The","cat","sat","on","mat"], w=34, g=4;
+    for(let i=0;i<4;i++){
+      const y=18+i*29;
+      for(let j=0;j<=i;j++) out.push(R(12+j*(w+g),y,w,20,{f:"a",op:0.3,s:"a",sw:1.5,rx:4}), T(12+j*(w+g)+w/2,y+14,toks[j]!,{fs:10}));
       out.push(R(12+(i+1)*(w+g),y,w,20,{f:"c",op:0.45,s:"c",sw:2,rx:4,dash:"4 2"}), T(12+(i+1)*(w+g)+w/2,y+14,toks[i+1]!,{fs:10,b:1}));
       out.push(T(206,y+14,"P("+toks[i+1]+" | "+toks.slice(0,i+1).join(" ")+")",{a:"s",fs:9}));
     }
     out.push(T(160,146,"P(sentence) = product of the P(…) above",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.ngram = {
+batch1.ngram = {
   cap: "A trigram model looks only at the last two tokens (blue) and reads next-token probabilities from raw counts. A continuation never seen in training gets probability exactly 0: the sparsity problem.",
   draw: function(){
-    var out=[], t=["the","cat","sat","on","the"], w=38, g=5, x0=20;
-    t.forEach(function(s,i){ var hi=i>=3; out.push(R(x0+i*(w+g),20,w,22,{f:hi?"a":"card",op:hi?0.45:1,s:hi?"a":"ink",sw:1.5,rx:4}), T(x0+i*(w+g)+w/2,35,s,{fs:10})); });
+    const out=[], t=["the","cat","sat","on","the"], w=38, g=5, x0=20;
+    t.forEach(function(s,i){ const hi=i>=3; out.push(R(x0+i*(w+g),20,w,22,{f:hi?"a":"card",op:hi?0.45:1,s:hi?"a":"ink",sw:1.5,rx:4}), T(x0+i*(w+g)+w/2,35,s,{fs:10})); });
     out.push(R(x0+5*(w+g),20,w,22,{f:"c",op:0.4,s:"c",sw:2,rx:4,dash:"4 2"}), T(x0+5*(w+g)+w/2,36,"?",{fs:13,b:1}));
     out.push(L(149,48,230,48,{s:"a",sw:2}), A(189,48,189,64,{s:"a",sw:2}));
-    var cnt=[5,3,1,0], nm=["mat","floor","hat","sky"], bw=27, gp=14, bx=60;
+    const cnt=[5,3,1,0], nm=["mat","floor","hat","sky"], bw=27, gp=14, bx=60;
     out.push(BARS(bx,68,150,56,cnt,{f:["c","c","c","d"] as const,gap:gp,max:5}));
-    cnt.forEach(function(c,i){ var x=bx+i*(bw+gp)+bw/2; out.push(T(x,121-(c/5*56),String(c),{fs:10,b:1}), T(x,136,nm[i]!,{fs:10}), T(x,149,(c/9).toFixed(2),{fs:9,f:"mut"})); });
+    cnt.forEach(function(c,i){ const x=bx+i*(bw+gp)+bw/2; out.push(T(x,121-(c/5*56),String(c),{fs:10,b:1}), T(x,136,nm[i]!,{fs:10}), T(x,149,(c/9).toFixed(2),{fs:9,f:"mut"})); });
     out.push(T(216,102,"never seen:",{a:"s",fs:10,f:"d"}), T(216,115,"P = 0",{a:"s",fs:11,f:"d",b:1}));
+
     return out;
   }
 };
 
-VIS.bpe = {
+batch1.bpe = {
   cap: "Start from characters and repeatedly merge the most frequent adjacent pair into a new vocabulary symbol: l+o becomes lo, then lo+w becomes low. Amber marks the pair about to merge, green the new token.",
   draw: function(){
-    var out=[], w=34, g=4, x0=50;
+    const out=[], w=34, g=4, x0=50;
     function bx(i: number){return x0+i*(w+g);}
     ["l","o","w","e","r"].forEach(function(s,i){ out.push(R(bx(i),22,w,24,{f:i<2?"b":"card",op:i<2?0.5:1,s:"ink",sw:1.5,rx:4}), T(bx(i)+w/2,39,s,{fs:12})); });
     out.push(R(bx(0),60,2*w+g,24,{f:"c",op:0.5,s:"ink",sw:1.5,rx:4}), T(bx(0)+w+g/2,77,"lo",{fs:12}));
@@ -196,14 +210,15 @@ VIS.bpe = {
     out.push(T(8,39,"chars",{a:"s",fs:9}), T(8,77,"merge 1",{a:"s",fs:9}), T(8,115,"merge 2",{a:"s",fs:9}));
     out.push(T(246,39,"5 tokens",{a:"s",fs:10}), T(246,77,"4 tokens",{a:"s",fs:10}), T(246,115,"3 tokens",{a:"s",fs:10}));
     out.push(T(160,140,"new vocabulary entries:  lo,  low",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.embed = {
+batch1.embed = {
   cap: "A token ID selects one row of a learned table: that row is the token's vector. Training places similar tokens (cat, dog) close together and unrelated ones (car, bus) far away.",
   draw: function(){
-    var out=[], row=3;
+    const out=[], row=3;
     out.push(R(6,64,40,24,{f:"card",s:"ink",sw:1.5,rx:4}), T(26,80,"cat",{fs:11}), T(26,58,"id 3",{fs:9,f:"mut"}));
     out.push(A(47,76,66,76,{s:"ink",sw:2,hs:6}));
     out.push(GRID(70,28,6,3,16,14,function(r,c){ return {f:r==row?"b":"a",op:r==row?0.8:0.15+0.5*rnd(r*3+c+1)}; },{gap:1.5}));
@@ -212,49 +227,53 @@ VIS.embed = {
     out.push(A(128,81,168,81,{s:"ink",sw:2,hs:6}));
     out.push(R(172,24,132,104,{f:"card",s:"mut",sw:1.5,rx:6}));
     ([[216,52,"cat","a"],[236,42,"kitten","a"],[200,72,"dog","a"],[270,100,"car","b"],[288,85,"truck","b"],[262,116,"bus","b"]] as const).forEach(function(p){
-      out.push(C(p[0]!,p[1],5,{f:p[3],s:"ink",sw:1})); out.push(T(p[0]!+(p[0]!>280?-8:8),p[1]!+(p[0]!>280?-8:4),p[2]!,{a:p[0]!>280?"e":"s",fs:9}));
+      out.push(C(p[0],p[1],5,{f:p[3],s:"ink",sw:1})); out.push(T(p[0]+(p[0]>280?-8:8),p[1]+(p[0]>280?-8:4),p[2],{a:p[0]>280?"e":"s",fs:9}));
     });
     out.push(T(238,141,"vector space (2-D view)",{fs:9,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.w2v = {
+batch1.w2v = {
   cap: "Skip-gram: the centre word (amber) is trained to predict the words in a window around it (green). Words that appear in similar contexts end up with similar vectors.",
   draw: function(){
-    var out=[], t=["the","quick","brown","fox","jumps","over"], w=42, g=3, x0=26, y=108, c=3;
+    const out=[], t=["the","quick","brown","fox","jumps","over"], w=42, g=3, x0=26, y=108, c=3;
     function cxs(i: number){return x0+i*(w+g)+w/2;}
-    t.forEach(function(s,i){ var ctx=i!=c&&Math.abs(i-c)<=2; out.push(R(x0+i*(w+g),y,w,22,{f:i==c?"b":(ctx?"c":"card"),op:i==c?0.8:(ctx?0.5:1),s:ctx||i==c?"ink":"mut",sw:1.5,rx:4}), T(cxs(i),y+15,s,{fs:10})); });
-    [1,2,4,5].forEach(function(i){ var dx=Math.abs(cxs(i)-cxs(c)), mx=(cxs(i)+cxs(c))/2;
+    t.forEach(function(s,i){ const ctx=i!=c&&Math.abs(i-c)<=2; out.push(R(x0+i*(w+g),y,w,22,{f:i==c?"b":(ctx?"c":"card"),op:i==c?0.8:(ctx?0.5:1),s:ctx||i==c?"ink":"mut",sw:1.5,rx:4}), T(cxs(i),y+15,s,{fs:10})); });
+    [1,2,4,5].forEach(function(i){ const dx=Math.abs(cxs(i)-cxs(c)), mx=(cxs(i)+cxs(c))/2;
       out.push(D("M"+cxs(c)+","+(y-2)+" Q"+mx+","+(y-2-dx*1.05)+" "+cxs(i)+","+(y-2),{s:"c",sw:2.5}));
       out.push(head(cxs(i),y-2,cxs(i)-mx,dx*1.05,"c")); });
     out.push(T(160,30,"centre word predicts its neighbours",{fs:10,b:1}));
     out.push(T(160,150,"window = ±2 words",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.corpus = {
+batch1.corpus = {
   cap: "A pretraining corpus is a mixture of sources; web crawl dominates by volume while code, books, reference and papers are smaller slices. Total size is on the order of trillions of tokens (mix shown is illustrative).",
   draw: function(){
-    var out=[], segs=[["web",70,"a"],["code",12,"c"],["books",8,"b"],["wiki",5,"e"],["papers",5,"d"]] as const, x=20;
-    for(var i=0;i<14;i++) out.push(R(20+i*20.6,22,14,18,{f:"card",s:"mut",sw:1.2,rx:2,op:1-i*0.04}), L(23+i*20.6,28,31+i*20.6,28,{s:"mut",sw:1.5}), L(23+i*20.6,34,31+i*20.6,34,{s:"mut",sw:1.5}));
+    let out=[], segs=[["web",70,"a"],["code",12,"c"],["books",8,"b"],["wiki",5,"e"],["papers",5,"d"]] as const, x=20;
+    for(let i=0;i<14;i++) out.push(R(20+i*20.6,22,14,18,{f:"card",s:"mut",sw:1.2,rx:2,op:1-i*0.04}), L(23+i*20.6,28,31+i*20.6,28,{s:"mut",sw:1.5}), L(23+i*20.6,34,31+i*20.6,34,{s:"mut",sw:1.5}));
     out.push(T(160,58,"≈ 10¹³ tokens of text",{fs:11,b:1}));
-    segs.forEach(function(s){ var w=2.8*s[1]!; out.push(R(x,68,w,32,{f:s[2],s:"bg",sw:1.5})); x+=w; });
-    var lx=[[20,0],[100,1],[170,2],[240,3]];
-    segs.forEach(function(s,i){ var px=20+(i%3)*100, py=i<3?118:134; out.push(DET([R(px,py-9,10,10,{f:s[2]}), T(px+14,py,s[0]+" "+s[1]+"%",{a:"s",fs:10})])); });
+    segs.forEach(function(s){ const w=2.8*s[1]; out.push(R(x,68,w,32,{f:s[2],s:"bg",sw:1.5})); x+=w; });
+    const lx=[[20,0],[100,1],[170,2],[240,3]];
+    segs.forEach(function(s,i){ const px=20+(i%3)*100, py=i<3?118:134; out.push(DET([R(px,py-9,10,10,{f:s[2]}), T(px+14,py,s[0]+" "+s[1]+"%",{a:"s",fs:10})])); });
+
     return out;
   }
 };
 
-VIS.curation = {
+batch1.curation = {
   cap: "Raw documents pass through filters: remove exact or near duplicates (pink), then drop low-quality text (amber). What remains is mixed in chosen proportions (right bars). 20 documents become 10.",
   draw: function(){
-    var out=[], dup: Record<number,number>={2:1,7:1,11:1,17:1}, low: Record<number,number>={0:1,5:1,9:1,13:1,15:1,19:1}, xs=[12,86,160];
+    const out=[], dup: Record<number,number>={2:1,7:1,11:1,17:1}, low: Record<number,number>={0:1,5:1,9:1,13:1,15:1,19:1}, xs=[12,86,160];
     xs.forEach(function(x0,s){
-      out.push(GRID(x0,40,4,5,9,9,function(r,c){ var i=r*5+c, isd=dup[i], isl=low[i];
+      out.push(GRID(x0,40,4,5,9,9,function(r,c){ const i=r*5+c, isd=dup[i], isl=low[i];
         if(s>=1&&isd) return {f:"none",s:"mut",sw:1,op:0.7};
         if(s>=2&&isl) return {f:"none",s:"mut",sw:1,op:0.7};
+
         return {f:isd?"d":(isl?"b":"a")}; },{gap:2,rx:1.5}));
       if(s<2) out.push(A(x0+57,60,x0+72,60,{s:"mut",sw:2,hs:6}));
     });
@@ -263,17 +282,18 @@ VIS.curation = {
     out.push(T(40,28,"raw 20",{fs:10}), T(114,28,"dedup: 16",{fs:10}), T(188,28,"quality: 10",{fs:10}), T(274,28,"mix",{fs:10}));
     out.push(T(40,106,"duplicates",{fs:9,f:"d"}), T(114,106,"low quality",{fs:9,f:"b"}), T(274,106,"web·code·books",{fs:9}));
     out.push(DET([R(14,120,10,10,{f:"d"}), T(28,129,"duplicate",{a:"s",fs:9}), R(94,120,10,10,{f:"b"}), T(108,129,"low quality",{a:"s",fs:9}), R(188,120,10,10,{f:"a"}), T(202,129,"kept",{a:"s",fs:9})]));
+
     return out;
   }
 };
 
-VIS.template = {
+batch1.template = {
   cap: "Each message in the conversation (left) is wrapped in reserved role tokens (pink) and flattened into one token sequence (right). The model only ever sees this stream of IDs.",
   draw: function(){
-    var out=[], cards=[["system","e"],["user","a"],["assistant","c"]] as const, ch=[["<sys>"],["<user>"],["<asst>"]];
+    const out=[], cards=[["system","e"],["user","a"],["assistant","c"]] as const, ch=[["<sys>"],["<user>"],["<asst>"]];
     cards.forEach(function(c,i){
-      var y=24+i*38;
-      out.push(R(8,y,80,26,{f:c[1],op:0.3,s:c[1],sw:2,rx:6}), T(48,y+17,c[0]!,{fs:11}));
+      const y=24+i*38;
+      out.push(R(8,y,80,26,{f:c[1],op:0.3,s:c[1],sw:2,rx:6}), T(48,y+17,c[0],{fs:11}));
       out.push(R(130,y,38,26,{f:"d",op:0.55,s:"d",sw:1.5,rx:4}), T(149,y+17,ch[i]![0]!,{fs:9}));
       out.push(R(172,y,30,26,{f:c[1],op:0.4,s:c[1],sw:1.5,rx:4}), R(206,y,30,26,{f:c[1],op:0.4,s:c[1],sw:1.5,rx:4}), R(240,y,30,26,{f:c[1],op:0.2,s:c[1],sw:1.5,rx:4,dash:"3 2"}));
       out.push(R(274,y,34,26,{f:"d",op:0.55,s:"d",sw:1.5,rx:4}), T(291,y+17,"<end>",{fs:9}));
@@ -282,98 +302,106 @@ VIS.template = {
     out.push(T(110,66,"flatten",{fs:9,f:"mut"}));
     out.push(T(220,18,"token stream",{fs:10,b:1}));
     out.push(T(160,150,"special tokens mark who is speaking; read top to bottom",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.mle = {
+batch1.mle = {
   cap: "For 7 heads in 10 coin flips, the likelihood of the data as a function of the coin bias θ peaks at θ = 0.7: the parameter that makes the observed data most probable.",
   draw: function(){
-    var out=[], mx=Math.pow(.7,7)*Math.pow(.3,3), ax=30, ay=20, w=260, h=105;
+    const out=[], mx=Math.pow(.7,7)*Math.pow(.3,3), ax=30, ay=20, w=260, h=105;
     out.push(AXES(ax,ay,w,h));
     out.push(CURVE(ax,ay,w,h,function(t){return Math.pow(t,7)*Math.pow(1-t,3)/mx;},{s:"a",sw:3}));
     out.push(L(ax+0.7*w,ay+2,ax+0.7*w,ay+h,{s:"c",sw:2,dash:"4 3"}), C(ax+0.7*w,ay,5,{f:"c",s:"ink",sw:1.5}));
-    for(var i=0;i<10;i++) out.push(C(48+i*13,48,4.5,i<7?{f:"b",s:"ink",sw:1.2}:{f:"card",s:"ink",sw:1.2}));
+    for(let i=0;i<10;i++) out.push(C(48+i*13,48,4.5,i<7?{f:"b",s:"ink",sw:1.2}:{f:"card",s:"ink",sw:1.2}));
     out.push(T(48,32,"7 heads, 3 tails",{a:"s",fs:10}), T(296,40,"best",{a:"e",fs:10,f:"c",b:1}), T(296,53,"θ = 0.7",{a:"e",fs:10,f:"c",b:1}));
     out.push(T(160,140,"θ = P(heads)",{fs:10}), T(36,18,"likelihood",{a:"s",fs:9,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.softmax = {
+batch1.softmax = {
   cap: "Raw scores (logits) on the left become probabilities on the right: exponentiate, then divide by the total, so every value is positive and they sum to 1. The biggest logit takes most of the mass.",
   draw: function(){
-    var logits=[2.0,1.0,0.1,-1.0], ex=logits.map(Math.exp), sum=ex.reduce(function(a,b){return a+b;},0), p=ex.map(function(v){return v/sum;}), out=[];
+    const logits=[2.0,1.0,0.1,-1.0], ex=logits.map(Math.exp), sum=ex.reduce(function(a,b){return a+b;},0), p=ex.map(function(v){return v/sum;}), out=[];
     out.push(T(76,20,"logits",{fs:12,b:1}), T(244,20,"softmax(logits)",{fs:12,b:1}));
     logits.forEach(function(v,i){
-      var y=32+i*25;
+      const y=32+i*25;
       out.push(R(40,y,Math.max(4,(v+1.5)*22),16,{f:"mut",rx:3}), T(34,y+12,v.toFixed(1),{a:"e",fs:10}));
       out.push(R(200,y,p[i]!*100,16,{f:"a",rx:3}), T(204+p[i]!*100,y+12,p[i]!.toFixed(2),{a:"s",fs:10}));
     });
     out.push(A(140,78,190,78,{s:"ink",sw:2.5}), T(165,70,"exp, ÷ sum",{fs:9,f:"mut"}));
     out.push(T(244,142,"Σ = 1.00",{fs:11,b:1}));
+
     return out;
   }
 };
 
-VIS.xent = {
+batch1.xent = {
   cap: "Loss = -ln p of the correct token. If the model gives it p=0.8 the loss is small (0.22); if only p=0.1 the loss is large (2.30). Confident wrong answers are punished steeply.",
   draw: function(){
-    var out=[], ax=34, ay=20, w=250, h=105;
+    const out=[], ax=34, ay=20, w=250, h=105;
     function f(t: number){ return -Math.log(0.05+0.95*t)/3; }
     out.push(AXES(ax,ay,w,h));
     out.push(CURVE(ax,ay,w,h,f,{s:"d",sw:3}));
     ([[0.8,"p = 0.8  →  loss 0.22",92],[0.1,"p = 0.1  →  loss 2.30",0]] as const).forEach(function(q){
-      var t=(q[0]!-0.05)/0.95, x=ax+t*w, y=ay+h-f(t)*h;
+      const t=(q[0]-0.05)/0.95, x=ax+t*w, y=ay+h-f(t)*h;
       out.push(L(x,ay+h,x,y,{s:"b",sw:4}), C(x,y,5,{f:"ink"}));
-      if(q[2]) out.push(T(x,q[2],q[1],{fs:10})); else out.push(T(x+12,y-2,q[1]!,{a:"s",fs:10}));
+      if(q[2]) out.push(T(x,q[2],q[1],{fs:10})); else out.push(T(x+12,y-2,q[1],{a:"s",fs:10}));
     });
     out.push(T(150,34,"loss = −ln p",{a:"s",fs:11,f:"d",b:1}), T(160,140,"probability of the correct token",{fs:10}));
+
     return out;
   }
 };
 
-VIS.gd = {
+batch1.gd = {
   cap: "Each step moves the parameter opposite the slope: w <- w - η·slope. The steps shrink on their own as the slope flattens near the minimum.",
   draw: function(){
-    var out=[], ax=30, ay=20, w=260, h=105, f=function(t: number){return .05+.9*Math.pow(2*t-1,2);};
+    const out=[], ax=30, ay=20, w=260, h=105, f=function(t: number){return .05+.9*Math.pow(2*t-1,2);};
     out.push(AXES(ax,ay,w,h));
     out.push(CURVE(ax,ay,w,h,f,{s:"mut",sw:3}));
-    var t=0.95, pts: Point[]=[];
+    let t=0.95, pts: Point[]=[];
     for(var i=0;i<6;i++){ pts.push([ax+t*w, ay+h-f(t)*h]); t=t-0.05*3.6*(2*t-1); }
-    for(i=0;i<pts.length-1;i++) out.push(A(pts[i]![0]!-1,pts[i]![1]!-6,pts[i+1]![0]!+2,pts[i+1]![1]!-6,{s:"d",sw:2,hs:6}));
-    pts.forEach(function(p,i){ out.push(C(p[0]!,p[1]!,i?4:5,{f:i?"b":"d",s:"ink",sw:1.2})); });
-    out.push(T(pts[0]![0]!,pts[0]![1]!-18,"start",{fs:10,b:1}), T(ax+0.5*w,ay+h+14,"minimum",{fs:10,f:"c",b:1}));
+    for(i=0;i<pts.length-1;i++) out.push(A(pts[i]![0]-1,pts[i]![1]-6,pts[i+1]![0]+2,pts[i+1]![1]-6,{s:"d",sw:2,hs:6}));
+    pts.forEach(function(p,i){ out.push(C(p[0],p[1],i?4:5,{f:i?"b":"d",s:"ink",sw:1.2})); });
+    out.push(T(pts[0]![0],pts[0]![1]-18,"start",{fs:10,b:1}), T(ax+0.5*w,ay+h+14,"minimum",{fs:10,f:"c",b:1}));
     out.push(T(160,34,"slope shrinks → steps shrink",{fs:10,f:"mut"}), T(160,154,"w ← w − η · slope",{fs:11}));
+
     return out;
   }
 };
 
-VIS.sgd = {
+batch1.sgd = {
   cap: "Each step uses only a small random minibatch (blue cells) of the dataset. The loss path is noisy, but on average (dashed) it still heads downhill, and each step is cheap.",
   draw: function(){
-    var out=[], picked: Record<number,number>={};
+    const out=[], picked: Record<number,number>={};
     [3,9,14,20,27,33].forEach(function(i){picked[i]=1;});
-    out.push(GRID(14,32,6,6,9,9,function(r,c){ var i=r*6+c; return picked[i]?{f:"a"}:{f:"mut",op:0.4}; },{gap:3,rx:2}));
+    out.push(GRID(14,32,6,6,9,9,function(r,c){ const i=r*6+c;
+
+ return picked[i]?{f:"a"}:{f:"mut",op:0.4}; },{gap:3,rx:2}));
     out.push(T(48,26,"dataset",{fs:10,b:1}), T(48,112,"6 random rows",{fs:9,f:"a"}), T(48,124,"= minibatch",{fs:9,f:"a"}));
     out.push(A(86,70,116,70,{s:"ink",sw:2.5,hs:7}));
-    var ax=124, ay=22, w=178, h=100, fn=function(t: number){return 0.15+0.8*Math.pow(1-t,2);}, pts: Point[]=[];
+    const ax=124, ay=22, w=178, h=100, fn=function(t: number){return 0.15+0.8*Math.pow(1-t,2);}, pts: Point[]=[];
     out.push(AXES(ax,ay,w,h));
     out.push(CURVE(ax,ay,w,h,fn,{s:"mut",sw:2,dash:"5 4"}));
-    for(var i=0;i<=16;i++){ var t=i/16; pts.push([ax+4+t*(w-8), ay+h-fn(t)*h+(rnd(i+3)-0.5)*20*(i?1:0)]); }
+    for(let i=0;i<=16;i++){ const t=i/16; pts.push([ax+4+t*(w-8), ay+h-fn(t)*h+(rnd(i+3)-0.5)*20*(i?1:0)]); }
     out.push(P(pts,{s:"a",sw:2.5}));
-    pts.forEach(function(p){ out.push(C(p[0]!,p[1]!,2.8,{f:"a"})); });
+    pts.forEach(function(p){ out.push(C(p[0],p[1],2.8,{f:"a"})); });
     out.push(T(ax+w/2,138,"step →",{fs:10}), T(ax+w-4,34,"loss",{a:"e",fs:10}));
+
     return out;
   }
 };
 
-VIS.logreg = {
+batch1.logreg = {
   cap: "A linear score w·x+b splits the plane with a straight boundary (line); the weight vector w (arrow) is perpendicular to it. A sigmoid or softmax turns the score into a class probability.",
   draw: function(){
-    var out=[];
+    const out=[];
     out.push(R(14,22,168,110,{f:"card",s:"mut",sw:1.5,rx:6}));
-    for(var i=0;i<8;i++){
+    for(let i=0;i<8;i++){
       out.push(C(55+(rnd(i+1)-0.5)*36,95+(rnd(i+20)-0.5)*28,4.5,{f:"a",s:"ink",sw:1}));
       out.push(C(135+(rnd(i+40)-0.5)*36,50+(rnd(i+60)-0.5)*28,4.5,{f:"b",s:"ink",sw:1}));
     }
@@ -384,40 +412,43 @@ VIS.logreg = {
     out.push(L(204,75,302,75,{s:"mut",sw:1,dash:"3 3"}));
     out.push(T(253,30,"σ(w·x + b)",{fs:11,b:1}), T(253,126,"score",{fs:10}), T(198,44,"1",{a:"e",fs:9}), T(198,112,"0",{a:"e",fs:9}));
     out.push(T(98,142,"decision boundary",{fs:10}));
+
     return out;
   }
 };
 
-VIS.generalize = {
+batch1.generalize = {
   cap: "Training loss keeps falling, but held-out (validation) loss turns upward once the model starts memorising: the pink gap is overfitting. Stop near the validation minimum.",
   draw: function(){
-    var out=[], ax=30, ay=20, w=260, h=105;
-    var tr=function(t: number){return .05+.8*Math.exp(-4.5*t);}, va=function(t: number){return .15+.7*Math.exp(-4*t)+.9*Math.pow(Math.max(0,t-.4),1.5);};
-    var best=0,bv=9; for(var i=0;i<=100;i++){ if(va(i/100)<bv){bv=va(i/100);best=i/100;} }
-    var up: Point[]=[],dn: Point[]=[]; for(i=Math.round(best*40);i<=40;i++){ var t=i/40; up.push([ax+t*w,ay+h-va(t)*h]); dn.unshift([ax+t*w,ay+h-tr(t)*h]); }
+    const out=[], ax=30, ay=20, w=260, h=105;
+    const tr=function(t: number){return .05+.8*Math.exp(-4.5*t);}, va=function(t: number){return .15+.7*Math.exp(-4*t)+.9*Math.pow(Math.max(0,t-.4),1.5);};
+    let best=0,bv=9; for(var i=0;i<=100;i++){ if(va(i/100)<bv){bv=va(i/100);best=i/100;} }
+    const up: Point[]=[],dn: Point[]=[]; for(i=Math.round(best*40);i<=40;i++){ const t=i/40; up.push([ax+t*w,ay+h-va(t)*h]); dn.unshift([ax+t*w,ay+h-tr(t)*h]); }
     out.push(P(up.concat(dn),{closed:true,f:"d",op:0.25}));
     out.push(AXES(ax,ay,w,h));
     out.push(CURVE(ax,ay,w,h,tr,{s:"a",sw:3}), CURVE(ax,ay,w,h,va,{s:"b",sw:3}));
     out.push(L(ax+best*w,ay+4,ax+best*w,ay+h,{s:"ink",sw:1.5,dash:"4 3"}));
     out.push(DET([L(190,28,206,28,{s:"a",sw:3}), T(210,32,"train",{a:"s",fs:10}), L(190,44,206,44,{s:"b",sw:3}), T(210,48,"validation",{a:"s",fs:10})]));
     out.push(T(ax+best*w,138,"stop here",{fs:10,b:1}), T(266,100,"gap",{fs:10,f:"d",b:1}), T(160,154,"training steps →",{fs:10,f:"mut"}));
+
     return out;
   }
 };
 
-VIS.regularize = {
+batch1.regularize = {
   cap: "Same noisy data: an unconstrained model snakes through every point (pink, overfit) while a constrained one stays smooth (green). Weight decay shrinks the weights (right: amber to green).",
   draw: function(){
-    var out=[], x0=16, w=190, s=function(t: number){return 82-34*Math.sin(Math.PI*t);}, pts: Point[]=[];
+    const out=[], x0=16, w=190, s=function(t: number){return 82-34*Math.sin(Math.PI*t);}, pts: Point[]=[];
     out.push(R(x0,22,w,106,{f:"card",s:"mut",sw:1.5,rx:6}));
-    for(var i=0;i<8;i++){ var t=(i+0.5)/8; pts.push([x0+t*w, s(t)+(rnd(i+7)-0.5)*34]); }
+    for(let i=0;i<8;i++){ const t=(i+0.5)/8; pts.push([x0+t*w, s(t)+(rnd(i+7)-0.5)*34]); }
     out.push(P([[x0+4,pts[0]![1]],...pts,[x0+w-4,pts[7]![1]]],{s:"d",sw:2.5}));
     out.push(CURVE(x0+4,22,w-8,106,function(t){return (128-s(t))/106+0.0;},{s:"c",sw:3}));
-    pts.forEach(function(p){ out.push(C(p[0]!,p[1]!,4,{f:"a",s:"ink",sw:1})); });
+    pts.forEach(function(p){ out.push(C(p[0],p[1],4,{f:"a",s:"ink",sw:1})); });
     out.push(T(24,38,"overfit",{a:"s",fs:10,f:"d",b:1}), T(24,52,"regularized",{a:"s",fs:10,f:"c",b:1}));
     out.push(BARS(224,34,36,76,[1,.75,.45,.3],{f:"b",max:1,gap:4}), BARS(270,34,36,76,[.5,.37,.22,.15],{f:"c",max:1,gap:4}));
     out.push(T(242,126,"weights",{fs:9}), T(288,126,"w/ decay",{fs:9}));
     out.push(T(160,148,"constrain the model → fits noise less",{fs:10,f:"mut"}));
+
     return out;
   }
 };

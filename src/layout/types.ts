@@ -105,7 +105,7 @@ export interface Layout {
   readonly nodes: readonly NodePlacement[];
   /** One per graph edge, in graph edge order. */
   readonly edges: readonly EdgeRoute[];
-  placement(id: string): NodePlacement;
+  placement: (id: string) => NodePlacement;
   readonly width: number;
   readonly height: number;
   /** Top of each row. */

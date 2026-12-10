@@ -11,6 +11,7 @@ export function svgElement<K extends keyof SVGElementTagNameMap>(
   const element = document.createElementNS(SVG_NS, tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
   parent?.appendChild(element);
+
   return element;
 }
 
@@ -23,6 +24,7 @@ export function htmlElement<K extends keyof HTMLElementTagNameMap>(
   const element = document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
   element.append(...children);
+
   return element;
 }
 
@@ -30,5 +32,6 @@ export function htmlElement<K extends keyof HTMLElementTagNameMap>(
 export function required<E extends Element>(root: ParentNode, selector: string, type: new () => E): E {
   const found = root.querySelector(selector);
   if (!(found instanceof type)) throw new Error(`Missing ${type.name} for selector ${selector}`);
+
   return found;
 }

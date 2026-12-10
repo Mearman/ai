@@ -34,12 +34,12 @@ export interface Graph {
   /** The ids and edges, which identify the graph a stored layout was computed for. */
   readonly signature: string;
   /** The node with this id; throws when there is none. */
-  node(id: string): GraphNode;
-  has(id: string): boolean;
+  node: (id: string) => GraphNode;
+  has: (id: string) => boolean;
   /** Every concept a concept transitively needs. */
-  ancestors(id: string): ReadonlySet<string>;
+  ancestors: (id: string) => ReadonlySet<string>;
   /** Every concept that transitively needs a concept. */
-  descendants(id: string): ReadonlySet<string>;
+  descendants: (id: string) => ReadonlySet<string>;
 }
 
 interface MutableNode {
@@ -73,6 +73,7 @@ export function buildGraph(): Graph {
   const lookup = (id: string): MutableNode => {
     const node = byId.get(id);
     if (node === undefined) throw new Error(`no concept ${id}`);
+
     return node;
   };
   const edges: GraphEdge[] = [];
@@ -117,6 +118,7 @@ export function buildGraph(): Graph {
       for (const further of lookup(next)[key]) stack.push(further);
     }
     cache.set(id, seen);
+
     return seen;
   };
 

@@ -32,6 +32,7 @@ function ptSeg(p: Point, a: Point, b: Point): number {
   const l = dx * dx + dy * dy;
   let t = l ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l : 0;
   t = t < 0 ? 0 : t > 1 ? 1 : t;
+
   return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
 }
 
@@ -47,22 +48,34 @@ function segDist(a: Point, b: Point, c: Point, d: Point): number {
  */
 export class Router {
   readonly routes: Route[];
+
   readonly rows: number;
+
   readonly minS: number;
+
   readonly maxS: number;
+
   /** Number of gutters. */
   readonly gutters: number;
+
   readonly width: number;
+
   /** Lane occupancy: gutter, lane, row. */
   readonly occupied: boolean[][][] = [];
+
   chPass: ChannelItem[][] = [];
+
   chH: number[] = [];
+
   rowY: number[] = [];
+
   height = 0;
+
   /** True while the cost of a channel counts crossings only, ignoring bends and grazing. */
   private pure = false;
 
   readonly graph: Graph;
+
   readonly placed: readonly Placed[];
 
   constructor(graph: Graph, placed: readonly Placed[]) {
@@ -72,6 +85,7 @@ export class Router {
     const lookup = (id: string): Placed => {
       const found = byId.get(id);
       if (found === undefined) throw new Error(`no placement for ${id}`);
+
       return found;
     };
     this.rows = Math.max(...placed.map((p) => p.col)) + 1;
@@ -82,6 +96,7 @@ export class Router {
     this.routes = graph.edges.map((edge, i) => {
       const a = lookup(edge.from);
       const b = lookup(edge.to);
+
       return {
         i,
         e: edge,
@@ -117,6 +132,7 @@ export class Router {
 
   laneOf(r: Route): Lane {
     if (r.lane === undefined) throw new Error(`no lane for ${r.a.node.id}->${r.b.node.id}`);
+
     return r.lane;
   }
 
@@ -198,9 +214,9 @@ export class Router {
     }
   }
 
-  private spreadPorts(n: Placed, list: Route[], key: "px1" | "px2"): void {
-    if ((list.length - 1) * 7 > NODEW - 20) throw new Error(`too many ports on ${n.node.id}`);
-    list.sort((p, q) => p.fx - q.fx || p.i - q.i);
+  private spreadPorts(n: Placed, routes: readonly Route[], key: "px1" | "px2"): void {
+    if ((routes.length - 1) * 7 > NODEW - 20) throw new Error(`too many ports on ${n.node.id}`);
+    const list = [...routes].sort((p, q) => p.fx - q.fx || p.i - q.i);
     /* ports are spread evenly across the whole width of the card, so each edge has its own distinct anchor */
     const left = this.ncx(n) - NODEW / 2;
     const m = list.length;
@@ -222,6 +238,7 @@ export class Router {
           bestD = d;
           best = x;
         }
+
         return d >= 5;
       });
       r[key] = best;
@@ -235,6 +252,7 @@ export class Router {
     movers.sort((p, q) => {
       const plo = Math.min(p.ps.xin, p.ps.xout);
       const qlo = Math.min(q.ps.xin, q.ps.xout);
+
       return plo - qlo || Math.max(q.ps.xin, q.ps.xout) - Math.max(p.ps.xin, p.ps.xout) || p.r.i - q.r.i;
     });
     const ends: number[] = [];
@@ -278,6 +296,7 @@ export class Router {
             if (pb > pa && a.ps.xout > lo && a.ps.xout < hi) cost++;
           }
         }
+
         return cost;
       };
       let cc0 = chCost();
@@ -306,6 +325,7 @@ export class Router {
       });
       for (const it of movers) it.ps.t = at(pos2, it.ps.t);
     }
+
     return ends.length;
   }
 
@@ -340,6 +360,7 @@ export class Router {
           bestM = m;
           best = d;
         }
+
         return m >= 5;
       });
       ps.d = best;
@@ -373,6 +394,7 @@ export class Router {
       ? this.chPass.map((list) => {
           let m = 0;
           for (const it of list) if (it.ps.t + 1 > m) m = it.ps.t + 1;
+
           return m;
         })
       : this.chPass.map((list) => this.trackChannel(list));
@@ -443,6 +465,7 @@ export class Router {
         if (segDist(pa0, pa1, qb0, qb1) < TOUCH) cr += 4; /* grazing / merging: worse than a clean crossing */
       }
     }
+
     return cr;
   }
 
@@ -460,6 +483,7 @@ export class Router {
       const yt = D + 5 + ps.t * TP;
       const sg = ps.xout > ps.xin ? 1 : -1;
       const d = ps.d;
+
       return [
         [ps.xin, 0],
         [ps.xin, yt - d],
@@ -477,6 +501,7 @@ export class Router {
         if (q[0] < x0) x0 = q[0];
         if (q[0] > x1) x1 = q[0];
       }
+
       return [x0 - TOUCH, x1 + TOUCH] as const;
     });
     for (let i = 0; i < P.length; i++) {
@@ -488,6 +513,7 @@ export class Router {
         }
       }
     }
+
     return cost;
   }
 
@@ -496,6 +522,7 @@ export class Router {
     const list = at(this.chPass, c);
     const nt = this.trackChannel(list);
     this.jogChannel(list);
+
     return this.channelCost(list, nt);
   }
 
@@ -503,6 +530,7 @@ export class Router {
     const list = at(this.chPass, c);
     let nt = 0;
     for (const it of list) if (it.ps.t + 1 > nt) nt = it.ps.t + 1;
+
     return this.channelCost(list, nt);
   }
 
@@ -614,6 +642,7 @@ export class Router {
           hops: [],
         });
       }
+
       return a;
     });
     let cr = 0;
@@ -631,6 +660,7 @@ export class Router {
     const fits = (sg: Segment, pos: number): boolean => {
       if (pos - HOP < 0.5 || pos + HOP > sg.len - 0.5) return false;
       for (const hop of sg.hops) if (Math.abs(hop - pos) < 2 * HOP + 1) return false;
+
       return true;
     };
     for (let i = 0; i < segs.length; i++) {
@@ -678,6 +708,7 @@ export class Router {
       d.push(dstr);
       dPlain.push(`M${r.pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" L")}`);
     });
+
     return { d, dPlain, stats: { crossings: cr, hopped, nonOctilinear: bad, bends } };
   }
 }
@@ -685,5 +716,6 @@ export class Router {
 function at2(ports: Readonly<Record<string, readonly [number, number]>>, key: string): readonly [number, number] {
   const found = ports[key];
   if (found === undefined) throw new Error(`no ports for ${key}`);
+
   return found;
 }

@@ -18,6 +18,7 @@ function permsOf(m: number): number[][] {
   const rec = (k: number): void => {
     if (k === m) {
       out.push(a.slice());
+
       return;
     }
     for (let i = k; i < m; i++) {
@@ -31,6 +32,7 @@ function permsOf(m: number): number[][] {
     }
   };
   rec(0);
+
   return out;
 }
 
@@ -56,6 +58,7 @@ export function polishAnchors(router: Router): void {
   const NIT = 20000;
   const rnd = (): number => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+
     return seed / 4294967296;
   };
   for (let it = 0; it < NIT; it++) {
@@ -110,6 +113,7 @@ export function polishAnchors(router: Router): void {
         }
       }
     }
+
     return improved;
   };
   for (let pass = 0; pass < 8; pass++) {
@@ -155,6 +159,7 @@ export function polishAnchors(router: Router): void {
   const chanSum = (r: Route): number => {
     let s0 = 0;
     for (let c = r.ra; c < r.rb; c++) s0 += router.chanCost(c);
+
     return s0;
   };
   for (let round = 0; round < LROUNDS; round++) {
