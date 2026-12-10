@@ -227,6 +227,7 @@ export function createNodeView(
     stripGroup,
     stripBg,
     stripAccent,
+    pinMark: undefined,
     titleEl,
     titleEstimate: estimate,
     overviewLabel,

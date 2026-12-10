@@ -10,6 +10,7 @@ import { CONTROLS_INSET } from "./constants.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { elementAt } from "./lists.ts";
 import { easeInOutCubic, prefersReducedMotion } from "./motion.ts";
+import { keyOfEdge } from "./pinning.ts";
 import { render, select } from "./selection.ts";
 import type { Ctx, EdgeView, Mode, NodeView } from "./types.ts";
 import { apply, flyTo, KMIN } from "./viewport.ts";
@@ -244,7 +245,7 @@ interface Seg {
 interface Item {
   readonly i: number;
   readonly e: EdgeView;
-  readonly cls: "all" | "hl" | "dim" | "pre" | "post";
+  readonly cls: EdgeClass;
   readonly a: NodeView;
   readonly b: NodeView;
   same: boolean;
@@ -285,12 +286,15 @@ export interface TimelineSelection {
   readonly focusedEdge: EdgeView | null;
 }
 
-type EdgeClass = "all" | "hl" | "dim" | "pre" | "post";
+type EdgeClass = "all" | "hl" | "dim" | "pre" | "post" | "pinned";
 
 /** Which of the edge classes, if any, an edge is drawn in for the selection. */
-function edgeClass(e: EdgeView, selection: TimelineSelection): EdgeClass | "" {
+function edgeClass(e: EdgeView, selection: TimelineSelection, pinnedEdges: ReadonlySet<string>): EdgeClass | "" {
   const { focus: f, ancestors: A, descendants: D, focusedEdge: fe } = selection;
-  if (fe !== null) return e === fe ? "hl" : "dim";
+  if (fe === e) return "hl";
+  /* a pinned edge is always drawn, in its own colour, whatever else is selected */
+  if (pinnedEdges.has(keyOfEdge(e))) return "pinned";
+  if (fe !== null) return "dim";
   if (f === null || A === null || D === null) return "all";
   const inA = (e.edge.to === f || A.has(e.edge.to)) && (e.edge.from === f || A.has(e.edge.from));
   const inD = (e.edge.from === f || D.has(e.edge.from)) && (e.edge.to === f || D.has(e.edge.to));
@@ -302,7 +306,7 @@ function edgeClass(e: EdgeView, selection: TimelineSelection): EdgeClass | "" {
 function collectItems(ctx: Ctx, selection: TimelineSelection): Item[] {
   const items: Item[] = [];
   for (const [i, e] of ctx.edges.entries()) {
-    const cls = edgeClass(e, selection);
+    const cls = edgeClass(e, selection, ctx.pinnedEdges);
     e.timelinePoints = null;
     e.timelineAnchors = null;
     e.timelinePath = null;
@@ -701,7 +705,7 @@ function drawItem(ctx: Ctx, it: Item, d: string): void {
     el = { group, halo, line };
     ctx.timelineEdgeEls.set(it.i, el);
   }
-  if (it.cls === "hl") el.group.parentNode?.appendChild(el.group);
+  if (it.cls === "hl" || it.cls === "pinned") el.group.parentNode?.appendChild(el.group);
   el.halo.setAttribute("d", d);
   el.line.setAttribute("d", d);
   el.line.setAttribute("class", `${graphStyles.timelineEdge} ${states[it.cls]}`);

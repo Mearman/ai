@@ -5,6 +5,7 @@ import * as states from "../styles/states.css.ts";
 import { setVar } from "./cards.ts";
 import { setArea } from "./hud.ts";
 import { updateEdgeLabels } from "./labels.ts";
+import { bindPins, keyOfEdge, setPinMark, syncHash, updatePinButton } from "./pinning.ts";
 import { tlLines } from "./timeline.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
 import { flyTo, KMAX, KMIN, updateLabels } from "./viewport.ts";
@@ -75,6 +76,13 @@ export function render(ctx: Ctx): void {
       else dim = true;
     }
     if (filtering && !matches(ctx, n)) dim = true;
+    /* a pinned card is never dimmed, by the selection, the hover, the search or the area filter */
+    const pinnedNode = ctx.pinnedNodes.has(n.id);
+    if (pinnedNode) {
+      dim = false;
+      c.push(states.pinned);
+    }
+    setPinMark(n, pinnedNode);
     if (dim) c.push(states.dim);
     n.el.setAttribute("class", nodeClasses(...c));
     n.overviewLabel.setAttribute("opacity", String(dim ? DIMMED_TITLE_OPACITY : 1));
@@ -91,10 +99,15 @@ export function render(ctx: Ctx): void {
       const inD = (e.edge.from === f || D.has(e.edge.from)) && (e.edge.to === f || D.has(e.edge.to));
       c.push(inA ? states.pre : inD ? states.post : states.dim);
     } else if (filtering && !(matches(ctx, nodeOf(ctx, e.edge.from)) && matches(ctx, nodeOf(ctx, e.edge.to)))) c.push(states.faint);
+    if (ctx.pinnedEdges.has(keyOfEdge(e))) {
+      c.push(states.pinned);
+      ctx.shell.edges.appendChild(e.el);
+    }
     e.el.setAttribute("class", [graphStyles.edge, ...c].join(" "));
   }
   syncHits(ctx);
   setEnds(ctx, fe);
+  updatePinButton(ctx);
 }
 
 function nodeOf(ctx: Ctx, id: string): NodeView {
@@ -211,9 +224,7 @@ export function select(ctx: Ctx, idIn: string | null): void {
     const k = Math.min(KMAX, Math.min(r.width / NODEW, (r.height * SELECTED_CARD_HEIGHT_FILL) / NODEH));
     flyTo(ctx, { x: n.x + NODEW / 2, y: n.y + NODEH / 2, k }, SELECT_FLIGHT_MS);
   }
-  if (id !== null) {
-    if (location.hash.slice(1) !== id) location.hash = id;
-  } else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  syncHash(ctx);
 }
 
 /** Wires hover, keyboard selection and the hash. */
@@ -254,10 +265,7 @@ export function bindSelectionEvents(ctx: Ctx): void {
       render(ctx);
     }
   });
-  window.addEventListener("hashchange", () => {
-    const id = location.hash.slice(1);
-    if (ctx.nodeById.has(id) && id !== ctx.selected) select(ctx, id);
-  });
+  bindPins(ctx);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && (ctx.selected !== null || ctx.selectedEdge !== null) && document.activeElement !== ctx.shell.search) {
       if (ctx.selected !== null) select(ctx, null);

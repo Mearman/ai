@@ -62,6 +62,8 @@ export interface NodeView {
   readonly stripGroup: SVGGElement;
   readonly stripBg: SVGRectElement;
   readonly stripAccent: SVGRectElement;
+  /** The pin marker, present only while the card is pinned. */
+  pinMark: SVGGElement | undefined;
   readonly titleEl: SVGTextElement;
   /** The estimated width of the label at 12px. */
   readonly titleEstimate: number;
@@ -192,6 +194,9 @@ export interface Ctx {
   focusNode: NodeView | null;
   lastFocus: NodeView | null;
   selected: string | null;
+  /** The ids of the pinned cards, and the keys (`from~to`) of the pinned edges. */
+  pinnedNodes: ReadonlySet<string>;
+  pinnedEdges: ReadonlySet<string>;
   hovered: string | null;
   selectedEdge: EdgeView | null;
   hoveredEdge: EdgeView | null;

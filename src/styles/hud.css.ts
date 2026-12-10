@@ -83,6 +83,50 @@ export const modeButton = style({
   },
 });
 
+export const pinButton = style({
+  flex: "none",
+  whiteSpace: "nowrap",
+  font: "inherit",
+  fontSize: 12.5,
+  color: vars.fg,
+  background: vars.chip,
+  border: `1px solid ${vars.line}`,
+  borderRadius: 8,
+  padding: "4px 10px",
+  cursor: "pointer",
+  selectors: {
+    '&[aria-pressed="true"]': { borderColor: vars.pin, color: vars.pin },
+    "&:disabled": { opacity: 0.5, cursor: "default" },
+  },
+});
+
+export const pinnedSection = style({
+  margin: "12px 0 0",
+  selectors: { "&[hidden]": { display: "none" } },
+});
+
+export const pinChip = style({
+  display: "inline-flex",
+  alignItems: "center",
+  background: vars.chip,
+  border: `1px solid ${vars.pin}`,
+  borderRadius: 999,
+  overflow: "hidden",
+});
+
+const pinChipButton = {
+  font: "inherit",
+  fontSize: 12.5,
+  color: vars.fg,
+  background: "none",
+  border: 0,
+  cursor: "pointer",
+} as const;
+
+export const pinChipName = style({ ...pinChipButton, padding: "3px 6px 3px 10px" });
+
+export const pinChipRemove = style({ ...pinChipButton, padding: "3px 8px 3px 4px", color: vars.mut });
+
 export const modes = style({
   flex: "none",
   display: "inline-flex",

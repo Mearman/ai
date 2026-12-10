@@ -147,6 +147,8 @@ export function createCtx(root: HTMLElement): Ctx {
     focusNode: null,
     lastFocus: null,
     selected: null,
+    pinnedNodes: new Set(),
+    pinnedEdges: new Set(),
     hovered: null,
     selectedEdge: null,
     hoveredEdge: null,
