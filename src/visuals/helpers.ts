@@ -243,7 +243,7 @@ export function A({ x1, y1, x2, y2 }: Readonly<Segment>, o: Readonly<ArrowOption
   const by = y2 - uy * hs;
   const px = -uy * hs * 0.55;
   const py = ux * hs * 0.55;
-  const line = L({ x1, y1, x2: bx + ux * 1, y2: by + uy * 1 }, { s, sw: o.sw ?? 2, ...(o.op === undefined ? {} : { op: o.op }), ...(o.dash === undefined ? {} : { dash: o.dash }) });
+  const line = L({ x1, y1, x2: bx + ux, y2: by + uy }, { s, sw: o.sw ?? 2, ...(o.op === undefined ? {} : { op: o.op }), ...(o.dash === undefined ? {} : { dash: o.dash }) });
   const head = `<polygon points="${m(x2)},${m(y2)} ${m(bx + px)},${m(by + py)} ${m(bx - px)},${m(by - py)}" class="${fillClass[s]} ${strokeClass.none}"${o.op === undefined ? "" : ` opacity="${String(o.op)}"`}/>`;
 
   return line + head;

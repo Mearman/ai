@@ -29,17 +29,17 @@ batch6.linreg = {
 batch6.knn = {
   cap: "To classify the new point (star), find its k nearest labelled neighbours and take a majority vote. Here k = 3 and the circle just reaches the third closest point.",
   draw: function(){
-    const out=[], pts: Measured[]=[]; let i; const q: Point=[160,80];
-    for(i=0;i<9;i++) pts.push([70+(rnd(i+1)-0.5)*110+ (i%3)*10, 75+(rnd(i+30)-0.5)*100, "a", 0]);
-    for(i=0;i<9;i++) pts.push([245+(rnd(i+60)-0.5)*110-(i%3)*10, 80+(rnd(i+90)-0.5)*100, "b", 0]);
-    pts.forEach(function(p){ p[3]=Math.hypot(p[0]-q[0],p[1]-q[1]); });
+    const out=[], labelled: Labelled[]=[]; let i; const q: Point=[160,80];
+    for(i=0;i<9;i++) labelled.push([70+(rnd(i+1)-0.5)*110+ (i%3)*10, 75+(rnd(i+30)-0.5)*100, "a"]);
+    for(i=0;i<9;i++) labelled.push([245+(rnd(i+60)-0.5)*110-(i%3)*10, 80+(rnd(i+90)-0.5)*100, "b"]);
+    const pts=labelled.map(function(p): Measured { return [p[0],p[1],p[2],Math.hypot(p[0]-q[0],p[1]-q[1])]; });
     const s=pts.slice().sort(function(u,v){return u[3]-v[3];}), nn=s.slice(0,3), r=nth(nn, 2)[3]+4;
     const na=nn.filter(function(p){return p[2]==="a";}).length, nb=3-na;
     out.push(C(q[0],q[1],r,{f:"mut",op:0.18,s:"ink",sw:1.5,dash:"4 3"}));
     nn.forEach(function(p){ out.push(L({ x1: q[0], y1: q[1], x2: p[0], y2: p[1] },{s:"ink",sw:1.5})); });
     pts.forEach(function(p){ out.push(C(p[0],p[1],5,{f:p[2],s:nn.includes(p)?"ink":"card",sw:nn.includes(p)?2:1})); });
     out.push(P([[q[0],q[1]-9],[q[0]+3,q[1]-3],[q[0]+9,q[1]-2],[q[0]+4,q[1]+3],[q[0]+6,q[1]+9],[q[0],q[1]+5],[q[0]-6,q[1]+9],[q[0]-4,q[1]+3],[q[0]-9,q[1]-2],[q[0]-3,q[1]-3]],{closed:true,f:"card",s:"ink",sw:2}));
-    out.push(T(160,152,"k = 3 vote: "+na+" blue, "+nb+" amber -> "+(na>nb?"blue":"amber"),{fs:11}));
+    out.push(T(160,152,"k = 3 vote: "+String(na)+" blue, "+String(nb)+" amber -> "+(na>nb?"blue":"amber"),{fs:11}));
 
     return out;
   }
@@ -51,7 +51,8 @@ batch6.bayes = {
     const out=[], x0=24, y0=14, cw=10, g=2;
     // rows 0 = sick (10), rows 1..9 healthy (90). within each: first cells are test-positive
     out.push(GRID({ x: x0, y: y0, rows: 10, cols: 10, cw, ch: cw },function(r,c){
-      const k=r*10+c; // sick = first 10 cells
+      // sick = first 10 cells
+      const k=r*10+c;
       if(k<10) return k<8 ? {f:"b"} : {f:"b",op:0.25};
       const h=k-10;
 

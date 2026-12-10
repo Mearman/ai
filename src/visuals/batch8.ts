@@ -29,7 +29,7 @@ batch8.diffusion = {
   draw: function(){
     const out=[], X=function(r: number,c: number){ return r===c||r+c===3; }; let i: number; const x0=32, tw=40.5, gap=14;
     for(i=0;i<5;i++){
-      var t=i/4, x=x0+i*(tw+gap);
+      const t=i/4, x=x0+i*(tw+gap);
       out.push(GRID({ x, y: 20, rows: 4, cols: 4, cw: 9, ch: 9 },function(r,c){ const v=(1-t)*(X(r,c)?1:0)+t*rnd(r*4+c+i*16+1);
 
  return {f:"a",op:0.1+0.9*v}; },{rx:1.5}));
@@ -72,13 +72,13 @@ batch8.selfsup = {
   cap: "No human labels: hide 12 of 16 patches (75%) and train the network to reconstruct them from the 4 visible ones. The data itself is the supervision, and the features learned along the way transfer to other tasks.",
   draw: function(){
     const out=[], vis: Record<string,number>={"0,1":1,"1,3":1,"2,0":1,"3,2":1};
-    out.push(GRID({ x: 24, y: 28, rows: 4, cols: 4, cw: 14, ch: 14 },function(r,c){ return vis[r+","+c]?{f:"a"}:{f:"card",s:"mut",sw:1.2}; },{rx:2}));
+    out.push(GRID({ x: 24, y: 28, rows: 4, cols: 4, cw: 14, ch: 14 },function(r,c){ return vis[String(r)+","+String(c)]!==undefined?{f:"a"}:{f:"card",s:"mut",sw:1.2}; },{rx:2}));
     out.push(T(54,106,"input: 25% visible",{fs:10}));
     out.push(A({ x1: 94, y1: 58, x2: 118, y2: 58 },{sw:2,hs:6}));
     const n=NET({ x: 130, y: 34, w: 60, h: 50 },[3,2,3],{f:["a","e","c"] as const,r:5});
     out.push(n.svg);
     out.push(A({ x1: 200, y1: 58, x2: 224, y2: 58 },{sw:2,hs:6}));
-    out.push(GRID({ x: 236, y: 28, rows: 4, cols: 4, cw: 14, ch: 14 },function(r,c){ return vis[r+","+c]?{f:"a"}:{f:"c",op:0.75}; },{rx:2}));
+    out.push(GRID({ x: 236, y: 28, rows: 4, cols: 4, cw: 14, ch: 14 },function(r,c){ return vis[String(r)+","+String(c)]!==undefined?{f:"a"}:{f:"c",op:0.75}; },{rx:2}));
     out.push(T(266,106,"predict hidden 75%",{fs:10}));
     out.push(T(160,98,"encoder",{fs:10,f:"e",b:1}));
     out.push(L({ x1: 60, y1: 122, x2: 260, y2: 122 },{s:"mut",sw:1.5,dash:"4 3"}),T(160,136,"target = the original data",{fs:10,f:"c",b:1}));
@@ -134,7 +134,7 @@ batch8.sae = {
     o.push(L({ x1: 18, y1: base+2, x2: 76, y2: base+2 },{s:"mut",sw:1}), T(47,126,"activation",{fs:10,f:"mut"}));
     o.push(A({ x1: 84, y1: 78, x2: 118, y2: 78 },{s:"ink",sw:2,hs:6}), T(101,70,"encode",{fs:9,f:"mut"}));
     const n=9, y0=22, st=13;
-    for(let i=0;i<n;i++){ const on=(i==2||i==6); o.push(C(150,y0+i*st,5,{f:on?(i==2?"b":"d"):"card",s:"ink",sw:1.3})); }
+    for(let i=0;i<n;i++){ const on=(i===2||i===6); o.push(C(150,y0+i*st,5,{f:on?(i===2?"b":"d"):"card",s:"ink",sw:1.3})); }
     o.push(T(150,142,"sparse code",{fs:10,f:"mut"}), T(150,13,"few units on",{fs:9,f:"mut"}));
     o.push(A({ x1: 176, y1: 78, x2: 210, y2: 78 },{s:"ink",sw:2,hs:6}), T(193,70,"decode",{fs:9,f:"mut"}));
     hs.forEach(function(h,i){ o.push(R({ x: 224+i*13, y: base-h, w: 9, h },{f:"c",rx:2})); });
