@@ -1,6 +1,8 @@
 import { svgElement, htmlElement } from "./dom.ts";
 import * as graph from "../styles/graph.css.ts";
 import * as hud from "../styles/hud.css.ts";
+import { themePreferences } from "./theme.ts";
+import type { ThemePreference } from "./theme.ts";
 
 export interface Shell {
   readonly stage: HTMLDivElement;
@@ -16,6 +18,7 @@ export interface Shell {
   readonly search: HTMLInputElement;
   readonly modeButtons: readonly HTMLButtonElement[];
   readonly pinButton: HTMLButtonElement;
+  readonly themeButtons: ReadonlyMap<ThemePreference, HTMLButtonElement>;
   readonly panelToggle: HTMLButtonElement;
   readonly areaPill: HTMLButtonElement;
   readonly panel: HTMLDivElement;
@@ -71,6 +74,12 @@ export function buildShell(root: HTMLElement): Shell {
     modeButton("time", "Timeline", false),
   ];
   modes.append(...modeButtons);
+  const themeGroup = htmlElement("span", { attributes: { id: "theme", role: "group", "aria-label": "Colour theme" } });
+  themeGroup.classList.add(hud.modes);
+  const themeButtons = new Map<ThemePreference, HTMLButtonElement>(
+    themePreferences.map((preference) => [preference, themeButton(preference)]),
+  );
+  themeGroup.append(...themeButtons.values());
   const pinButton = htmlElement("button", { attributes: { id: "pin", type: "button", "aria-pressed": "false", disabled: "" }, children: ["Pin"] });
   pinButton.classList.add(hud.pinButton);
   const panelToggle = htmlElement("button", { attributes: { id: "tog", "aria-expanded": "false" }, children: ["Areas"] });
@@ -78,7 +87,7 @@ export function buildShell(root: HTMLElement): Shell {
   const areaPill = htmlElement("button", { attributes: { id: "catpill", type: "button" } });
   areaPill.classList.add(hud.areaPill);
   areaPill.hidden = true;
-  const bar = htmlElement("div", { children: [title, search, modes, pinButton, panelToggle, areaPill] });
+  const bar = htmlElement("div", { children: [title, search, modes, themeGroup, pinButton, panelToggle, areaPill] });
   bar.classList.add(hud.bar);
 
   const clearArea = htmlElement("button", { attributes: { id: "clr", type: "button" }, children: ["Show all"] });
@@ -134,13 +143,22 @@ export function buildShell(root: HTMLElement): Shell {
 
   return {
     stage, svg, viewport, edges, timeline, timelineAxis, timelineEdges, edgeHits, nodes,
-    hud: hudElement, search, modeButtons, pinButton, panelToggle, areaPill, panel, clearArea, legend, pinned, pinnedList, clearPins, key,
+    hud: hudElement, search, modeButtons, themeButtons, pinButton, panelToggle, areaPill, panel, clearArea, legend, pinned, pinnedList, clearPins, key,
     zoomIn, zoomOut, zoomFit, detailLevel, labels, minimap, minimapSvg, endChips, timelineColumns,
   };
 }
 
 function modeButton(mode: string, text: string, pressed: boolean): HTMLButtonElement {
   const button = htmlElement("button", { attributes: { type: "button", "data-m": mode, "aria-pressed": String(pressed) }, children: [text] });
+  button.classList.add(hud.modeButton);
+
+  return button;
+}
+
+const THEME_LABELS: Readonly<Record<ThemePreference, string>> = { auto: "Auto", light: "Light", dark: "Dark" };
+
+function themeButton(preference: ThemePreference): HTMLButtonElement {
+  const button = htmlElement("button", { attributes: { type: "button", "aria-pressed": "false" }, children: [THEME_LABELS[preference]] });
   button.classList.add(hud.modeButton);
 
   return button;

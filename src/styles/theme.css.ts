@@ -1,4 +1,6 @@
 import { assignVars, createGlobalTheme, createThemeContract, globalStyle } from "@vanilla-extract/css";
+import { chromePalette } from "./palette.ts";
+import { AUTO_THEME, explicitTheme } from "./theme-selectors.ts";
 
 /** Colour tokens of the page chrome and the graph; the concept pictures have their own, see `visualVars`. */
 export const vars = createThemeContract({
@@ -16,41 +18,20 @@ export const vars = createThemeContract({
   focus: null,
 });
 
-createGlobalTheme(":root", vars, {
-  bg: "#fafaf7",
-  fg: "#1d1d1f",
-  mut: "#63636b",
-  card: "#ffffff",
-  line: "#cfcfc6",
-  edge: "#9b9ba6",
-  pre: "#c2620a",
-  post: "#2563eb",
-  pin: "#a21caf",
-  panel: "#ffffff",
-  chip: "#f0f0ea",
-  focus: "#1d1d1f",
-});
+createGlobalTheme(":root", vars, chromePalette.light);
 
-globalStyle(":root", {
+/* Auto follows the system setting; an explicit choice sets the attribute that overrides it. */
+globalStyle(explicitTheme("dark"), { vars: assignVars(vars, chromePalette.dark) });
+globalStyle(AUTO_THEME, {
   "@media": {
-    "(prefers-color-scheme: dark)": {
-      vars: assignVars(vars, {
-        bg: "#131316",
-        fg: "#ececf0",
-        mut: "#a0a0ab",
-        card: "#1f1f26",
-        line: "#383842",
-        edge: "#5d5d6c",
-        pre: "#fbbf24",
-        post: "#6aa8ff",
-        pin: "#e879f9",
-        panel: "#19191e",
-        chip: "#26262e",
-        focus: "#ececf0",
-      }),
-    },
+    "(prefers-color-scheme: dark)": { vars: assignVars(vars, chromePalette.dark) },
   },
 });
+
+/* Native controls and scrollbars follow the effective theme. */
+globalStyle(":root", { colorScheme: "light dark" });
+globalStyle(explicitTheme("light"), { colorScheme: "light" });
+globalStyle(explicitTheme("dark"), { colorScheme: "dark" });
 
 globalStyle("*", { boxSizing: "border-box" });
 globalStyle("html, body", { height: "100%" });
