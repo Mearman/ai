@@ -18,15 +18,16 @@ const CARD = "stats";
 const CLOSE_UP_ZOOM = 1.3;
 const COMFORTABLE_ZOOM = 2;
 
+/** The zoom below which the cards collapse to blocks, and a zoom inside the cards level between that and the close-up one. */
+const OVERVIEW_ZOOM = 0.6;
+const CARDS_ZOOM = 0.7;
+
 /** One notch of the mouse wheel, and the most notches a zoom may take. */
 const WHEEL_STEP = -240;
 const WHEEL_LIMIT = 40;
 
 /** The smallest side, in pixels, of the pin button's hit area when zoomed in. */
 const MIN_HIT_SIDE = 24;
-
-/** The largest width, in pixels, the pin marker in a pinned card's corner may have however far the view is zoomed in. */
-const MAX_MARK_WIDTH = 26;
 
 let site: ServedSite;
 let browser: Browser;
@@ -192,22 +193,47 @@ describe("the pin button on a card's title bar", () => {
   );
 
   it(
-    "leaves the marker in a pinned card's corner at a screen size zoomed in and fades it as the card fills the window",
+    "shows the pinned state in one place: the corner marker at the cards level, the title bar's button once zoomed in",
     async () => {
       const context = await desktop();
       const page = await open(context, `${site.url}#pin=${CARD}`);
       const mark = page.locator(`#nodes > [data-id="${CARD}"] > g[class*="nodePin"]`);
       expect(await mark.count()).toBe(1);
-      await page.locator("#zfit").click();
-      await zoomOnCard(page, CARD, COMFORTABLE_ZOOM);
-      const zoomed = await mark.boundingBox();
-      if (zoomed === null) throw new Error("The marker is not on screen");
-      expect(zoomed.width).toBeLessThanOrEqual(MAX_MARK_WIDTH);
+      const visibleIndicators = async (): Promise<number> => [await mark.isVisible(), await pinButton(page, CARD).isVisible()].filter(Boolean).length;
 
-      await page.goto(`${site.url}#pin=${CARD}&sel=${CARD}`);
-      await page.reload();
-      await page.waitForSelector("#nodes > [data-id]");
-      expect(await mark.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+      await zoomOnCard(page, CARD, CARDS_ZOOM);
+      const cards = (await view(page)).k;
+      expect(cards).toBeGreaterThan(OVERVIEW_ZOOM);
+      expect(cards).toBeLessThan(CLOSE_UP_ZOOM);
+      expect(await mark.isVisible()).toBe(true);
+      expect(await pinButton(page, CARD).count()).toBe(0);
+      expect(await visibleIndicators()).toBe(1);
+
+      await zoomOnCard(page, CARD, COMFORTABLE_ZOOM);
+      expect(await mark.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+      expect(await pinButton(page, CARD).isVisible()).toBe(true);
+      expect(await pinButton(page, CARD).getAttribute("aria-pressed")).toBe("true");
+      expect(await visibleIndicators()).toBe(1);
+
+      await page.locator("#zfit").click();
+      await zoomOnCard(page, CARD, CARDS_ZOOM);
+      expect(await mark.isVisible()).toBe(true);
+      expect(await visibleIndicators()).toBe(1);
+      await context.close();
+    },
+    SESSION_TIMEOUT_MS,
+  );
+
+  it(
+    "shows no corner marker on the maximised card, whose own buttons show the pinned state",
+    async () => {
+      const context = await desktop();
+      const page = await open(context, `${site.url}#pin=${CARD}&sel=${CARD}`);
+      const mark = page.locator(`#nodes > [data-id="${CARD}"] > g[class*="nodePin"]`);
+      const twin = page.locator("foreignObject button[data-pin-id]");
+      await twin.waitFor({ state: "visible" });
+      expect(await twin.getAttribute("aria-pressed")).toBe("true");
+      expect(await mark.isVisible()).toBe(false);
       await context.close();
     },
     SESSION_TIMEOUT_MS,

@@ -186,10 +186,16 @@ export const nodeStripGroup = style({
 });
 
 
-/** The pin marker drawn in a pinned card's top corner; it is added to the card only while the card is pinned. */
+/**
+ * The pin marker drawn in a pinned card's top corner; it is added to the card only while the card is pinned. It is hidden
+ * while the cards carry a pin button on their title bar, which shows the pinned state there.
+ */
 export const nodePin = style({
   pointerEvents: "none",
-  selectors: { [`${lod0} ${node} &`]: { display: "none" } },
+  selectors: {
+    [`${lod0} ${node} &`]: { display: "none" },
+    [`${states.cardPinsShown} ${node} &`]: { display: "none" },
+  },
 });
 
 export const nodePinDisc = style({ fill: vars.pin });

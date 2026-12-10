@@ -12,9 +12,6 @@ import type { Ctx, EdgeView, NodeView } from "./types.ts";
 const MARK_INSET = 16;
 const MARK_RADIUS = 9;
 
-/** However far the view is zoomed in, the marker's disc is never larger than this on screen, in pixels. */
-const MARK_MAX_SCREEN_RADIUS = 12;
-
 /** The outline of the pin drawn inside the marker's disc, centred on the disc. */
 export const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
 
@@ -51,26 +48,18 @@ function announce(ctx: Ctx, message: string): void {
   ctx.shell.announcer.textContent = message;
 }
 
-/** Sizes and places a card's pin marker for the zoom: its corner inset and its disc keep a screen size once zoomed in far enough. */
-export function placePinMark(n: NodeView, zoom: number): void {
-  if (n.pinMark === undefined) return;
-  const scale = Math.min(1, MARK_MAX_SCREEN_RADIUS / (MARK_RADIUS * zoom));
-  n.pinMark.setAttribute("transform", `translate(${String(NODEW - MARK_INSET * scale)},${String(MARK_INSET * scale)}) scale(${String(scale)})`);
-}
-
 /** Draws or removes the pin marker in a card's top corner, and adds or removes "pinned" in the card's accessible name. */
-export function setPinMark(ctx: Ctx, n: NodeView, pinned: boolean): void {
+export function setPinMark(n: NodeView, pinned: boolean): void {
   const name = n.el.getAttribute("aria-label");
   if (name === null) throw new Error(`Card ${n.id} has no accessible name`);
   if (pinned && !name.endsWith(PINNED_NAME_SUFFIX)) n.el.setAttribute("aria-label", `${name}${PINNED_NAME_SUFFIX}`);
   else if (!pinned && name.endsWith(PINNED_NAME_SUFFIX)) n.el.setAttribute("aria-label", name.slice(0, -PINNED_NAME_SUFFIX.length));
   if (pinned && n.pinMark === undefined) {
-    const mark = svgElement("g", {}, n.el);
+    const mark = svgElement("g", { transform: `translate(${String(NODEW - MARK_INSET)},${String(MARK_INSET)})` }, n.el);
     mark.setAttribute("class", graphStyles.nodePin);
     svgElement("circle", { r: MARK_RADIUS }, mark).setAttribute("class", graphStyles.nodePinDisc);
     svgElement("path", { d: PIN_OUTLINE }, mark).setAttribute("class", graphStyles.nodePinGlyph);
     n.pinMark = mark;
-    placePinMark(n, ctx.view.k);
   } else if (!pinned && n.pinMark !== undefined) {
     n.pinMark.remove();
     n.pinMark = undefined;

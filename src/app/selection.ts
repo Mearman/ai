@@ -83,7 +83,7 @@ export function render(ctx: Ctx): void {
       dim = false;
       c.push(states.pinned);
     }
-    setPinMark(ctx, n, pinnedNode);
+    setPinMark(n, pinnedNode);
     if (dim) c.push(states.dim);
     n.el.setAttribute("class", nodeClasses(...c));
     dimCardPin(n, dim);

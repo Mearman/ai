@@ -10,7 +10,6 @@ import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, placeCardPin, showsCardPins } from "./cardpin.ts";
-import { placePinMark } from "./pinning.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
@@ -717,13 +716,11 @@ function stickTitle(frame: TitleFrame, n: NodeView): void {
       n.stuck = false;
       stripBlank(n);
       placeCardPin(ctx, n, null);
-      placePinMark(n, k);
     }
 
     return;
   }
   n.stuck = true;
-  placePinMark(n, k);
   const strip = placeStrip(ctx, n, r);
   if (n === focus) growFocus(frame, n, strip);
 }
