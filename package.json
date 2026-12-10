@@ -7,7 +7,9 @@
     "build": "tsc && vite build",
     "typecheck": "tsc",
     "test": "vitest run",
-    "golden:capture": "node scripts/capture-golden.mjs"
+    "golden:capture": "node scripts/capture-golden.mjs",
+    "precompute-layout": "node scripts/precompute-layout.ts",
+    "precompute:check": "node scripts/precompute-layout.ts --check"
   },
   "devDependencies": {
     "@vanilla-extract/css": "1.21.3",

@@ -62,10 +62,12 @@ export class Router {
   /** True while the cost of a channel counts crossings only, ignoring bends and grazing. */
   private pure = false;
 
-  constructor(
-    readonly graph: Graph,
-    readonly placed: readonly Placed[],
-  ) {
+  readonly graph: Graph;
+  readonly placed: readonly Placed[];
+
+  constructor(graph: Graph, placed: readonly Placed[]) {
+    this.graph = graph;
+    this.placed = placed;
     const byId = new Map(placed.map((p) => [p.node.id, p]));
     const lookup = (id: string): Placed => {
       const found = byId.get(id);
