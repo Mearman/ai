@@ -17,5 +17,5 @@
     "types": ["vite/client"],
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "test", "vite.config.ts", "eslint.config.ts", "release.config.ts", "commitlint.config.ts"]
+  "include": ["src", "test", "scripts", "vite.config.ts", "eslint.config.ts", "release.config.ts", "commitlint.config.ts"]
 }

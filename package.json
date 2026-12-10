@@ -28,10 +28,10 @@
   "scripts": {
     "build": "tsc && vite build",
     "commitlint": "commitlint",
-    "compare:golden": "node scripts/compare-golden.mjs",
-    "compare:interaction": "node scripts/compare-interaction.mjs",
+    "compare:golden": "node scripts/compare-golden.ts",
+    "compare:interaction": "node scripts/compare-interaction.ts",
     "dev": "vite",
-    "golden:capture": "node scripts/capture-golden.mjs",
+    "golden:capture": "node scripts/capture-golden.ts",
     "lint": "eslint .",
     "precompute-layout": "node scripts/precompute-layout.ts",
     "release": "semantic-release",
