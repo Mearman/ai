@@ -9,7 +9,7 @@ import { placeColumns } from "./timeline.ts";
 import { placeEndChips, selectEdge, select, syncHits, render } from "./selection.ts";
 import { updateEdgeLabels } from "./labels.ts";
 import { togglePinEdge, togglePinNode } from "./pinning.ts";
-import type { Ctx, NodeView } from "./types.ts";
+import type { Ctx, NodeView, ViewTransform } from "./types.ts";
 
 export const KMIN = 0.1;
 export const KMAX = 14;
@@ -217,6 +217,20 @@ export function flyTo(ctx: Ctx, { x: wx, y: wy, k }: CameraTarget, msIn: number)
 
 function cancelFly(ctx: Ctx): void {
   ctx.flight++;
+}
+
+/**
+ * Puts the camera at a given place at once, cancelling any flight in progress.
+ * @param ctx - The running page.
+ * @param view - Where the camera is to be.
+ */
+export function jumpTo(ctx: Ctx, view: Readonly<ViewTransform>): void {
+  cancelFly(ctx);
+  ctx.view.k = view.k;
+  ctx.view.x = view.x;
+  ctx.view.y = view.y;
+  apply(ctx);
+  settleSoon(ctx);
 }
 
 /**
