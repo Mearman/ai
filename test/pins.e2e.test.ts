@@ -11,8 +11,8 @@ const SETUP_TIMEOUT_MS = 180_000;
 /** The most one scripted session may take. */
 const SESSION_TIMEOUT_MS = 60_000;
 
-/** Cards the session pins and selects, and the edge it pins; they are neighbours so all are in view. */
-const PINNED_CARD = "linalg";
+/** Cards the session pins and selects, and the edge it pins: the edge joins the two cards, which the stored layout keeps in view together. */
+const PINNED_CARD = "stats";
 const SELECTED_CARD = "prob";
 const PINNED_EDGE_INDEX = 0;
 
