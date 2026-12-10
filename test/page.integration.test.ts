@@ -33,10 +33,11 @@ describe("built page", () => {
     expect(html).toContain(`<title>${TITLE}</title>`);
   });
 
-  it("loads only its own script and stylesheet", () => {
+  it("loads only its own script, stylesheet, manifest and icons", () => {
     const references = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
     expect(references.length).toBeGreaterThan(0);
-    for (const reference of references) expect(reference).toMatch(/^\/ai\/assets\//);
+    // The manifest and the icons are the PWA's own files, served from the same directory.
+    for (const reference of references) expect(reference).toMatch(/^\/ai\/(?:assets\/|manifest\.webmanifest$|icon[-.])/);
   });
 
   it("makes no network requests and names only expected hosts", () => {
