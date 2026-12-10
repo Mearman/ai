@@ -14,7 +14,7 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2022",
-    "types": ["vite/client"],
+    "types": ["vite/client", "vite-plugin-pwa/client"],
     "verbatimModuleSyntax": true
   },
   "include": ["src", "test", "scripts", "vite.config.ts", "eslint.config.ts", "release.config.ts", "commitlint.config.ts"]
