@@ -4,6 +4,7 @@
     "@vanilla-extract/dynamic": "2.1.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@exadev/eslint-config": "4.0.0",
@@ -30,6 +31,7 @@
   "private": true,
   "scripts": {
     "build": "tsc && vite build",
+    "check:live-pins": "node scripts/check-live-pins.ts",
     "check:pwa": "node scripts/check-pwa.ts",
     "commitlint": "commitlint",
     "compare:golden": "node scripts/compare-golden.ts",
