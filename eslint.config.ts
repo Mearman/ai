@@ -18,4 +18,10 @@ export default defineConfig(
     files: ["src/visuals/**/*.ts", "src/data/**/*.ts"],
     rules: { "@typescript-eslint/no-magic-numbers": "off" },
   },
+  {
+    /* The app updates DOM nodes, inline styles and its own view-state records that it is handed, which is
+       what the code is for. Assigning to the parameter itself is still an error. */
+    files: ["src/app/**/*.ts"],
+    rules: { "no-param-reassign": ["error", { props: false }] },
+  },
 );
