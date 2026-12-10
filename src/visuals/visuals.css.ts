@@ -1,4 +1,6 @@
 import { assignVars, createGlobalTheme, createGlobalThemeContract, globalStyle, style } from "@vanilla-extract/css";
+import { AUTO_THEME, explicitTheme } from "../styles/theme-selectors.ts";
+import { visualPalette } from "./palette.ts";
 
 /** The colour tokens the visuals draw with. `bg` and `card` are surfaces, the rest are inks. */
 export const tokens = ["bg", "card", "ink", "mut", "a", "b", "c", "d", "e"] as const;
@@ -17,33 +19,13 @@ export const visualVars = createGlobalThemeContract({
   e: "v-e",
 });
 
-createGlobalTheme(":root", visualVars, {
-  bg: "#f1f2ec",
-  card: "#ffffff",
-  ink: "#25252c",
-  mut: "#b3b3bd",
-  a: "#3b82f6",
-  b: "#f59e0b",
-  c: "#10b981",
-  d: "#ec4899",
-  e: "#8b5cf6",
-});
+createGlobalTheme(":root", visualVars, visualPalette.light);
 
-globalStyle(":root", {
+/* Auto follows the system setting; an explicit choice sets the attribute that overrides it. */
+globalStyle(explicitTheme("dark"), { vars: assignVars(visualVars, visualPalette.dark) });
+globalStyle(AUTO_THEME, {
   "@media": {
-    "(prefers-color-scheme: dark)": {
-      vars: assignVars(visualVars, {
-        bg: "#24252d",
-        card: "#31323d",
-        ink: "#ececf2",
-        mut: "#6a6b7b",
-        a: "#6aa8ff",
-        b: "#fbbf24",
-        c: "#34d399",
-        d: "#f472b6",
-        e: "#a78bfa",
-      }),
-    },
+    "(prefers-color-scheme: dark)": { vars: assignVars(visualVars, visualPalette.dark) },
   },
 });
 
