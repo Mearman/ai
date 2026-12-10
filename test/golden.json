@@ -6,835 +6,835 @@
      "id": "linalg",
      "label": "Linear algebra, Math & information",
      "transform": "translate(1206,204)",
-     "htmlHash": "d2718e1aadc6833d"
+     "htmlHash": "f33a45c3beb075c9"
     },
     {
      "id": "calc",
      "label": "Calculus & chain rule, Math & information",
      "transform": "translate(2346,204)",
-     "htmlHash": "4bcf8f8cf4766deb"
+     "htmlHash": "a9c2e12da016e988"
     },
     {
      "id": "prob",
      "label": "Probability, Math & information",
      "transform": "translate(3486,40)",
-     "htmlHash": "0fbfd762cbe40cdb"
+     "htmlHash": "6e75c2447b97597a"
     },
     {
      "id": "stats",
      "label": "Statistics & estimation, Math & information",
      "transform": "translate(2802,204)",
-     "htmlHash": "e1fc115a7fe77049"
+     "htmlHash": "ca8204b1239287f1"
     },
     {
      "id": "info",
      "label": "Information theory, Math & information",
      "transform": "translate(3486,417)",
-     "htmlHash": "a3302d6c09bea424"
+     "htmlHash": "16ac72a9d181dc84"
     },
     {
      "id": "optim",
      "label": "Optimization basics, Math & information",
      "transform": "translate(2118,417)",
-     "htmlHash": "9aff10c928d0217f"
+     "htmlHash": "084375eb4a1d0671"
     },
     {
      "id": "numerics",
      "label": "Floating-point numerics, Math & information",
      "transform": "translate(66,1150)",
-     "htmlHash": "2e8677f54972fffc"
+     "htmlHash": "9d3ab790fff5d5c4"
     },
     {
      "id": "lowrank",
      "label": "Low-rank structure, Math & information",
      "transform": "translate(978,951)",
-     "htmlHash": "a496df3bfd0278d6"
+     "htmlHash": "94ca6cec1ec17dcd"
     },
     {
      "id": "symbols",
      "label": "Text as discrete symbols, Sequences, language & data",
      "transform": "translate(2346,588)",
-     "htmlHash": "19d319af1640eb4a"
+     "htmlHash": "f3ed9112121c432b"
     },
     {
      "id": "autoreg",
      "label": "Autoregressive modeling, Sequences, language & data",
      "transform": "translate(3486,759)",
-     "htmlHash": "78bd47bb3b728cce"
+     "htmlHash": "cbae6a850a40e266"
     },
     {
      "id": "ngram",
      "label": "n-gram models, Sequences, language & data",
      "transform": "translate(3714,951)",
-     "htmlHash": "6c2a9d4bde2c87fe"
+     "htmlHash": "1e9886e785fc13c6"
     },
     {
      "id": "bpe",
      "label": "Subword tokenization, Sequences, language & data",
      "transform": "translate(2346,759)",
-     "htmlHash": "f9fd3703d302b8a1"
+     "htmlHash": "51fd9cddac64ef39"
     },
     {
      "id": "embed",
      "label": "Embeddings, Sequences, language & data",
      "transform": "translate(1662,759)",
-     "htmlHash": "d798ad1080f8ad21"
+     "htmlHash": "fa9c1c25a115d6c2"
     },
     {
      "id": "w2v",
      "label": "Word embeddings (word2vec), Sequences, language & data",
      "transform": "translate(1890,951)",
-     "htmlHash": "8e5a9a527bd59521"
+     "htmlHash": "ed2ff7fcfb582fe3"
     },
     {
      "id": "corpus",
      "label": "Web-scale text corpora, Sequences, language & data",
      "transform": "translate(2118,759)",
-     "htmlHash": "589cf25616e667eb"
+     "htmlHash": "ab4e0663cab136dc"
     },
     {
      "id": "curation",
      "label": "Data curation & mixtures, Sequences, language & data",
      "transform": "translate(2118,951)",
-     "htmlHash": "f8b6291ca2a90678"
+     "htmlHash": "e08cf6fcca3d2e79"
     },
     {
      "id": "template",
      "label": "Chat template & tokens, Sequences, language & data",
      "transform": "translate(2346,951)",
-     "htmlHash": "0a59c26252816b06"
+     "htmlHash": "db34f0be84d3c67d"
     },
     {
      "id": "mle",
      "label": "Maximum likelihood, Learning basics",
      "transform": "translate(2574,417)",
-     "htmlHash": "97ceb13ced227520"
+     "htmlHash": "c9a7f19e5aee26ef"
     },
     {
      "id": "softmax",
      "label": "Softmax & logits, Learning basics",
      "transform": "translate(2346,417)",
-     "htmlHash": "6146da3d140b9c7d"
+     "htmlHash": "ad11f5bee7cd3f39"
     },
     {
      "id": "xent",
      "label": "Cross-entropy loss, Learning basics",
      "transform": "translate(2574,588)",
-     "htmlHash": "84ede459167fab6e"
+     "htmlHash": "5d55470f4400787a"
     },
     {
      "id": "gd",
      "label": "Gradient descent, Learning basics",
      "transform": "translate(2118,588)",
-     "htmlHash": "dd7cbf60d565fd75"
+     "htmlHash": "c74506fdefeddfc8"
     },
     {
      "id": "sgd",
      "label": "Stochastic gradient descent, Learning basics",
      "transform": "translate(2802,759)",
-     "htmlHash": "a926dfcebcc2fe29"
+     "htmlHash": "9f72b07f1f135022"
     },
     {
      "id": "logreg",
      "label": "Logistic regression, Learning basics",
      "transform": "translate(1890,759)",
-     "htmlHash": "03cd6d94147da12a"
+     "htmlHash": "4357729f0191caaa"
     },
     {
      "id": "generalize",
      "label": "Generalization, Learning basics",
      "transform": "translate(3258,759)",
-     "htmlHash": "53a6b67ff55b7742"
+     "htmlHash": "54b7c921fbdf6e3d"
     },
     {
      "id": "regularize",
      "label": "Regularization, Learning basics",
      "transform": "translate(2574,951)",
-     "htmlHash": "697fe90aca91436b"
+     "htmlHash": "d7ded59a334c4db6"
     },
     {
      "id": "mlp",
      "label": "Neurons & multilayer networks, Neural networks",
      "transform": "translate(1662,951)",
-     "htmlHash": "60c17c46106440de"
+     "htmlHash": "6ec8a603fff235db"
     },
     {
      "id": "act",
      "label": "Activation functions, Neural networks",
      "transform": "translate(978,1150)",
-     "htmlHash": "205ffb3d8de6a179"
+     "htmlHash": "4631e237f92aad67"
     },
     {
      "id": "universal",
      "label": "Universal approximation, Neural networks",
      "transform": "translate(978,1349)",
-     "htmlHash": "159b11faab25a329"
+     "htmlHash": "efb9e6f72fde80ab"
     },
     {
      "id": "backprop",
      "label": "Backpropagation, Neural networks",
      "transform": "translate(1206,1150)",
-     "htmlHash": "8f47ccdae01c53d3"
+     "htmlHash": "63ae37b6089ec052"
     },
     {
      "id": "autodiff",
      "label": "Automatic differentiation, Neural networks",
      "transform": "translate(522,1349)",
-     "htmlHash": "ab83758bf6396276"
+     "htmlHash": "b42162fba4645160"
     },
     {
      "id": "init",
      "label": "Weight initialization, Neural networks",
      "transform": "translate(3714,1150)",
-     "htmlHash": "e3eb340ebc43e211"
+     "htmlHash": "242e6d85c77c5a82"
     },
     {
      "id": "norm",
      "label": "LayerNorm / RMSNorm, Neural networks",
      "transform": "translate(1662,1150)",
-     "htmlHash": "96c40446c414ea4c"
+     "htmlHash": "584f584e84dc2399"
     },
     {
      "id": "residual",
      "label": "Residual connections, Neural networks",
      "transform": "translate(1206,1349)",
-     "htmlHash": "e4ab5ccaa2c0e26f"
+     "htmlHash": "840a7c46331cdb4e"
     },
     {
      "id": "dropout",
      "label": "Dropout, Neural networks",
      "transform": "translate(2118,1150)",
-     "htmlHash": "bdcaedce884b95f0"
+     "htmlHash": "6347237bee1b2c2e"
     },
     {
      "id": "rnn",
      "label": "Recurrent neural networks, Neural networks",
      "transform": "translate(2574,1349)",
-     "htmlHash": "cb6f9ac91f2d3c1b"
+     "htmlHash": "95a75718b124e928"
     },
     {
      "id": "vanish",
      "label": "Vanishing gradients, Neural networks",
      "transform": "translate(2574,1513)",
-     "htmlHash": "c5a590b8792aa5b6"
+     "htmlHash": "4be13902bb0871af"
     },
     {
      "id": "lstm",
      "label": "Gated recurrent networks, Neural networks",
      "transform": "translate(2574,1656)",
-     "htmlHash": "5d0c8491b83bb0ce"
+     "htmlHash": "7892b0f202e6265f"
     },
     {
      "id": "seq2seq",
      "label": "Encoder-decoder (seq2seq), Neural networks",
      "transform": "translate(1662,1785)",
-     "htmlHash": "f026018e42475bec"
+     "htmlHash": "1eb0ce4cf6b4fef5"
     },
     {
      "id": "bahdanau",
      "label": "Attention (additive), Neural networks",
      "transform": "translate(2118,1914)",
-     "htmlHash": "a03a30888deb7bb7"
+     "htmlHash": "42db462fc663ae3a"
     },
     {
      "id": "momentum",
      "label": "Momentum & adaptive rates, Neural networks",
      "transform": "translate(2802,951)",
-     "htmlHash": "7416d60a01267102"
+     "htmlHash": "cff09329ba69d157"
     },
     {
      "id": "adam",
      "label": "AdamW, Neural networks",
      "transform": "translate(3030,1150)",
-     "htmlHash": "d8a18a0fbf6f12c6"
+     "htmlHash": "09ed3616ff57b93c"
     },
     {
      "id": "lrsched",
      "label": "Learning-rate schedules, Neural networks",
      "transform": "translate(2574,2807)",
-     "htmlHash": "5a0e11896b6b3eda"
+     "htmlHash": "0773b876b1b36479"
     },
     {
      "id": "gclip",
      "label": "Gradient clipping, Neural networks",
      "transform": "translate(294,1349)",
-     "htmlHash": "6fa97237ef6c087e"
+     "htmlHash": "b3de90009554f590"
     },
     {
      "id": "dotattn",
      "label": "Dot-product attention, Transformer & architecture",
      "transform": "translate(1890,2043)",
-     "htmlHash": "b5177aa6158190af"
+     "htmlHash": "20c56e2a02731398"
     },
     {
      "id": "selfattn",
      "label": "Self-attention, Transformer & architecture",
      "transform": "translate(2118,2172)",
-     "htmlHash": "ba27dff5f400b257"
+     "htmlHash": "91b8e780b69d7c42"
     },
     {
      "id": "causal",
      "label": "Causal masking, Transformer & architecture",
      "transform": "translate(2802,2322)",
-     "htmlHash": "95e3b52733d24750"
+     "htmlHash": "700e41be52fafb27"
     },
     {
      "id": "mha",
      "label": "Multi-head attention, Transformer & architecture",
      "transform": "translate(1434,2322)",
-     "htmlHash": "12eaf2b5586b8397"
+     "htmlHash": "058fccc091b4b1fa"
     },
     {
      "id": "posenc",
      "label": "Positional encoding, Transformer & architecture",
      "transform": "translate(2118,2322)",
-     "htmlHash": "9c84e0eee611c316"
+     "htmlHash": "457c94d6c734b834"
     },
     {
      "id": "rope",
      "label": "Rotary embeddings (RoPE), Transformer & architecture",
      "transform": "translate(1890,2479)",
-     "htmlHash": "576b5becac8b8e47"
+     "htmlHash": "dc468232e5292794"
     },
     {
      "id": "ffn",
      "label": "Feed-forward block, Transformer & architecture",
      "transform": "translate(1662,1349)",
-     "htmlHash": "141e1985c0f18ff7"
+     "htmlHash": "96f2abe7ce29f607"
     },
     {
      "id": "block",
      "label": "Transformer block, Transformer & architecture",
      "transform": "translate(1662,2479)",
-     "htmlHash": "449f6e87ab95bc71"
+     "htmlHash": "63c9e4bbabd4adbe"
     },
     {
      "id": "transformer",
      "label": "Transformer, Transformer & architecture",
      "transform": "translate(1662,2643)",
-     "htmlHash": "ba0d3ea24167c668"
+     "htmlHash": "e73f55d87d1ffc7e"
     },
     {
      "id": "unembed",
      "label": "Output head (unembedding), Transformer & architecture",
      "transform": "translate(1434,951)",
-     "htmlHash": "3fbf566eacca4cc5"
+     "htmlHash": "393c003ae952dc4b"
     },
     {
      "id": "decoder",
      "label": "Decoder-only language models, Transformer & architecture",
      "transform": "translate(1890,2807)",
-     "htmlHash": "0370e97027911f26"
+     "htmlHash": "d51b2ac73e46e04f"
     },
     {
      "id": "encoder",
      "label": "Encoder-only language models, Transformer & architecture",
      "transform": "translate(1662,2807)",
-     "htmlHash": "dbf1d1fbe62d1424"
+     "htmlHash": "e458c2665e047d7d"
     },
     {
      "id": "gqa",
      "label": "Grouped-query attention, Transformer & architecture",
      "transform": "translate(1434,2643)",
-     "htmlHash": "edf3f10ece9f281f"
+     "htmlHash": "87629bb433a291a1"
     },
     {
      "id": "mla",
      "label": "Multi-head latent attention, Transformer & architecture",
      "transform": "translate(750,2807)",
-     "htmlHash": "370672044610a56e"
+     "htmlHash": "ca6577d7d82484ed"
     },
     {
      "id": "sparseattn",
      "label": "Sparse / local attention, Transformer & architecture",
      "transform": "translate(2346,2322)",
-     "htmlHash": "f8d823ab2b48bf97"
+     "htmlHash": "783d2adff75220dc"
     },
     {
      "id": "linattn",
      "label": "Linear attention, Transformer & architecture",
      "transform": "translate(2574,2322)",
-     "htmlHash": "541c414df92c1651"
+     "htmlHash": "6009b84100cca43c"
     },
     {
      "id": "ssm",
      "label": "State-space models (Mamba), Transformer & architecture",
      "transform": "translate(1206,1513)",
-     "htmlHash": "c3de93da9245e427"
+     "htmlHash": "1a2f7c34e302e564"
     },
     {
      "id": "moe",
      "label": "Mixture of experts, Transformer & architecture",
      "transform": "translate(2346,1513)",
-     "htmlHash": "84affc7eb4284467"
+     "htmlHash": "3e8bb8b4d655dd38"
     },
     {
      "id": "flash",
      "label": "FlashAttention, Transformer & architecture",
      "transform": "translate(1890,2322)",
-     "htmlHash": "26995e02b50e9e18"
+     "htmlHash": "48c004e187e365d6"
     },
     {
      "id": "longctx",
      "label": "Long-context extension, Transformer & architecture",
      "transform": "translate(1890,2643)",
-     "htmlHash": "6c276008ab7ae38b"
+     "htmlHash": "74ca26d2c21c871e"
     },
     {
      "id": "vit",
      "label": "Vision transformer, Transformer & architecture",
      "transform": "translate(1434,2807)",
-     "htmlHash": "ee3aeb0073ec3e6a"
+     "htmlHash": "ed1f0a7a2d9d95cb"
     },
     {
      "id": "pretrain",
      "label": "Pretraining (next token), Pretraining & scaling",
      "transform": "translate(2574,2985)",
-     "htmlHash": "4ffd9879c0b983c6"
+     "htmlHash": "c126e01433b24128"
     },
     {
      "id": "flops",
      "label": "Compute accounting (6ND), Pretraining & scaling",
      "transform": "translate(2346,1349)",
-     "htmlHash": "63b2da649aab5409"
+     "htmlHash": "06b369d2d23a29b5"
     },
     {
      "id": "scaling",
      "label": "Scaling laws, Pretraining & scaling",
      "transform": "translate(3258,3142)",
-     "htmlHash": "ae05430a4c257192"
+     "htmlHash": "09257ff097b10b2e"
     },
     {
      "id": "mixedprec",
      "label": "Mixed precision (bf16/fp8), Pretraining & scaling",
      "transform": "translate(66,1349)",
-     "htmlHash": "13e26d7d027912c5"
+     "htmlHash": "41075173e0726770"
     },
     {
      "id": "gradaccum",
      "label": "Gradient accumulation, Pretraining & scaling",
      "transform": "translate(3030,2807)",
-     "htmlHash": "83f99a76a8755a5d"
+     "htmlHash": "579d65c44e582b88"
     },
     {
      "id": "icl",
      "label": "In-context learning, Pretraining & scaling",
      "transform": "translate(2118,3142)",
-     "htmlHash": "2aaa37b4183517a1"
+     "htmlHash": "9144dccc00573ed2"
     },
     {
      "id": "transfer",
      "label": "Transfer learning, Pretraining & scaling",
      "transform": "translate(3258,951)",
-     "htmlHash": "0d9848360ac86fe9"
+     "htmlHash": "17fdd4c5194507fe"
     },
     {
      "id": "sft",
      "label": "Instruction tuning, Reinforcement learning & alignment",
      "transform": "translate(3486,1150)",
-     "htmlHash": "fc1c0bcf45d9ca0e"
+     "htmlHash": "95b0803c67b8b8f5"
     },
     {
      "id": "peft",
      "label": "Parameter-efficient fine-tuning, Reinforcement learning & alignment",
      "transform": "translate(2802,1150)",
-     "htmlHash": "91e54afdcb934930"
+     "htmlHash": "26c490021946076c"
     },
     {
      "id": "rl",
      "label": "Reinforcement learning, Reinforcement learning & alignment",
      "transform": "translate(4170,588)",
-     "htmlHash": "bab7f0a976c31b7d"
+     "htmlHash": "c75938bf62fdce61"
     },
     {
      "id": "pg",
      "label": "Policy gradient, Reinforcement learning & alignment",
      "transform": "translate(4398,759)",
-     "htmlHash": "02549d741c32edef"
+     "htmlHash": "ffa69f726b1cd346"
     },
     {
      "id": "ppo",
      "label": "Proximal policy optimization, Reinforcement learning & alignment",
      "transform": "translate(4626,951)",
-     "htmlHash": "a51456c177cc936f"
+     "htmlHash": "147bcf0ae4b4cc50"
     },
     {
      "id": "rm",
      "label": "Reward model, Reinforcement learning & alignment",
      "transform": "translate(4626,759)",
-     "htmlHash": "8c831741b80150f2"
+     "htmlHash": "e13613633d573741"
     },
     {
      "id": "rlhf",
      "label": "Learning from human feedback, Reinforcement learning & alignment",
      "transform": "translate(4626,1150)",
-     "htmlHash": "5944f4a6f4623b2b"
+     "htmlHash": "eaa1836771222af8"
     },
     {
      "id": "dpo",
      "label": "Direct preference optimization, Reinforcement learning & alignment",
      "transform": "translate(4626,1349)",
-     "htmlHash": "5d6b8ea05ccd0819"
+     "htmlHash": "7201972bf1d3c247"
     },
     {
      "id": "rlvr",
      "label": "Learning from verifiable rewards, Reinforcement learning & alignment",
      "transform": "translate(4398,1349)",
-     "htmlHash": "4fc6bfaba2a39c73"
+     "htmlHash": "ce4d91f9e76fdba2"
     },
     {
      "id": "cai",
      "label": "Constitutional AI & AI feedback, Reinforcement learning & alignment",
      "transform": "translate(4854,1349)",
-     "htmlHash": "5ffd5c8fc589f803"
+     "htmlHash": "fd3ae19a6fdaa923"
     },
     {
      "id": "distill",
      "label": "Distillation, Reinforcement learning & alignment",
      "transform": "translate(3486,951)",
-     "htmlHash": "52457ec6d247f80b"
+     "htmlHash": "9bb4b5907c419a93"
     },
     {
      "id": "synth",
      "label": "Synthetic data, Reinforcement learning & alignment",
      "transform": "translate(3714,1349)",
-     "htmlHash": "f83074198a44815b"
+     "htmlHash": "faab1305600aadae"
     },
     {
      "id": "reasoning",
      "label": "Reasoning models, Reinforcement learning & alignment",
      "transform": "translate(3942,3557)",
-     "htmlHash": "77422302fabd211e"
+     "htmlHash": "efe5ffd65330e475"
     },
     {
      "id": "tts",
      "label": "Test-time compute scaling, Reinforcement learning & alignment",
      "transform": "translate(3258,3686)",
-     "htmlHash": "9ed6c38164292fbc"
+     "htmlHash": "bdb3068eeea5cef4"
     },
     {
      "id": "gpu",
      "label": "GPUs & memory hierarchy, Hardware & distributed training",
      "transform": "translate(1890,1150)",
-     "htmlHash": "5a4aeebf835b3f26"
+     "htmlHash": "b70ee672d6d15866"
     },
     {
      "id": "dp",
      "label": "Data parallelism, Hardware & distributed training",
      "transform": "translate(2802,1349)",
-     "htmlHash": "fbf4c9a5379e8573"
+     "htmlHash": "60b5b23e2efaaa85"
     },
     {
      "id": "tp",
      "label": "Tensor parallelism, Hardware & distributed training",
      "transform": "translate(2118,1349)",
-     "htmlHash": "3fb5078a40ff4ecb"
+     "htmlHash": "078556e7fd53656b"
     },
     {
      "id": "pp",
      "label": "Pipeline parallelism, Hardware & distributed training",
      "transform": "translate(1890,1349)",
-     "htmlHash": "ec690e0e9cac16cf"
+     "htmlHash": "a403754b0db57f47"
     },
     {
      "id": "fsdp",
      "label": "Sharded data parallelism, Hardware & distributed training",
      "transform": "translate(3030,1513)",
-     "htmlHash": "069cdb5646e0d5f8"
+     "htmlHash": "eb295f4378475a9f"
     },
     {
      "id": "ckpt",
      "label": "Activation checkpointing, Hardware & distributed training",
      "transform": "translate(1434,1349)",
-     "htmlHash": "735b8369b98a834b"
+     "htmlHash": "913b5634fb0deb0d"
     },
     {
      "id": "epar",
      "label": "Expert parallelism, Hardware & distributed training",
      "transform": "translate(2346,1656)",
-     "htmlHash": "6ef30ff68d761eb7"
+     "htmlHash": "4d53e1aa7b05c83b"
     },
     {
      "id": "sampling",
      "label": "Decoding & sampling, Inference",
      "transform": "translate(3486,2643)",
-     "htmlHash": "7caafb30f6b0e1b4"
+     "htmlHash": "167cd8f7e4d4d0b9"
     },
     {
      "id": "beam",
      "label": "Beam search, Inference",
      "transform": "translate(4398,951)",
-     "htmlHash": "8f00f77b4b591acc"
+     "htmlHash": "5275e0cb4ca149ae"
     },
     {
      "id": "kvcache",
      "label": "Key-value cache, Inference",
      "transform": "translate(2802,2479)",
-     "htmlHash": "9ff537f884b62938"
+     "htmlHash": "857b26df7609c94e"
     },
     {
      "id": "roofline",
      "label": "Memory-bound decoding, Inference",
      "transform": "translate(2802,2643)",
-     "htmlHash": "8f91471453af0c88"
+     "htmlHash": "25955ca7a264ad63"
     },
     {
      "id": "contbatch",
      "label": "Continuous batching, Inference",
      "transform": "translate(2802,2807)",
-     "htmlHash": "d85dfb0cd65af10c"
+     "htmlHash": "1b8ae7e328fd8a0a"
     },
     {
      "id": "paged",
      "label": "PagedAttention, Inference",
      "transform": "translate(2802,2985)",
-     "htmlHash": "410ff04af4dc2631"
+     "htmlHash": "0329ecf98d8a362c"
     },
     {
      "id": "prefix",
      "label": "Prefix caching, Inference",
      "transform": "translate(2802,3414)",
-     "htmlHash": "dd2871fabbaef180"
+     "htmlHash": "c0d9dfe1c5495c18"
     },
     {
      "id": "quant",
      "label": "Quantization, Inference",
      "transform": "translate(66,2807)",
-     "htmlHash": "e1badf8ca8501096"
+     "htmlHash": "78b41758af67982d"
     },
     {
      "id": "spec",
      "label": "Speculative decoding, Inference",
      "transform": "translate(3258,2807)",
-     "htmlHash": "2273832e30da9af0"
+     "htmlHash": "e35b82705514792b"
     },
     {
      "id": "structured",
      "label": "Structured decoding, Inference",
      "transform": "translate(3486,2807)",
-     "htmlHash": "247683ee495c1557"
+     "htmlHash": "1ab107a64f8fe357"
     },
     {
      "id": "perplexity",
      "label": "Perplexity, Applications, agents & evaluation",
      "transform": "translate(3942,951)",
-     "htmlHash": "ceef566275a11fc6"
+     "htmlHash": "8f08b9807b499f42"
     },
     {
      "id": "prompting",
      "label": "Prompting, Applications, agents & evaluation",
      "transform": "translate(2118,3271)",
-     "htmlHash": "8079b1a3161d9759"
+     "htmlHash": "e8b1dd722dca4120"
     },
     {
      "id": "cot",
      "label": "Chain-of-thought, Applications, agents & evaluation",
      "transform": "translate(3030,3414)",
-     "htmlHash": "220ebdd0a561dbd2"
+     "htmlHash": "508d102317052b5c"
     },
     {
      "id": "selfcons",
      "label": "Self-consistency & best-of-n, Applications, agents & evaluation",
      "transform": "translate(3258,3557)",
-     "htmlHash": "0146299812ef8f7b"
+     "htmlHash": "0294651768623a7f"
     },
     {
      "id": "vecsearch",
      "label": "Vector search, Applications, agents & evaluation",
      "transform": "translate(1206,951)",
-     "htmlHash": "51e35739a8d7a1ad"
+     "htmlHash": "098f6ac34ffed39a"
     },
     {
      "id": "rag",
      "label": "Retrieval-augmented generation, Applications, agents & evaluation",
      "transform": "translate(1206,3414)",
-     "htmlHash": "07b6e42681941be1"
+     "htmlHash": "8247090c24974df7"
     },
     {
      "id": "tools",
      "label": "Tool use / function calls, Applications, agents & evaluation",
      "transform": "translate(3486,3414)",
-     "htmlHash": "903af7d5e5d27d5a"
+     "htmlHash": "9455a5785bbc7602"
     },
     {
      "id": "agents",
      "label": "Agents, Applications, agents & evaluation",
      "transform": "translate(3030,3557)",
-     "htmlHash": "69ac57cbb9dfc33e"
+     "htmlHash": "f6356448c1238b45"
     },
     {
      "id": "mcp",
      "label": "Tool protocols, Applications, agents & evaluation",
      "transform": "translate(3486,3557)",
-     "htmlHash": "e92d505c2d782ffd"
+     "htmlHash": "947fbf818dfd677b"
     },
     {
      "id": "ctxeng",
      "label": "Context engineering, Applications, agents & evaluation",
      "transform": "translate(1890,3557)",
-     "htmlHash": "b43f1a87b73cc1d2"
+     "htmlHash": "9f3b8d6b990cb712"
     },
     {
      "id": "clip",
      "label": "Contrastive image-text learning, Applications, agents & evaluation",
      "transform": "translate(3030,2985)",
-     "htmlHash": "7223bd23eb558c5b"
+     "htmlHash": "fe1b07b80da12d4f"
     },
     {
      "id": "multimodal",
      "label": "Multimodal language models, Applications, agents & evaluation",
      "transform": "translate(3030,3142)",
-     "htmlHash": "3a0a16cc3a427519"
+     "htmlHash": "c60ec975cfc01e8b"
     },
     {
      "id": "eval",
      "label": "Evaluation, Applications, agents & evaluation",
      "transform": "translate(3942,1150)",
-     "htmlHash": "23f3a1c569aeb863"
+     "htmlHash": "835fec95f4f6cdd1"
     },
     {
      "id": "halluc",
      "label": "Hallucination, Applications, agents & evaluation",
      "transform": "translate(3714,3142)",
-     "htmlHash": "5eb7c84c28ce48df"
+     "htmlHash": "c4aaf28e444ff108"
     },
     {
      "id": "safety",
      "label": "Safety & red-teaming, Applications, agents & evaluation",
      "transform": "translate(4170,1349)",
-     "htmlHash": "6de70554eb1fce65"
+     "htmlHash": "7a67bbfa7c75a22c"
     },
     {
      "id": "linreg",
      "label": "Linear regression, Learning basics",
      "transform": "translate(1890,588)",
-     "htmlHash": "9a6266f672c142fb"
+     "htmlHash": "40770fb353762188"
     },
     {
      "id": "knn",
      "label": "Nearest neighbours, Classical machine learning",
      "transform": "translate(1662,417)",
-     "htmlHash": "da23fbd7c5ccd155"
+     "htmlHash": "d0e2e93193e8106d"
     },
     {
      "id": "bayes",
      "label": "Naive Bayes & Bayesian inference, Classical machine learning",
      "transform": "translate(3714,417)",
-     "htmlHash": "36d374e715b18c45"
+     "htmlHash": "dbc91b7f20ff24da"
     },
     {
      "id": "tree",
      "label": "Decision trees, Classical machine learning",
      "transform": "translate(3030,588)",
-     "htmlHash": "c37fcdaecf3696c7"
+     "htmlHash": "1abd641b240be5a4"
     },
     {
      "id": "ensemble",
      "label": "Random forests & boosting, Classical machine learning",
      "transform": "translate(3030,951)",
-     "htmlHash": "811c5b6c44560a41"
+     "htmlHash": "d8dd6a7b11dada80"
     },
     {
      "id": "svm",
      "label": "Support vector machines, Classical machine learning",
      "transform": "translate(2346,1150)",
-     "htmlHash": "6f3c744f9980881b"
+     "htmlHash": "a32278295e92d596"
     },
     {
      "id": "kmeans",
      "label": "Clustering (k-means), Classical machine learning",
      "transform": "translate(1890,417)",
-     "htmlHash": "e13a4af20dc3659d"
+     "htmlHash": "daf68f3a6e6269df"
     },
     {
      "id": "pca",
      "label": "Principal component analysis, Classical machine learning",
      "transform": "translate(294,1150)",
-     "htmlHash": "c9f5a7c07e2ea9aa"
+     "htmlHash": "91b36957bdbfa63f"
     },
     {
      "id": "conv",
      "label": "Convolution, Neural networks",
      "transform": "translate(750,1150)",
-     "htmlHash": "67feb25664394466"
+     "htmlHash": "6156a24bed38a576"
     },
     {
      "id": "cnn",
      "label": "Convolutional networks, Neural networks",
      "transform": "translate(750,1349)",
-     "htmlHash": "98c34d8d5a6d8812"
+     "htmlHash": "e53b14b846a37451"
     },
     {
      "id": "augment",
      "label": "Data augmentation, Learning basics",
      "transform": "translate(3258,1150)",
-     "htmlHash": "b7da3f8b3db37f96"
+     "htmlHash": "adbd08b9863c6dfa"
     },
     {
      "id": "ae",
      "label": "Autoencoders, Generative models",
      "transform": "translate(1434,1150)",
-     "htmlHash": "107104a8e9e312be"
+     "htmlHash": "6afc4b234b3c6e0e"
     },
     {
      "id": "vae",
      "label": "Variational autoencoders, Generative models",
      "transform": "translate(3486,1349)",
-     "htmlHash": "2b2f6367260bc54e"
+     "htmlHash": "121b438d907ce26c"
     },
     {
      "id": "gan",
      "label": "Generative adversarial networks, Generative models",
      "transform": "translate(2574,1150)",
-     "htmlHash": "d996d53843a0588e"
+     "htmlHash": "2073889838488b09"
     },
     {
      "id": "unet",
      "label": "U-Net & encoder-decoder CNNs, Generative models",
      "transform": "translate(978,1513)",
-     "htmlHash": "04f7e6745f623b32"
+     "htmlHash": "31206f8bf08ff193"
     },
     {
      "id": "diffusion",
      "label": "Diffusion models, Generative models",
      "transform": "translate(3486,1656)",
-     "htmlHash": "af46096985c38646"
+     "htmlHash": "94be0712d3df335a"
     },
     {
      "id": "gnn",
      "label": "Graph neural networks, Neural networks",
      "transform": "translate(522,1150)",
-     "htmlHash": "94239fc65790e34e"
+     "htmlHash": "76ee96ba7c89f2f5"
     },
     {
      "id": "selfsup",
      "label": "Self-supervised learning, Learning basics",
      "transform": "translate(3030,1349)",
-     "htmlHash": "da7292d23468814b"
+     "htmlHash": "767e57c84590b9ce"
     },
     {
      "id": "dqn",
      "label": "Deep Q-networks, Reinforcement learning & alignment",
      "transform": "translate(4170,1150)",
-     "htmlHash": "bf688dbf2de58504"
+     "htmlHash": "f32d9427ede05e32"
     },
     {
      "id": "metrics",
      "label": "Classification metrics, Learning basics",
      "transform": "translate(4170,951)",
-     "htmlHash": "640e52a2c8a9ad24"
+     "htmlHash": "182684e8a3b577f2"
     },
     {
      "id": "sae",
      "label": "Sparse autoencoders, Applications, agents & evaluation",
      "transform": "translate(1206,2985)",
-     "htmlHash": "6a6711027ced43d3"
+     "htmlHash": "4e54e44a44636026"
     },
     {
      "id": "interp",
      "label": "Interpretability, Applications, agents & evaluation",
      "transform": "translate(978,2807)",
-     "htmlHash": "3f8dcfd220b2d4bd"
+     "htmlHash": "97af73fdf0630728"
     }
    ],
    "edges": [
@@ -1124,835 +1124,835 @@
      "id": "linalg",
      "label": "Linear algebra, Math & information",
      "transform": "translate(265,854)",
-     "htmlHash": "0e74ac73a039c82a"
+     "htmlHash": "778e54fd764cf12a"
     },
     {
      "id": "calc",
      "label": "Calculus & chain rule, Math & information",
      "transform": "translate(265,269)",
-     "htmlHash": "60f0b7af227fa156"
+     "htmlHash": "cf1027798928b3da"
     },
     {
      "id": "prob",
      "label": "Probability, Math & information",
      "transform": "translate(265,74)",
-     "htmlHash": "3d99132508f2a700"
+     "htmlHash": "f25f97b0ba916025"
     },
     {
      "id": "stats",
      "label": "Statistics & estimation, Math & information",
      "transform": "translate(265,464)",
-     "htmlHash": "2948c63afcc1ea0a"
+     "htmlHash": "cf8dd2925c8dcd2a"
     },
     {
      "id": "info",
      "label": "Information theory, Math & information",
      "transform": "translate(265,2987)",
-     "htmlHash": "7924c4c21ed505de"
+     "htmlHash": "30cc3174102e82d0"
     },
     {
      "id": "optim",
      "label": "Optimization basics, Math & information",
      "transform": "translate(265,1049)",
-     "htmlHash": "042f08b3ffb1e9d6"
+     "htmlHash": "2217ca601a09ca9b"
     },
     {
      "id": "numerics",
      "label": "Floating-point numerics, Math & information",
      "transform": "translate(265,5486)",
-     "htmlHash": "04987ad2ea0831a4"
+     "htmlHash": "c950cb2d90814954"
     },
     {
      "id": "lowrank",
      "label": "Low-rank structure, Math & information",
      "transform": "translate(265,1622)",
-     "htmlHash": "5c51768bb328cae3"
+     "htmlHash": "63b588d5509b9638"
     },
     {
      "id": "symbols",
      "label": "Text as discrete symbols, Sequences, language & data",
      "transform": "translate(591,2207)",
-     "htmlHash": "8de06961bb5c7489"
+     "htmlHash": "091179a7f0a8ee91"
     },
     {
      "id": "autoreg",
      "label": "Autoregressive modeling, Sequences, language & data",
      "transform": "translate(591,2597)",
-     "htmlHash": "aa37f72a89a25292"
+     "htmlHash": "623b55854ae3aedf"
     },
     {
      "id": "ngram",
      "label": "n-gram models, Sequences, language & data",
      "transform": "translate(591,2987)",
-     "htmlHash": "0645635d64567268"
+     "htmlHash": "bee7c2fe2fef1d1e"
     },
     {
      "id": "bpe",
      "label": "Subword tokenization, Sequences, language & data",
      "transform": "translate(591,7022)",
-     "htmlHash": "f34424bbf40ebc8e"
+     "htmlHash": "edd229a5c0433139"
     },
     {
      "id": "embed",
      "label": "Embeddings, Sequences, language & data",
      "transform": "translate(591,8180)",
-     "htmlHash": "a2eb29541f2816de"
+     "htmlHash": "dc38b2cc4e60d6dd"
     },
     {
      "id": "w2v",
      "label": "Word embeddings (word2vec), Sequences, language & data",
      "transform": "translate(591,9338)",
-     "htmlHash": "5a90439aa1995b72"
+     "htmlHash": "71d07d232dcc8141"
     },
     {
      "id": "corpus",
      "label": "Web-scale text corpora, Sequences, language & data",
      "transform": "translate(591,8375)",
-     "htmlHash": "c8bb03239b71da39"
+     "htmlHash": "781a4543e913c36f"
     },
     {
      "id": "curation",
      "label": "Data curation & mixtures, Sequences, language & data",
      "transform": "translate(591,12899)",
-     "htmlHash": "cd609ee7ecf525ba"
+     "htmlHash": "35593fd700050f4f"
     },
     {
      "id": "template",
      "label": "Chat template & tokens, Sequences, language & data",
      "transform": "translate(591,14021)",
-     "htmlHash": "a5b0c4b08711f74b"
+     "htmlHash": "ef254eb5c754925c"
     },
     {
      "id": "mle",
      "label": "Maximum likelihood, Learning basics",
      "transform": "translate(917,2402)",
-     "htmlHash": "648d3915d798cf30"
+     "htmlHash": "3c84a89fc2f8f9b5"
     },
     {
      "id": "softmax",
      "label": "Softmax & logits, Learning basics",
      "transform": "translate(917,1427)",
-     "htmlHash": "55badf780f9af001"
+     "htmlHash": "2d7bb707b17e62b6"
     },
     {
      "id": "xent",
      "label": "Cross-entropy loss, Learning basics",
      "transform": "translate(917,3182)",
-     "htmlHash": "722192670ecfdd2c"
+     "htmlHash": "2d2e4caf145f306b"
     },
     {
      "id": "gd",
      "label": "Gradient descent, Learning basics",
      "transform": "translate(917,1232)",
-     "htmlHash": "5f31916106ef8c2f"
+     "htmlHash": "1b0fb960ea2a39d4"
     },
     {
      "id": "sgd",
      "label": "Stochastic gradient descent, Learning basics",
      "transform": "translate(917,3365)",
-     "htmlHash": "f4a8dc49866d8c3b"
+     "htmlHash": "25a633831455dd9d"
     },
     {
      "id": "logreg",
      "label": "Logistic regression, Learning basics",
      "transform": "translate(917,3950)",
-     "htmlHash": "9ae9a1075b67a21e"
+     "htmlHash": "396feb62362a51c4"
     },
     {
      "id": "generalize",
      "label": "Generalization, Learning basics",
      "transform": "translate(917,2792)",
-     "htmlHash": "7145c71856ba39ad"
+     "htmlHash": "75e5f4bc9c8e8317"
     },
     {
      "id": "regularize",
      "label": "Regularization, Learning basics",
      "transform": "translate(917,4511)",
-     "htmlHash": "d35bb1b9ffc8de58"
+     "htmlHash": "5592a35bb76994a8"
     },
     {
      "id": "mlp",
      "label": "Neurons & multilayer networks, Neural networks",
      "transform": "translate(1243,4133)",
-     "htmlHash": "bde9d597054978be"
+     "htmlHash": "b2f5e39dee49ea97"
     },
     {
      "id": "act",
      "label": "Activation functions, Neural networks",
      "transform": "translate(1243,4316)",
-     "htmlHash": "c2222987d998e85d"
+     "htmlHash": "217f929164a58b49"
     },
     {
      "id": "universal",
      "label": "Universal approximation, Neural networks",
      "transform": "translate(1243,6059)",
-     "htmlHash": "e8c080647c7644ca"
+     "htmlHash": "fa1d331e7bb46c3b"
     },
     {
      "id": "backprop",
      "label": "Backpropagation, Neural networks",
      "transform": "translate(1243,5681)",
-     "htmlHash": "137f84ae4f90dcfb"
+     "htmlHash": "16ce084466657905"
     },
     {
      "id": "autodiff",
      "label": "Automatic differentiation, Neural networks",
      "transform": "translate(1243,9911)",
-     "htmlHash": "80728ceb914a6bcf"
+     "htmlHash": "d733c66576cec913"
     },
     {
      "id": "init",
      "label": "Weight initialization, Neural networks",
      "transform": "translate(1243,8765)",
-     "htmlHash": "5313d93d08c38b03"
+     "htmlHash": "d1483f782629dcbf"
     },
     {
      "id": "norm",
      "label": "LayerNorm / RMSNorm, Neural networks",
      "transform": "translate(1243,10472)",
-     "htmlHash": "cb3d37dcc3eff04c"
+     "htmlHash": "8111af9792e62145"
     },
     {
      "id": "residual",
      "label": "Residual connections, Neural networks",
      "transform": "translate(1243,10094)",
-     "htmlHash": "24b97cb911e03f63"
+     "htmlHash": "c3312117a00ef62f"
     },
     {
      "id": "dropout",
      "label": "Dropout, Neural networks",
      "transform": "translate(1243,8960)",
-     "htmlHash": "6ce46bb2b0185066"
+     "htmlHash": "ed5424d71916c5ff"
     },
     {
      "id": "rnn",
      "label": "Recurrent neural networks, Neural networks",
      "transform": "translate(1243,6437)",
-     "htmlHash": "12e98593f9d322b0"
+     "htmlHash": "0650f8585ef48398"
     },
     {
      "id": "vanish",
      "label": "Vanishing gradients, Neural networks",
      "transform": "translate(1243,6632)",
-     "htmlHash": "e35922b12f2f0836"
+     "htmlHash": "877cb4f798febf9e"
     },
     {
      "id": "lstm",
      "label": "Gated recurrent networks, Neural networks",
      "transform": "translate(1243,7595)",
-     "htmlHash": "0292e6a58c487aaf"
+     "htmlHash": "089d7d608ebfbeb9"
     },
     {
      "id": "seq2seq",
      "label": "Encoder-decoder (seq2seq), Neural networks",
      "transform": "translate(1243,9533)",
-     "htmlHash": "7ceab3c0d153ee42"
+     "htmlHash": "75a7efd699cdccb7"
     },
     {
      "id": "bahdanau",
      "label": "Attention (additive), Neural networks",
      "transform": "translate(1243,9716)",
-     "htmlHash": "bf869a79c803712e"
+     "htmlHash": "1d63124afd825e6b"
     },
     {
      "id": "momentum",
      "label": "Momentum & adaptive rates, Neural networks",
      "transform": "translate(1243,4706)",
-     "htmlHash": "15032a678ef678cf"
+     "htmlHash": "bdb366d99e69523f"
     },
     {
      "id": "adam",
      "label": "AdamW, Neural networks",
      "transform": "translate(1243,10850)",
-     "htmlHash": "8b905f798fca4aae"
+     "htmlHash": "11391f21818f2ff4"
     },
     {
      "id": "lrsched",
      "label": "Learning-rate schedules, Neural networks",
      "transform": "translate(1243,10655)",
-     "htmlHash": "d904c38d51f1777f"
+     "htmlHash": "55f0d35b017b2169"
     },
     {
      "id": "gclip",
      "label": "Gradient clipping, Neural networks",
      "transform": "translate(1243,9143)",
-     "htmlHash": "f4abb83a6b6f498b"
+     "htmlHash": "02265380da879d7c"
     },
     {
      "id": "dotattn",
      "label": "Dot-product attention, Transformer & architecture",
      "transform": "translate(1569,9911)",
-     "htmlHash": "5e99a44679d64422"
+     "htmlHash": "da9300126bc9b8f2"
     },
     {
      "id": "selfattn",
      "label": "Self-attention, Transformer & architecture",
      "transform": "translate(1569,10655)",
-     "htmlHash": "09dc3e033871ef3b"
+     "htmlHash": "9effc107437650d2"
     },
     {
      "id": "causal",
      "label": "Causal masking, Transformer & architecture",
      "transform": "translate(1569,11960)",
-     "htmlHash": "8c407ecbbf8380a5"
+     "htmlHash": "19a1d2dde61eeca2"
     },
     {
      "id": "mha",
      "label": "Multi-head attention, Transformer & architecture",
      "transform": "translate(1569,11033)",
-     "htmlHash": "5f63a68eec3d81dd"
+     "htmlHash": "8367fc30cd11e621"
     },
     {
      "id": "posenc",
      "label": "Positional encoding, Transformer & architecture",
      "transform": "translate(1569,11216)",
-     "htmlHash": "f981081608ce0cbf"
+     "htmlHash": "befba88a37826e46"
     },
     {
      "id": "rope",
      "label": "Rotary embeddings (RoPE), Transformer & architecture",
      "transform": "translate(1569,13826)",
-     "htmlHash": "b81d5dea4d89f6d5"
+     "htmlHash": "e2257ba4b9aab7b3"
     },
     {
      "id": "ffn",
      "label": "Feed-forward block, Transformer & architecture",
      "transform": "translate(1569,10850)",
-     "htmlHash": "b76eb49c623c5815"
+     "htmlHash": "c75519bd2bdd873d"
     },
     {
      "id": "block",
      "label": "Transformer block, Transformer & architecture",
      "transform": "translate(1569,11582)",
-     "htmlHash": "61c60137a78f4642"
+     "htmlHash": "a60f30fc89fe78fe"
     },
     {
      "id": "transformer",
      "label": "Transformer, Transformer & architecture",
      "transform": "translate(1569,11765)",
-     "htmlHash": "7fd49647383add7a"
+     "htmlHash": "801731e59d20ad95"
     },
     {
      "id": "unembed",
      "label": "Output head (unembedding), Transformer & architecture",
      "transform": "translate(1569,10472)",
-     "htmlHash": "71216d2b136ce1d3"
+     "htmlHash": "fd0abcf031fd288b"
     },
     {
      "id": "decoder",
      "label": "Decoder-only language models, Transformer & architecture",
      "transform": "translate(1569,12326)",
-     "htmlHash": "f1b816ef47482030"
+     "htmlHash": "7f6f0316f82d5fcf"
     },
     {
      "id": "encoder",
      "label": "Encoder-only language models, Transformer & architecture",
      "transform": "translate(1569,12143)",
-     "htmlHash": "0d82c3b93b188d6e"
+     "htmlHash": "06c66f2105ec3da8"
     },
     {
      "id": "gqa",
      "label": "Grouped-query attention, Transformer & architecture",
      "transform": "translate(1569,14948)",
-     "htmlHash": "af77d289da20bd35"
+     "htmlHash": "814e8bdccefc76f7"
     },
     {
      "id": "mla",
      "label": "Multi-head latent attention, Transformer & architecture",
      "transform": "translate(1569,15875)",
-     "htmlHash": "6c2a177d42b10cb7"
+     "htmlHash": "1f1992739ad19155"
     },
     {
      "id": "sparseattn",
      "label": "Sparse / local attention, Transformer & architecture",
      "transform": "translate(1569,12521)",
-     "htmlHash": "983e584505437aa1"
+     "htmlHash": "b80f68511f3bd116"
     },
     {
      "id": "linattn",
      "label": "Linear attention, Transformer & architecture",
      "transform": "translate(1569,12899)",
-     "htmlHash": "ecffc1a5277c609d"
+     "htmlHash": "e8cba289efe1397f"
     },
     {
      "id": "ssm",
      "label": "State-space models (Mamba), Transformer & architecture",
      "transform": "translate(1569,15314)",
-     "htmlHash": "d3563a2cd408706a"
+     "htmlHash": "40477866b9c2cc51"
     },
     {
      "id": "moe",
      "label": "Mixture of experts, Transformer & architecture",
      "transform": "translate(1569,11399)",
-     "htmlHash": "99d3d5bc1e743029"
+     "htmlHash": "c955e1355d713f20"
     },
     {
      "id": "flash",
      "label": "FlashAttention, Transformer & architecture",
      "transform": "translate(1569,14021)",
-     "htmlHash": "d001f4cf5b9a42bc"
+     "htmlHash": "b9be1e551a6d8ce3"
     },
     {
      "id": "longctx",
      "label": "Long-context extension, Transformer & architecture",
      "transform": "translate(1569,15131)",
-     "htmlHash": "6160cf5a92103c78"
+     "htmlHash": "4dbf59eecc585ba4"
     },
     {
      "id": "vit",
      "label": "Vision transformer, Transformer & architecture",
      "transform": "translate(1569,13082)",
-     "htmlHash": "92ae22125075a0dc"
+     "htmlHash": "e926d46d57a3dd28"
     },
     {
      "id": "pretrain",
      "label": "Pretraining (next token), Pretraining & scaling",
      "transform": "translate(1895,13082)",
-     "htmlHash": "f6fcc84ccb8f0960"
+     "htmlHash": "a8a492c244990bbd"
     },
     {
      "id": "flops",
      "label": "Compute accounting (6ND), Pretraining & scaling",
      "transform": "translate(1895,12899)",
-     "htmlHash": "713a9732f311aabc"
+     "htmlHash": "4ebe08346672795f"
     },
     {
      "id": "scaling",
      "label": "Scaling laws, Pretraining & scaling",
      "transform": "translate(1895,13448)",
-     "htmlHash": "8f22a88d6e2fe449"
+     "htmlHash": "01b0ab2b5e0db2ea"
     },
     {
      "id": "mixedprec",
      "label": "Mixed precision (bf16/fp8), Pretraining & scaling",
      "transform": "translate(1895,10850)",
-     "htmlHash": "4af9726c7877ad6e"
+     "htmlHash": "76df67c4b12377a5"
     },
     {
      "id": "gradaccum",
      "label": "Gradient accumulation, Pretraining & scaling",
      "transform": "translate(1895,9533)",
-     "htmlHash": "2fad52c1a8b325b3"
+     "htmlHash": "68eb8e31b79336d0"
     },
     {
      "id": "icl",
      "label": "In-context learning, Pretraining & scaling",
      "transform": "translate(1895,13265)",
-     "htmlHash": "9196099551253805"
+     "htmlHash": "d53084201ed10a80"
     },
     {
      "id": "transfer",
      "label": "Transfer learning, Pretraining & scaling",
      "transform": "translate(1895,4901)",
-     "htmlHash": "272278e10e5f774c"
+     "htmlHash": "74df253eed59bfd7"
     },
     {
      "id": "sft",
      "label": "Instruction tuning, Reinforcement learning & alignment",
      "transform": "translate(2221,14204)",
-     "htmlHash": "860f718b71854057"
+     "htmlHash": "e1ec04825993f3e6"
     },
     {
      "id": "peft",
      "label": "Parameter-efficient fine-tuning, Reinforcement learning & alignment",
      "transform": "translate(2221,13826)",
-     "htmlHash": "fd991c69ad5f644e"
+     "htmlHash": "5d9fd5c236e2f880"
     },
     {
      "id": "rl",
      "label": "Reinforcement learning, Reinforcement learning & alignment",
      "transform": "translate(2221,3755)",
-     "htmlHash": "301d8861fadfb7ed"
+     "htmlHash": "fca35f5c426166ba"
     },
     {
      "id": "pg",
      "label": "Policy gradient, Reinforcement learning & alignment",
      "transform": "translate(2221,6827)",
-     "htmlHash": "d7ed20cfac3269cc"
+     "htmlHash": "b9359044b2a2cd7b"
     },
     {
      "id": "ppo",
      "label": "Proximal policy optimization, Reinforcement learning & alignment",
      "transform": "translate(2221,10850)",
-     "htmlHash": "e75ddfef7fe18942"
+     "htmlHash": "bdac85b0c48bafc4"
     },
     {
      "id": "rm",
      "label": "Reward model, Reinforcement learning & alignment",
      "transform": "translate(2221,11033)",
-     "htmlHash": "50b8302e00fcf163"
+     "htmlHash": "603b1f8b06f049be"
     },
     {
      "id": "rlhf",
      "label": "Learning from human feedback, Reinforcement learning & alignment",
      "transform": "translate(2221,11216)",
-     "htmlHash": "48214a2e96470fa5"
+     "htmlHash": "c9853360041003de"
     },
     {
      "id": "dpo",
      "label": "Direct preference optimization, Reinforcement learning & alignment",
      "transform": "translate(2221,14948)",
-     "htmlHash": "0593404c3ebde912"
+     "htmlHash": "ce35abb580ff90ba"
     },
     {
      "id": "rlvr",
      "label": "Learning from verifiable rewards, Reinforcement learning & alignment",
      "transform": "translate(2221,15875)",
-     "htmlHash": "c7f31464f7d8b0f2"
+     "htmlHash": "63460b18966f42bb"
     },
     {
      "id": "cai",
      "label": "Constitutional AI & AI feedback, Reinforcement learning & alignment",
      "transform": "translate(2221,14021)",
-     "htmlHash": "0a707487d0eea604"
+     "htmlHash": "d789147b73b503c9"
     },
     {
      "id": "distill",
      "label": "Distillation, Reinforcement learning & alignment",
      "transform": "translate(2221,9911)",
-     "htmlHash": "9f3d852cd0ffd2e8"
+     "htmlHash": "a60534093f27de0d"
     },
     {
      "id": "synth",
      "label": "Synthetic data, Reinforcement learning & alignment",
      "transform": "translate(2221,14387)",
-     "htmlHash": "54854d72b5238dd6"
+     "htmlHash": "8d72f1bf031b4b38"
     },
     {
      "id": "reasoning",
      "label": "Reasoning models, Reinforcement learning & alignment",
      "transform": "translate(2221,16058)",
-     "htmlHash": "29e44193e83e22e6"
+     "htmlHash": "5755e0a4d8104bfe"
     },
     {
      "id": "tts",
      "label": "Test-time compute scaling, Reinforcement learning & alignment",
      "transform": "translate(2221,16241)",
-     "htmlHash": "dd0385b5fd61a3a3"
+     "htmlHash": "63d88aabc773514f"
     },
     {
      "id": "gpu",
      "label": "GPUs & memory hierarchy, Hardware & distributed training",
      "transform": "translate(2547,7985)",
-     "htmlHash": "60ed54d5cfb6ff87"
+     "htmlHash": "94a62b24e38729da"
     },
     {
      "id": "dp",
      "label": "Data parallelism, Hardware & distributed training",
      "transform": "translate(2547,9533)",
-     "htmlHash": "698bfd639fae2797"
+     "htmlHash": "9d642637ea8a945c"
     },
     {
      "id": "tp",
      "label": "Tensor parallelism, Hardware & distributed training",
      "transform": "translate(2547,12704)",
-     "htmlHash": "d48f2d5ab9944e9d"
+     "htmlHash": "e802b48a9e62f2b3"
     },
     {
      "id": "pp",
      "label": "Pipeline parallelism, Hardware & distributed training",
      "transform": "translate(2547,11960)",
-     "htmlHash": "23111df56f56f1c0"
+     "htmlHash": "aa50f60db1cc8ead"
     },
     {
      "id": "fsdp",
      "label": "Sharded data parallelism, Hardware & distributed training",
      "transform": "translate(2547,12521)",
-     "htmlHash": "dd7262fe0f745e80"
+     "htmlHash": "f5b8eb1d55e58558"
     },
     {
      "id": "ckpt",
      "label": "Activation checkpointing, Hardware & distributed training",
      "transform": "translate(2547,10472)",
-     "htmlHash": "4f65c023cee262a3"
+     "htmlHash": "3bc852c0e749c64b"
     },
     {
      "id": "epar",
      "label": "Expert parallelism, Hardware & distributed training",
      "transform": "translate(2547,12899)",
-     "htmlHash": "7a7f280b40a2cf9c"
+     "htmlHash": "723147c687d60594"
     },
     {
      "id": "sampling",
      "label": "Decoding & sampling, Inference",
      "transform": "translate(2873,12521)",
-     "htmlHash": "1d5e503cca6aca5e"
+     "htmlHash": "ac4145cf18a00b06"
     },
     {
      "id": "beam",
      "label": "Beam search, Inference",
      "transform": "translate(2873,4901)",
-     "htmlHash": "7e8dcf9d1e18d448"
+     "htmlHash": "880d82298621c26b"
     },
     {
      "id": "kvcache",
      "label": "Key-value cache, Inference",
      "transform": "translate(2873,12143)",
-     "htmlHash": "fb83d856acd06b9c"
+     "htmlHash": "837230d53c12fc94"
     },
     {
      "id": "roofline",
      "label": "Memory-bound decoding, Inference",
      "transform": "translate(2873,12704)",
-     "htmlHash": "5972af8cf21e1c31"
+     "htmlHash": "8c37cd6f1211c72b"
     },
     {
      "id": "contbatch",
      "label": "Continuous batching, Inference",
      "transform": "translate(2873,14021)",
-     "htmlHash": "cd96e8fe81b741b7"
+     "htmlHash": "c1af73bd1af28b1e"
     },
     {
      "id": "paged",
      "label": "PagedAttention, Inference",
      "transform": "translate(2873,14948)",
-     "htmlHash": "e5e41e355a2418c9"
+     "htmlHash": "4fa4985d46468d7a"
     },
     {
      "id": "prefix",
      "label": "Prefix caching, Inference",
      "transform": "translate(2873,15131)",
-     "htmlHash": "630ddb8bb4ef8d31"
+     "htmlHash": "b0daa226cf83e1f9"
     },
     {
      "id": "quant",
      "label": "Quantization, Inference",
      "transform": "translate(2873,14204)",
-     "htmlHash": "fa1c6161382e1f5d"
+     "htmlHash": "06f01077faa45ac7"
     },
     {
      "id": "spec",
      "label": "Speculative decoding, Inference",
      "transform": "translate(2873,14387)",
-     "htmlHash": "4422aad8c2f7066d"
+     "htmlHash": "21675996a7ca06c2"
     },
     {
      "id": "structured",
      "label": "Structured decoding, Inference",
      "transform": "translate(2873,15314)",
-     "htmlHash": "c86b8b1783068e12"
+     "htmlHash": "0dc174a508dc5043"
     },
     {
      "id": "perplexity",
      "label": "Perplexity, Applications, agents & evaluation",
      "transform": "translate(3199,5096)",
-     "htmlHash": "ba820209841612e8"
+     "htmlHash": "287f6f6ea3690411"
     },
     {
      "id": "prompting",
      "label": "Prompting, Applications, agents & evaluation",
      "transform": "translate(3199,13448)",
-     "htmlHash": "e03ffce199b7c094"
+     "htmlHash": "fc5328eb5f1c8e5c"
     },
     {
      "id": "cot",
      "label": "Chain-of-thought, Applications, agents & evaluation",
      "transform": "translate(3199,14021)",
-     "htmlHash": "befb1b6f787b5f2c"
+     "htmlHash": "a07d157ad9943d4e"
     },
     {
      "id": "selfcons",
      "label": "Self-consistency & best-of-n, Applications, agents & evaluation",
      "transform": "translate(3199,14753)",
-     "htmlHash": "06ee47c74bfcb585"
+     "htmlHash": "d39a3f8d490c354d"
     },
     {
      "id": "vecsearch",
      "label": "Vector search, Applications, agents & evaluation",
      "transform": "translate(3199,10850)",
-     "htmlHash": "df0b75cabad5fd6b"
+     "htmlHash": "366c99a8a525629e"
     },
     {
      "id": "rag",
      "label": "Retrieval-augmented generation, Applications, agents & evaluation",
      "transform": "translate(3199,13631)",
-     "htmlHash": "d5c6acedea346661"
+     "htmlHash": "6a1c961666aa0705"
     },
     {
      "id": "tools",
      "label": "Tool use / function calls, Applications, agents & evaluation",
      "transform": "translate(3199,15497)",
-     "htmlHash": "a1850a42507c4184"
+     "htmlHash": "3cef1b3f24aa8ba1"
     },
     {
      "id": "agents",
      "label": "Agents, Applications, agents & evaluation",
      "transform": "translate(3199,15680)",
-     "htmlHash": "77a015a76b538b0c"
+     "htmlHash": "99bc5e05091af82d"
     },
     {
      "id": "mcp",
      "label": "Tool protocols, Applications, agents & evaluation",
      "transform": "translate(3199,15875)",
-     "htmlHash": "e25b47f007a7ef19"
+     "htmlHash": "fbb9e5b75d506b94"
     },
     {
      "id": "ctxeng",
      "label": "Context engineering, Applications, agents & evaluation",
      "transform": "translate(3199,16436)",
-     "htmlHash": "47b84951451bad4a"
+     "htmlHash": "2b8eb66bf856c2fa"
     },
     {
      "id": "clip",
      "label": "Contrastive image-text learning, Applications, agents & evaluation",
      "transform": "translate(3199,13826)",
-     "htmlHash": "2a81a85886652996"
+     "htmlHash": "38b4b137f795e05f"
     },
     {
      "id": "multimodal",
      "label": "Multimodal language models, Applications, agents & evaluation",
      "transform": "translate(3199,14948)",
-     "htmlHash": "9fc89a99647b647d"
+     "htmlHash": "c5f5a14f2e22f93d"
     },
     {
      "id": "eval",
      "label": "Evaluation, Applications, agents & evaluation",
      "transform": "translate(3199,14204)",
-     "htmlHash": "ec98445c1eae4129"
+     "htmlHash": "aec7c197b6055640"
     },
     {
      "id": "halluc",
      "label": "Hallucination, Applications, agents & evaluation",
      "transform": "translate(3199,14387)",
-     "htmlHash": "a7495d3175b1a2de"
+     "htmlHash": "6313755d5acc93cb"
     },
     {
      "id": "safety",
      "label": "Safety & red-teaming, Applications, agents & evaluation",
      "transform": "translate(3199,14570)",
-     "htmlHash": "f232dde46035fd48"
+     "htmlHash": "a333b4bf2d97666c"
     },
     {
      "id": "linreg",
      "label": "Linear regression, Learning basics",
      "transform": "translate(917,1817)",
-     "htmlHash": "9814f08e1fa73afb"
+     "htmlHash": "293e867f156f099b"
     },
     {
      "id": "knn",
      "label": "Nearest neighbours, Classical machine learning",
      "transform": "translate(3525,3182)",
-     "htmlHash": "9a4460fb5a7e4b2b"
+     "htmlHash": "479b3bd8d2e3acc6"
     },
     {
      "id": "bayes",
      "label": "Naive Bayes & Bayesian inference, Classical machine learning",
      "transform": "translate(3525,659)",
-     "htmlHash": "141878ec96bab331"
+     "htmlHash": "0bce240040ba80be"
     },
     {
      "id": "tree",
      "label": "Decision trees, Classical machine learning",
      "transform": "translate(3525,5291)",
-     "htmlHash": "735aa46cfbf3a08f"
+     "htmlHash": "78907f05748faf59"
     },
     {
      "id": "ensemble",
      "label": "Random forests & boosting, Classical machine learning",
      "transform": "translate(3525,7217)",
-     "htmlHash": "4229000ba3059d20"
+     "htmlHash": "3bb3d195b6058598"
     },
     {
      "id": "svm",
      "label": "Support vector machines, Classical machine learning",
      "transform": "translate(3525,7400)",
-     "htmlHash": "8e6686a2cc48a0c0"
+     "htmlHash": "87f4bde211e03e60"
     },
     {
      "id": "kmeans",
      "label": "Clustering (k-means), Classical machine learning",
      "transform": "translate(3525,3755)",
-     "htmlHash": "bbfdb9efd77e246a"
+     "htmlHash": "0d07bd042fce6276"
     },
     {
      "id": "pca",
      "label": "Principal component analysis, Classical machine learning",
      "transform": "translate(3525,2012)",
-     "htmlHash": "05ebdf6be14ac994"
+     "htmlHash": "7b554692dc10bfce"
     },
     {
      "id": "conv",
      "label": "Convolution, Neural networks",
      "transform": "translate(1243,5876)",
-     "htmlHash": "f844fe0c6f978eef"
+     "htmlHash": "cf4626b26225476b"
     },
     {
      "id": "cnn",
      "label": "Convolutional networks, Neural networks",
      "transform": "translate(1243,6242)",
-     "htmlHash": "65ceeeb5e0ac8016"
+     "htmlHash": "4875e557250bea32"
     },
     {
      "id": "augment",
      "label": "Data augmentation, Learning basics",
      "transform": "translate(917,7790)",
-     "htmlHash": "6e96dcb9c403f4a3"
+     "htmlHash": "f88808aeb1a631ba"
     },
     {
      "id": "ae",
      "label": "Autoencoders, Generative models",
      "transform": "translate(3851,5681)",
-     "htmlHash": "d0071c4029beebf8"
+     "htmlHash": "e462a57a46f8065e"
     },
     {
      "id": "vae",
      "label": "Variational autoencoders, Generative models",
      "transform": "translate(3851,9338)",
-     "htmlHash": "90364f812d2e9147"
+     "htmlHash": "280e39f0d0d2591d"
     },
     {
      "id": "gan",
      "label": "Generative adversarial networks, Generative models",
      "transform": "translate(3851,9533)",
-     "htmlHash": "c3b150e4de7a5b11"
+     "htmlHash": "a817daa3827977f7"
     },
     {
      "id": "unet",
      "label": "U-Net & encoder-decoder CNNs, Generative models",
      "transform": "translate(3851,10277)",
-     "htmlHash": "7de6e0e081b8f724"
+     "htmlHash": "68b6e635f2c843eb"
     },
     {
      "id": "diffusion",
      "label": "Diffusion models, Generative models",
      "transform": "translate(3851,12899)",
-     "htmlHash": "372bce195b2225d8"
+     "htmlHash": "4e28f56f2813eb3c"
     },
     {
      "id": "gnn",
      "label": "Graph neural networks, Neural networks",
      "transform": "translate(1243,8570)",
-     "htmlHash": "1a7695670e947863"
+     "htmlHash": "fb13e050be52ec2f"
     },
     {
      "id": "selfsup",
      "label": "Self-supervised learning, Learning basics",
      "transform": "translate(917,11960)",
-     "htmlHash": "d96aceb36f08186c"
+     "htmlHash": "4ec89ddd74371c91"
     },
     {
      "id": "dqn",
      "label": "Deep Q-networks, Reinforcement learning & alignment",
      "transform": "translate(2221,9338)",
-     "htmlHash": "5036f916d9d350cc"
+     "htmlHash": "5b3b45562f1e3894"
     },
     {
      "id": "metrics",
      "label": "Classification metrics, Learning basics",
      "transform": "translate(917,3560)",
-     "htmlHash": "39179ae1113ae03e"
+     "htmlHash": "6b9857de9a020482"
     },
     {
      "id": "sae",
      "label": "Sparse autoencoders, Applications, agents & evaluation",
      "transform": "translate(3199,15131)",
-     "htmlHash": "cb1e4bc10073d3ca"
+     "htmlHash": "4725d4b7d35ae73c"
     },
     {
      "id": "interp",
      "label": "Interpretability, Applications, agents & evaluation",
      "transform": "translate(3199,12899)",
-     "htmlHash": "08bef5aa6e67142d"
+     "htmlHash": "e9524640197db280"
     }
    ],
    "edges": [
@@ -2799,835 +2799,835 @@
      "id": "linalg",
      "label": "Linear algebra, Math & information",
      "transform": "translate(1206,204)",
-     "htmlHash": "d2718e1aadc6833d"
+     "htmlHash": "408f30c17f6b9955"
     },
     {
      "id": "calc",
      "label": "Calculus & chain rule, Math & information",
      "transform": "translate(2346,204)",
-     "htmlHash": "4bcf8f8cf4766deb"
+     "htmlHash": "f1a58376c3f5bc02"
     },
     {
      "id": "prob",
      "label": "Probability, Math & information",
      "transform": "translate(3486,40)",
-     "htmlHash": "0fbfd762cbe40cdb"
+     "htmlHash": "975289e32da92fce"
     },
     {
      "id": "stats",
      "label": "Statistics & estimation, Math & information",
      "transform": "translate(2802,204)",
-     "htmlHash": "e1fc115a7fe77049"
+     "htmlHash": "c91a6bd66cac48a5"
     },
     {
      "id": "info",
      "label": "Information theory, Math & information",
      "transform": "translate(3486,417)",
-     "htmlHash": "a3302d6c09bea424"
+     "htmlHash": "733bec51c22a0d22"
     },
     {
      "id": "optim",
      "label": "Optimization basics, Math & information",
      "transform": "translate(2118,417)",
-     "htmlHash": "9aff10c928d0217f"
+     "htmlHash": "d1fe683ce6fcda5d"
     },
     {
      "id": "numerics",
      "label": "Floating-point numerics, Math & information",
      "transform": "translate(66,1150)",
-     "htmlHash": "2e8677f54972fffc"
+     "htmlHash": "4bd9ac02cab3d5bb"
     },
     {
      "id": "lowrank",
      "label": "Low-rank structure, Math & information",
      "transform": "translate(978,951)",
-     "htmlHash": "a496df3bfd0278d6"
+     "htmlHash": "fe2219cf47dba77c"
     },
     {
      "id": "symbols",
      "label": "Text as discrete symbols, Sequences, language & data",
      "transform": "translate(2346,588)",
-     "htmlHash": "19d319af1640eb4a"
+     "htmlHash": "e210ee2e3d3cd8e9"
     },
     {
      "id": "autoreg",
      "label": "Autoregressive modeling, Sequences, language & data",
      "transform": "translate(3486,759)",
-     "htmlHash": "78bd47bb3b728cce"
+     "htmlHash": "85c0b028f543eb7e"
     },
     {
      "id": "ngram",
      "label": "n-gram models, Sequences, language & data",
      "transform": "translate(3714,951)",
-     "htmlHash": "6c2a9d4bde2c87fe"
+     "htmlHash": "d598feaa45ec9a27"
     },
     {
      "id": "bpe",
      "label": "Subword tokenization, Sequences, language & data",
      "transform": "translate(2346,759)",
-     "htmlHash": "f9fd3703d302b8a1"
+     "htmlHash": "46a0ca4b86944029"
     },
     {
      "id": "embed",
      "label": "Embeddings, Sequences, language & data",
      "transform": "translate(1662,759)",
-     "htmlHash": "d798ad1080f8ad21"
+     "htmlHash": "c88f94043c5a12dd"
     },
     {
      "id": "w2v",
      "label": "Word embeddings (word2vec), Sequences, language & data",
      "transform": "translate(1890,951)",
-     "htmlHash": "8e5a9a527bd59521"
+     "htmlHash": "43ae6d04a0763af1"
     },
     {
      "id": "corpus",
      "label": "Web-scale text corpora, Sequences, language & data",
      "transform": "translate(2118,759)",
-     "htmlHash": "589cf25616e667eb"
+     "htmlHash": "6dbd7d145d7670a3"
     },
     {
      "id": "curation",
      "label": "Data curation & mixtures, Sequences, language & data",
      "transform": "translate(2118,951)",
-     "htmlHash": "f8b6291ca2a90678"
+     "htmlHash": "1b3c982e36aca95e"
     },
     {
      "id": "template",
      "label": "Chat template & tokens, Sequences, language & data",
      "transform": "translate(2346,951)",
-     "htmlHash": "0a59c26252816b06"
+     "htmlHash": "bf287605264d71fb"
     },
     {
      "id": "mle",
      "label": "Maximum likelihood, Learning basics",
      "transform": "translate(2574,417)",
-     "htmlHash": "97ceb13ced227520"
+     "htmlHash": "b23d713e1181d36b"
     },
     {
      "id": "softmax",
      "label": "Softmax & logits, Learning basics",
      "transform": "translate(2346,417)",
-     "htmlHash": "6146da3d140b9c7d"
+     "htmlHash": "0544ef351ff57f48"
     },
     {
      "id": "xent",
      "label": "Cross-entropy loss, Learning basics",
      "transform": "translate(2574,588)",
-     "htmlHash": "84ede459167fab6e"
+     "htmlHash": "0c18ee211beeda30"
     },
     {
      "id": "gd",
      "label": "Gradient descent, Learning basics",
      "transform": "translate(2118,588)",
-     "htmlHash": "dd7cbf60d565fd75"
+     "htmlHash": "fa5cb7d34c72db63"
     },
     {
      "id": "sgd",
      "label": "Stochastic gradient descent, Learning basics",
      "transform": "translate(2802,759)",
-     "htmlHash": "a926dfcebcc2fe29"
+     "htmlHash": "c49bc5bf6956234f"
     },
     {
      "id": "logreg",
      "label": "Logistic regression, Learning basics",
      "transform": "translate(1890,759)",
-     "htmlHash": "03cd6d94147da12a"
+     "htmlHash": "1629ac091048e4ac"
     },
     {
      "id": "generalize",
      "label": "Generalization, Learning basics",
      "transform": "translate(3258,759)",
-     "htmlHash": "53a6b67ff55b7742"
+     "htmlHash": "99d1ca4869c40469"
     },
     {
      "id": "regularize",
      "label": "Regularization, Learning basics",
      "transform": "translate(2574,951)",
-     "htmlHash": "697fe90aca91436b"
+     "htmlHash": "bcf70b0603b8f0b2"
     },
     {
      "id": "mlp",
      "label": "Neurons & multilayer networks, Neural networks",
      "transform": "translate(1662,951)",
-     "htmlHash": "60c17c46106440de"
+     "htmlHash": "f0aec8b40608e9d1"
     },
     {
      "id": "act",
      "label": "Activation functions, Neural networks",
      "transform": "translate(978,1150)",
-     "htmlHash": "205ffb3d8de6a179"
+     "htmlHash": "9c31eabf00716e52"
     },
     {
      "id": "universal",
      "label": "Universal approximation, Neural networks",
      "transform": "translate(978,1349)",
-     "htmlHash": "159b11faab25a329"
+     "htmlHash": "7b5d859916e82ded"
     },
     {
      "id": "backprop",
      "label": "Backpropagation, Neural networks",
      "transform": "translate(1206,1150)",
-     "htmlHash": "8f47ccdae01c53d3"
+     "htmlHash": "90f1cd69bd054dde"
     },
     {
      "id": "autodiff",
      "label": "Automatic differentiation, Neural networks",
      "transform": "translate(522,1349)",
-     "htmlHash": "ab83758bf6396276"
+     "htmlHash": "70ec860ce29f97a1"
     },
     {
      "id": "init",
      "label": "Weight initialization, Neural networks",
      "transform": "translate(3714,1150)",
-     "htmlHash": "e3eb340ebc43e211"
+     "htmlHash": "daba217bcdb89471"
     },
     {
      "id": "norm",
      "label": "LayerNorm / RMSNorm, Neural networks",
      "transform": "translate(1662,1150)",
-     "htmlHash": "96c40446c414ea4c"
+     "htmlHash": "462a1612999e5e31"
     },
     {
      "id": "residual",
      "label": "Residual connections, Neural networks",
      "transform": "translate(1206,1349)",
-     "htmlHash": "e4ab5ccaa2c0e26f"
+     "htmlHash": "8fb5321e17f54024"
     },
     {
      "id": "dropout",
      "label": "Dropout, Neural networks",
      "transform": "translate(2118,1150)",
-     "htmlHash": "bdcaedce884b95f0"
+     "htmlHash": "9ff16415cdf4309d"
     },
     {
      "id": "rnn",
      "label": "Recurrent neural networks, Neural networks",
      "transform": "translate(2574,1349)",
-     "htmlHash": "cb6f9ac91f2d3c1b"
+     "htmlHash": "927e9714d937fbd1"
     },
     {
      "id": "vanish",
      "label": "Vanishing gradients, Neural networks",
      "transform": "translate(2574,1513)",
-     "htmlHash": "c5a590b8792aa5b6"
+     "htmlHash": "884d87dc1acbe58b"
     },
     {
      "id": "lstm",
      "label": "Gated recurrent networks, Neural networks",
      "transform": "translate(2574,1656)",
-     "htmlHash": "5d0c8491b83bb0ce"
+     "htmlHash": "66dadfcc5b3a2d77"
     },
     {
      "id": "seq2seq",
      "label": "Encoder-decoder (seq2seq), Neural networks",
      "transform": "translate(1662,1785)",
-     "htmlHash": "f026018e42475bec"
+     "htmlHash": "a614f691566bee44"
     },
     {
      "id": "bahdanau",
      "label": "Attention (additive), Neural networks",
      "transform": "translate(2118,1914)",
-     "htmlHash": "a03a30888deb7bb7"
+     "htmlHash": "0e678eef0f7b06b3"
     },
     {
      "id": "momentum",
      "label": "Momentum & adaptive rates, Neural networks",
      "transform": "translate(2802,951)",
-     "htmlHash": "7416d60a01267102"
+     "htmlHash": "4986aa5c9bdc8f7c"
     },
     {
      "id": "adam",
      "label": "AdamW, Neural networks",
      "transform": "translate(3030,1150)",
-     "htmlHash": "d8a18a0fbf6f12c6"
+     "htmlHash": "ea39e4fc2bb2a01d"
     },
     {
      "id": "lrsched",
      "label": "Learning-rate schedules, Neural networks",
      "transform": "translate(2574,2807)",
-     "htmlHash": "5a0e11896b6b3eda"
+     "htmlHash": "9973f751ca9be811"
     },
     {
      "id": "gclip",
      "label": "Gradient clipping, Neural networks",
      "transform": "translate(294,1349)",
-     "htmlHash": "6fa97237ef6c087e"
+     "htmlHash": "9bc4542fa2e9c17b"
     },
     {
      "id": "dotattn",
      "label": "Dot-product attention, Transformer & architecture",
      "transform": "translate(1890,2043)",
-     "htmlHash": "b5177aa6158190af"
+     "htmlHash": "2ba9b6b836c93cca"
     },
     {
      "id": "selfattn",
      "label": "Self-attention, Transformer & architecture",
      "transform": "translate(2118,2172)",
-     "htmlHash": "ba27dff5f400b257"
+     "htmlHash": "c7b903c55025bf4d"
     },
     {
      "id": "causal",
      "label": "Causal masking, Transformer & architecture",
      "transform": "translate(2802,2322)",
-     "htmlHash": "95e3b52733d24750"
+     "htmlHash": "34cb6597290185e3"
     },
     {
      "id": "mha",
      "label": "Multi-head attention, Transformer & architecture",
      "transform": "translate(1434,2322)",
-     "htmlHash": "12eaf2b5586b8397"
+     "htmlHash": "aa62f1b8c3d14463"
     },
     {
      "id": "posenc",
      "label": "Positional encoding, Transformer & architecture",
      "transform": "translate(2118,2322)",
-     "htmlHash": "9c84e0eee611c316"
+     "htmlHash": "fba7c2990b3c1434"
     },
     {
      "id": "rope",
      "label": "Rotary embeddings (RoPE), Transformer & architecture",
      "transform": "translate(1890,2479)",
-     "htmlHash": "576b5becac8b8e47"
+     "htmlHash": "9eea7d10184af4d8"
     },
     {
      "id": "ffn",
      "label": "Feed-forward block, Transformer & architecture",
      "transform": "translate(1662,1349)",
-     "htmlHash": "141e1985c0f18ff7"
+     "htmlHash": "d7099292935d5ee1"
     },
     {
      "id": "block",
      "label": "Transformer block, Transformer & architecture",
      "transform": "translate(1662,2479)",
-     "htmlHash": "449f6e87ab95bc71"
+     "htmlHash": "db901423fc0c61d4"
     },
     {
      "id": "transformer",
      "label": "Transformer, Transformer & architecture",
      "transform": "translate(1662,2643)",
-     "htmlHash": "ba0d3ea24167c668"
+     "htmlHash": "1b5c4a8f12808124"
     },
     {
      "id": "unembed",
      "label": "Output head (unembedding), Transformer & architecture",
      "transform": "translate(1434,951)",
-     "htmlHash": "3fbf566eacca4cc5"
+     "htmlHash": "2f12357d6b3041b4"
     },
     {
      "id": "decoder",
      "label": "Decoder-only language models, Transformer & architecture",
      "transform": "translate(1890,2807)",
-     "htmlHash": "0370e97027911f26"
+     "htmlHash": "d8fcf1644c6a6bb8"
     },
     {
      "id": "encoder",
      "label": "Encoder-only language models, Transformer & architecture",
      "transform": "translate(1662,2807)",
-     "htmlHash": "dbf1d1fbe62d1424"
+     "htmlHash": "387077b600196597"
     },
     {
      "id": "gqa",
      "label": "Grouped-query attention, Transformer & architecture",
      "transform": "translate(1434,2643)",
-     "htmlHash": "edf3f10ece9f281f"
+     "htmlHash": "ec351f91135db057"
     },
     {
      "id": "mla",
      "label": "Multi-head latent attention, Transformer & architecture",
      "transform": "translate(750,2807)",
-     "htmlHash": "370672044610a56e"
+     "htmlHash": "1e8c7b63f14d9b57"
     },
     {
      "id": "sparseattn",
      "label": "Sparse / local attention, Transformer & architecture",
      "transform": "translate(2346,2322)",
-     "htmlHash": "f8d823ab2b48bf97"
+     "htmlHash": "4e075e36f9d047ba"
     },
     {
      "id": "linattn",
      "label": "Linear attention, Transformer & architecture",
      "transform": "translate(2574,2322)",
-     "htmlHash": "541c414df92c1651"
+     "htmlHash": "c3babcba772f1a12"
     },
     {
      "id": "ssm",
      "label": "State-space models (Mamba), Transformer & architecture",
      "transform": "translate(1206,1513)",
-     "htmlHash": "c3de93da9245e427"
+     "htmlHash": "f20aec223a42545a"
     },
     {
      "id": "moe",
      "label": "Mixture of experts, Transformer & architecture",
      "transform": "translate(2346,1513)",
-     "htmlHash": "84affc7eb4284467"
+     "htmlHash": "2741d5713a951be4"
     },
     {
      "id": "flash",
      "label": "FlashAttention, Transformer & architecture",
      "transform": "translate(1890,2322)",
-     "htmlHash": "26995e02b50e9e18"
+     "htmlHash": "a0585849d0e67245"
     },
     {
      "id": "longctx",
      "label": "Long-context extension, Transformer & architecture",
      "transform": "translate(1890,2643)",
-     "htmlHash": "6c276008ab7ae38b"
+     "htmlHash": "95a7846227a755b0"
     },
     {
      "id": "vit",
      "label": "Vision transformer, Transformer & architecture",
      "transform": "translate(1434,2807)",
-     "htmlHash": "ee3aeb0073ec3e6a"
+     "htmlHash": "4929d4f2075cc50c"
     },
     {
      "id": "pretrain",
      "label": "Pretraining (next token), Pretraining & scaling",
      "transform": "translate(2574,2985)",
-     "htmlHash": "4ffd9879c0b983c6"
+     "htmlHash": "b66e113904a2c3fe"
     },
     {
      "id": "flops",
      "label": "Compute accounting (6ND), Pretraining & scaling",
      "transform": "translate(2346,1349)",
-     "htmlHash": "63b2da649aab5409"
+     "htmlHash": "6ed035ee836026ea"
     },
     {
      "id": "scaling",
      "label": "Scaling laws, Pretraining & scaling",
      "transform": "translate(3258,3142)",
-     "htmlHash": "ae05430a4c257192"
+     "htmlHash": "6335e0038b502c26"
     },
     {
      "id": "mixedprec",
      "label": "Mixed precision (bf16/fp8), Pretraining & scaling",
      "transform": "translate(66,1349)",
-     "htmlHash": "13e26d7d027912c5"
+     "htmlHash": "4fa38596c712d3a4"
     },
     {
      "id": "gradaccum",
      "label": "Gradient accumulation, Pretraining & scaling",
      "transform": "translate(3030,2807)",
-     "htmlHash": "83f99a76a8755a5d"
+     "htmlHash": "e2a4211527f91608"
     },
     {
      "id": "icl",
      "label": "In-context learning, Pretraining & scaling",
      "transform": "translate(2118,3142)",
-     "htmlHash": "2aaa37b4183517a1"
+     "htmlHash": "05e70d08c92db8ef"
     },
     {
      "id": "transfer",
      "label": "Transfer learning, Pretraining & scaling",
      "transform": "translate(3258,951)",
-     "htmlHash": "0d9848360ac86fe9"
+     "htmlHash": "58d9739051bf31fc"
     },
     {
      "id": "sft",
      "label": "Instruction tuning, Reinforcement learning & alignment",
      "transform": "translate(3486,1150)",
-     "htmlHash": "fc1c0bcf45d9ca0e"
+     "htmlHash": "bf99e49690db3cf4"
     },
     {
      "id": "peft",
      "label": "Parameter-efficient fine-tuning, Reinforcement learning & alignment",
      "transform": "translate(2802,1150)",
-     "htmlHash": "91e54afdcb934930"
+     "htmlHash": "bbe3e247f197bedf"
     },
     {
      "id": "rl",
      "label": "Reinforcement learning, Reinforcement learning & alignment",
      "transform": "translate(4170,588)",
-     "htmlHash": "bab7f0a976c31b7d"
+     "htmlHash": "0de19a8d0c9bb0e5"
     },
     {
      "id": "pg",
      "label": "Policy gradient, Reinforcement learning & alignment",
      "transform": "translate(4398,759)",
-     "htmlHash": "02549d741c32edef"
+     "htmlHash": "1793f43da63ff3c6"
     },
     {
      "id": "ppo",
      "label": "Proximal policy optimization, Reinforcement learning & alignment",
      "transform": "translate(4626,951)",
-     "htmlHash": "a51456c177cc936f"
+     "htmlHash": "2aa68242a2ef9cf6"
     },
     {
      "id": "rm",
      "label": "Reward model, Reinforcement learning & alignment",
      "transform": "translate(4626,759)",
-     "htmlHash": "8c831741b80150f2"
+     "htmlHash": "f1cd3c668501cf94"
     },
     {
      "id": "rlhf",
      "label": "Learning from human feedback, Reinforcement learning & alignment",
      "transform": "translate(4626,1150)",
-     "htmlHash": "5944f4a6f4623b2b"
+     "htmlHash": "f0fe3e699120aaf6"
     },
     {
      "id": "dpo",
      "label": "Direct preference optimization, Reinforcement learning & alignment",
      "transform": "translate(4626,1349)",
-     "htmlHash": "5d6b8ea05ccd0819"
+     "htmlHash": "f804d38989c1f3db"
     },
     {
      "id": "rlvr",
      "label": "Learning from verifiable rewards, Reinforcement learning & alignment",
      "transform": "translate(4398,1349)",
-     "htmlHash": "4fc6bfaba2a39c73"
+     "htmlHash": "5259d32083d782ce"
     },
     {
      "id": "cai",
      "label": "Constitutional AI & AI feedback, Reinforcement learning & alignment",
      "transform": "translate(4854,1349)",
-     "htmlHash": "5ffd5c8fc589f803"
+     "htmlHash": "c8d05e46496bec89"
     },
     {
      "id": "distill",
      "label": "Distillation, Reinforcement learning & alignment",
      "transform": "translate(3486,951)",
-     "htmlHash": "52457ec6d247f80b"
+     "htmlHash": "519441d29ce87f8f"
     },
     {
      "id": "synth",
      "label": "Synthetic data, Reinforcement learning & alignment",
      "transform": "translate(3714,1349)",
-     "htmlHash": "f83074198a44815b"
+     "htmlHash": "b526c2d26c301c91"
     },
     {
      "id": "reasoning",
      "label": "Reasoning models, Reinforcement learning & alignment",
      "transform": "translate(3942,3557)",
-     "htmlHash": "77422302fabd211e"
+     "htmlHash": "81c0cbc0b211cf57"
     },
     {
      "id": "tts",
      "label": "Test-time compute scaling, Reinforcement learning & alignment",
      "transform": "translate(3258,3686)",
-     "htmlHash": "9ed6c38164292fbc"
+     "htmlHash": "74c4e114a6ee9862"
     },
     {
      "id": "gpu",
      "label": "GPUs & memory hierarchy, Hardware & distributed training",
      "transform": "translate(1890,1150)",
-     "htmlHash": "5a4aeebf835b3f26"
+     "htmlHash": "403dfba27b31b19c"
     },
     {
      "id": "dp",
      "label": "Data parallelism, Hardware & distributed training",
      "transform": "translate(2802,1349)",
-     "htmlHash": "fbf4c9a5379e8573"
+     "htmlHash": "0cb6d7e41d4a320e"
     },
     {
      "id": "tp",
      "label": "Tensor parallelism, Hardware & distributed training",
      "transform": "translate(2118,1349)",
-     "htmlHash": "3fb5078a40ff4ecb"
+     "htmlHash": "c3f5e62e729aa7cb"
     },
     {
      "id": "pp",
      "label": "Pipeline parallelism, Hardware & distributed training",
      "transform": "translate(1890,1349)",
-     "htmlHash": "ec690e0e9cac16cf"
+     "htmlHash": "72a8cf136f45091d"
     },
     {
      "id": "fsdp",
      "label": "Sharded data parallelism, Hardware & distributed training",
      "transform": "translate(3030,1513)",
-     "htmlHash": "069cdb5646e0d5f8"
+     "htmlHash": "e7034f36ef7ad90b"
     },
     {
      "id": "ckpt",
      "label": "Activation checkpointing, Hardware & distributed training",
      "transform": "translate(1434,1349)",
-     "htmlHash": "735b8369b98a834b"
+     "htmlHash": "b2a87ab14be2ecf4"
     },
     {
      "id": "epar",
      "label": "Expert parallelism, Hardware & distributed training",
      "transform": "translate(2346,1656)",
-     "htmlHash": "6ef30ff68d761eb7"
+     "htmlHash": "d0bd6e1c04eab049"
     },
     {
      "id": "sampling",
      "label": "Decoding & sampling, Inference",
      "transform": "translate(3486,2643)",
-     "htmlHash": "7caafb30f6b0e1b4"
+     "htmlHash": "ca1080be096b4c3b"
     },
     {
      "id": "beam",
      "label": "Beam search, Inference",
      "transform": "translate(4398,951)",
-     "htmlHash": "8f00f77b4b591acc"
+     "htmlHash": "31e3068f0a3b5da4"
     },
     {
      "id": "kvcache",
      "label": "Key-value cache, Inference",
      "transform": "translate(2802,2479)",
-     "htmlHash": "9ff537f884b62938"
+     "htmlHash": "94c0fd19f55eb3ac"
     },
     {
      "id": "roofline",
      "label": "Memory-bound decoding, Inference",
      "transform": "translate(2802,2643)",
-     "htmlHash": "8f91471453af0c88"
+     "htmlHash": "c3ae780da44e7565"
     },
     {
      "id": "contbatch",
      "label": "Continuous batching, Inference",
      "transform": "translate(2802,2807)",
-     "htmlHash": "d85dfb0cd65af10c"
+     "htmlHash": "1d9eb26805cec1c4"
     },
     {
      "id": "paged",
      "label": "PagedAttention, Inference",
      "transform": "translate(2802,2985)",
-     "htmlHash": "410ff04af4dc2631"
+     "htmlHash": "a00847b8a06cf20e"
     },
     {
      "id": "prefix",
      "label": "Prefix caching, Inference",
      "transform": "translate(2802,3414)",
-     "htmlHash": "dd2871fabbaef180"
+     "htmlHash": "5fe7f6082c2187c3"
     },
     {
      "id": "quant",
      "label": "Quantization, Inference",
      "transform": "translate(66,2807)",
-     "htmlHash": "e1badf8ca8501096"
+     "htmlHash": "5fb0187fb70cca81"
     },
     {
      "id": "spec",
      "label": "Speculative decoding, Inference",
      "transform": "translate(3258,2807)",
-     "htmlHash": "2273832e30da9af0"
+     "htmlHash": "ece663feb743fa53"
     },
     {
      "id": "structured",
      "label": "Structured decoding, Inference",
      "transform": "translate(3486,2807)",
-     "htmlHash": "247683ee495c1557"
+     "htmlHash": "21761952d76195d7"
     },
     {
      "id": "perplexity",
      "label": "Perplexity, Applications, agents & evaluation",
      "transform": "translate(3942,951)",
-     "htmlHash": "ceef566275a11fc6"
+     "htmlHash": "fead218a3db1328c"
     },
     {
      "id": "prompting",
      "label": "Prompting, Applications, agents & evaluation",
      "transform": "translate(2118,3271)",
-     "htmlHash": "8079b1a3161d9759"
+     "htmlHash": "7d9adea417a31db9"
     },
     {
      "id": "cot",
      "label": "Chain-of-thought, Applications, agents & evaluation",
      "transform": "translate(3030,3414)",
-     "htmlHash": "220ebdd0a561dbd2"
+     "htmlHash": "fa3c388174dc0f00"
     },
     {
      "id": "selfcons",
      "label": "Self-consistency & best-of-n, Applications, agents & evaluation",
      "transform": "translate(3258,3557)",
-     "htmlHash": "0146299812ef8f7b"
+     "htmlHash": "5323bf3526ccb562"
     },
     {
      "id": "vecsearch",
      "label": "Vector search, Applications, agents & evaluation",
      "transform": "translate(1206,951)",
-     "htmlHash": "51e35739a8d7a1ad"
+     "htmlHash": "12cd1bc848b302d4"
     },
     {
      "id": "rag",
      "label": "Retrieval-augmented generation, Applications, agents & evaluation",
      "transform": "translate(1206,3414)",
-     "htmlHash": "07b6e42681941be1"
+     "htmlHash": "60b71e874ccc31be"
     },
     {
      "id": "tools",
      "label": "Tool use / function calls, Applications, agents & evaluation",
      "transform": "translate(3486,3414)",
-     "htmlHash": "903af7d5e5d27d5a"
+     "htmlHash": "a9361c59b4552cea"
     },
     {
      "id": "agents",
      "label": "Agents, Applications, agents & evaluation",
      "transform": "translate(3030,3557)",
-     "htmlHash": "69ac57cbb9dfc33e"
+     "htmlHash": "0b5b934cc853ba19"
     },
     {
      "id": "mcp",
      "label": "Tool protocols, Applications, agents & evaluation",
      "transform": "translate(3486,3557)",
-     "htmlHash": "e92d505c2d782ffd"
+     "htmlHash": "931fd55a00624e32"
     },
     {
      "id": "ctxeng",
      "label": "Context engineering, Applications, agents & evaluation",
      "transform": "translate(1890,3557)",
-     "htmlHash": "b43f1a87b73cc1d2"
+     "htmlHash": "9794e982094227b5"
     },
     {
      "id": "clip",
      "label": "Contrastive image-text learning, Applications, agents & evaluation",
      "transform": "translate(3030,2985)",
-     "htmlHash": "7223bd23eb558c5b"
+     "htmlHash": "cc9aff61e1265d6f"
     },
     {
      "id": "multimodal",
      "label": "Multimodal language models, Applications, agents & evaluation",
      "transform": "translate(3030,3142)",
-     "htmlHash": "3a0a16cc3a427519"
+     "htmlHash": "f2a54ef0b447c176"
     },
     {
      "id": "eval",
      "label": "Evaluation, Applications, agents & evaluation",
      "transform": "translate(3942,1150)",
-     "htmlHash": "23f3a1c569aeb863"
+     "htmlHash": "ed35cd717830a6f2"
     },
     {
      "id": "halluc",
      "label": "Hallucination, Applications, agents & evaluation",
      "transform": "translate(3714,3142)",
-     "htmlHash": "5eb7c84c28ce48df"
+     "htmlHash": "705423720bb8302d"
     },
     {
      "id": "safety",
      "label": "Safety & red-teaming, Applications, agents & evaluation",
      "transform": "translate(4170,1349)",
-     "htmlHash": "6de70554eb1fce65"
+     "htmlHash": "7f77fff40cab1758"
     },
     {
      "id": "linreg",
      "label": "Linear regression, Learning basics",
      "transform": "translate(1890,588)",
-     "htmlHash": "9a6266f672c142fb"
+     "htmlHash": "d6bd54b96d678988"
     },
     {
      "id": "knn",
      "label": "Nearest neighbours, Classical machine learning",
      "transform": "translate(1662,417)",
-     "htmlHash": "da23fbd7c5ccd155"
+     "htmlHash": "b590e806fe8a76b7"
     },
     {
      "id": "bayes",
      "label": "Naive Bayes & Bayesian inference, Classical machine learning",
      "transform": "translate(3714,417)",
-     "htmlHash": "36d374e715b18c45"
+     "htmlHash": "ab337e5f099e7755"
     },
     {
      "id": "tree",
      "label": "Decision trees, Classical machine learning",
      "transform": "translate(3030,588)",
-     "htmlHash": "c37fcdaecf3696c7"
+     "htmlHash": "4d193fe0741cd2c3"
     },
     {
      "id": "ensemble",
      "label": "Random forests & boosting, Classical machine learning",
      "transform": "translate(3030,951)",
-     "htmlHash": "811c5b6c44560a41"
+     "htmlHash": "88aad7069347579d"
     },
     {
      "id": "svm",
      "label": "Support vector machines, Classical machine learning",
      "transform": "translate(2346,1150)",
-     "htmlHash": "6f3c744f9980881b"
+     "htmlHash": "fb8548ad59006aee"
     },
     {
      "id": "kmeans",
      "label": "Clustering (k-means), Classical machine learning",
      "transform": "translate(1890,417)",
-     "htmlHash": "e13a4af20dc3659d"
+     "htmlHash": "c467e0b8b672091d"
     },
     {
      "id": "pca",
      "label": "Principal component analysis, Classical machine learning",
      "transform": "translate(294,1150)",
-     "htmlHash": "c9f5a7c07e2ea9aa"
+     "htmlHash": "5d7a2b8f55f7adb8"
     },
     {
      "id": "conv",
      "label": "Convolution, Neural networks",
      "transform": "translate(750,1150)",
-     "htmlHash": "67feb25664394466"
+     "htmlHash": "fba272d44d43a85c"
     },
     {
      "id": "cnn",
      "label": "Convolutional networks, Neural networks",
      "transform": "translate(750,1349)",
-     "htmlHash": "98c34d8d5a6d8812"
+     "htmlHash": "3c7ac299c977a0cf"
     },
     {
      "id": "augment",
      "label": "Data augmentation, Learning basics",
      "transform": "translate(3258,1150)",
-     "htmlHash": "b7da3f8b3db37f96"
+     "htmlHash": "b29c5c04b46d09ef"
     },
     {
      "id": "ae",
      "label": "Autoencoders, Generative models",
      "transform": "translate(1434,1150)",
-     "htmlHash": "107104a8e9e312be"
+     "htmlHash": "a8fa31e22484afd3"
     },
     {
      "id": "vae",
      "label": "Variational autoencoders, Generative models",
      "transform": "translate(3486,1349)",
-     "htmlHash": "2b2f6367260bc54e"
+     "htmlHash": "a00133810af92b45"
     },
     {
      "id": "gan",
      "label": "Generative adversarial networks, Generative models",
      "transform": "translate(2574,1150)",
-     "htmlHash": "d996d53843a0588e"
+     "htmlHash": "a4c89e4d438324bb"
     },
     {
      "id": "unet",
      "label": "U-Net & encoder-decoder CNNs, Generative models",
      "transform": "translate(978,1513)",
-     "htmlHash": "04f7e6745f623b32"
+     "htmlHash": "7deb5cab87744fd0"
     },
     {
      "id": "diffusion",
      "label": "Diffusion models, Generative models",
      "transform": "translate(3486,1656)",
-     "htmlHash": "af46096985c38646"
+     "htmlHash": "254ceda237df67d4"
     },
     {
      "id": "gnn",
      "label": "Graph neural networks, Neural networks",
      "transform": "translate(522,1150)",
-     "htmlHash": "94239fc65790e34e"
+     "htmlHash": "ea30771e2f18bcf8"
     },
     {
      "id": "selfsup",
      "label": "Self-supervised learning, Learning basics",
      "transform": "translate(3030,1349)",
-     "htmlHash": "da7292d23468814b"
+     "htmlHash": "d9c348762da37f7b"
     },
     {
      "id": "dqn",
      "label": "Deep Q-networks, Reinforcement learning & alignment",
      "transform": "translate(4170,1150)",
-     "htmlHash": "bf688dbf2de58504"
+     "htmlHash": "48d01afb649c5c18"
     },
     {
      "id": "metrics",
      "label": "Classification metrics, Learning basics",
      "transform": "translate(4170,951)",
-     "htmlHash": "640e52a2c8a9ad24"
+     "htmlHash": "63813a26f9563cf3"
     },
     {
      "id": "sae",
      "label": "Sparse autoencoders, Applications, agents & evaluation",
      "transform": "translate(1206,2985)",
-     "htmlHash": "6a6711027ced43d3"
+     "htmlHash": "57cc93b4f9d3fb02"
     },
     {
      "id": "interp",
      "label": "Interpretability, Applications, agents & evaluation",
      "transform": "translate(978,2807)",
-     "htmlHash": "3f8dcfd220b2d4bd"
+     "htmlHash": "5cc984333aa5828e"
     }
    ],
    "edges": [
@@ -3917,835 +3917,835 @@
      "id": "linalg",
      "label": "Linear algebra, Math & information",
      "transform": "translate(265,854)",
-     "htmlHash": "0e74ac73a039c82a"
+     "htmlHash": "ae066e8d4dc35ae8"
     },
     {
      "id": "calc",
      "label": "Calculus & chain rule, Math & information",
      "transform": "translate(265,269)",
-     "htmlHash": "60f0b7af227fa156"
+     "htmlHash": "cd46384b6b1ea8e2"
     },
     {
      "id": "prob",
      "label": "Probability, Math & information",
      "transform": "translate(265,74)",
-     "htmlHash": "3d99132508f2a700"
+     "htmlHash": "e66b90aeed6f641e"
     },
     {
      "id": "stats",
      "label": "Statistics & estimation, Math & information",
      "transform": "translate(265,464)",
-     "htmlHash": "2948c63afcc1ea0a"
+     "htmlHash": "e5e00e90b2d60f0d"
     },
     {
      "id": "info",
      "label": "Information theory, Math & information",
      "transform": "translate(265,2987)",
-     "htmlHash": "7924c4c21ed505de"
+     "htmlHash": "a45d985ce532ad0d"
     },
     {
      "id": "optim",
      "label": "Optimization basics, Math & information",
      "transform": "translate(265,1049)",
-     "htmlHash": "042f08b3ffb1e9d6"
+     "htmlHash": "26631b33926d830f"
     },
     {
      "id": "numerics",
      "label": "Floating-point numerics, Math & information",
      "transform": "translate(265,5486)",
-     "htmlHash": "04987ad2ea0831a4"
+     "htmlHash": "67c0c5c7d28bda66"
     },
     {
      "id": "lowrank",
      "label": "Low-rank structure, Math & information",
      "transform": "translate(265,1622)",
-     "htmlHash": "5c51768bb328cae3"
+     "htmlHash": "e1756e2ce5d571de"
     },
     {
      "id": "symbols",
      "label": "Text as discrete symbols, Sequences, language & data",
      "transform": "translate(591,2207)",
-     "htmlHash": "8de06961bb5c7489"
+     "htmlHash": "02ff9ec9deadba42"
     },
     {
      "id": "autoreg",
      "label": "Autoregressive modeling, Sequences, language & data",
      "transform": "translate(591,2597)",
-     "htmlHash": "aa37f72a89a25292"
+     "htmlHash": "2349e254de5501ef"
     },
     {
      "id": "ngram",
      "label": "n-gram models, Sequences, language & data",
      "transform": "translate(591,2987)",
-     "htmlHash": "0645635d64567268"
+     "htmlHash": "2df539462a325ce9"
     },
     {
      "id": "bpe",
      "label": "Subword tokenization, Sequences, language & data",
      "transform": "translate(591,7022)",
-     "htmlHash": "f34424bbf40ebc8e"
+     "htmlHash": "b0fe4207969ecdef"
     },
     {
      "id": "embed",
      "label": "Embeddings, Sequences, language & data",
      "transform": "translate(591,8180)",
-     "htmlHash": "a2eb29541f2816de"
+     "htmlHash": "53623584d5e41a1e"
     },
     {
      "id": "w2v",
      "label": "Word embeddings (word2vec), Sequences, language & data",
      "transform": "translate(591,9338)",
-     "htmlHash": "5a90439aa1995b72"
+     "htmlHash": "e8fda5a6523b7f29"
     },
     {
      "id": "corpus",
      "label": "Web-scale text corpora, Sequences, language & data",
      "transform": "translate(591,8375)",
-     "htmlHash": "c8bb03239b71da39"
+     "htmlHash": "946bce0ca5988141"
     },
     {
      "id": "curation",
      "label": "Data curation & mixtures, Sequences, language & data",
      "transform": "translate(591,12899)",
-     "htmlHash": "cd609ee7ecf525ba"
+     "htmlHash": "b843a53eefb7c4fe"
     },
     {
      "id": "template",
      "label": "Chat template & tokens, Sequences, language & data",
      "transform": "translate(591,14021)",
-     "htmlHash": "a5b0c4b08711f74b"
+     "htmlHash": "91feb72f53f10612"
     },
     {
      "id": "mle",
      "label": "Maximum likelihood, Learning basics",
      "transform": "translate(917,2402)",
-     "htmlHash": "648d3915d798cf30"
+     "htmlHash": "f5ba17bcb1a0d3c4"
     },
     {
      "id": "softmax",
      "label": "Softmax & logits, Learning basics",
      "transform": "translate(917,1427)",
-     "htmlHash": "55badf780f9af001"
+     "htmlHash": "c722b040b6088ec4"
     },
     {
      "id": "xent",
      "label": "Cross-entropy loss, Learning basics",
      "transform": "translate(917,3182)",
-     "htmlHash": "722192670ecfdd2c"
+     "htmlHash": "c6df22e2b4440a94"
     },
     {
      "id": "gd",
      "label": "Gradient descent, Learning basics",
      "transform": "translate(917,1232)",
-     "htmlHash": "5f31916106ef8c2f"
+     "htmlHash": "dcae1ef98e186836"
     },
     {
      "id": "sgd",
      "label": "Stochastic gradient descent, Learning basics",
      "transform": "translate(917,3365)",
-     "htmlHash": "f4a8dc49866d8c3b"
+     "htmlHash": "265460428bba57a7"
     },
     {
      "id": "logreg",
      "label": "Logistic regression, Learning basics",
      "transform": "translate(917,3950)",
-     "htmlHash": "9ae9a1075b67a21e"
+     "htmlHash": "c12f2e0193ae6ba1"
     },
     {
      "id": "generalize",
      "label": "Generalization, Learning basics",
      "transform": "translate(917,2792)",
-     "htmlHash": "7145c71856ba39ad"
+     "htmlHash": "59bdafe961da5f44"
     },
     {
      "id": "regularize",
      "label": "Regularization, Learning basics",
      "transform": "translate(917,4511)",
-     "htmlHash": "d35bb1b9ffc8de58"
+     "htmlHash": "52e5bf2adec1efeb"
     },
     {
      "id": "mlp",
      "label": "Neurons & multilayer networks, Neural networks",
      "transform": "translate(1243,4133)",
-     "htmlHash": "bde9d597054978be"
+     "htmlHash": "f3b25d3cd3d5620a"
     },
     {
      "id": "act",
      "label": "Activation functions, Neural networks",
      "transform": "translate(1243,4316)",
-     "htmlHash": "c2222987d998e85d"
+     "htmlHash": "9aecb22e8b0a6027"
     },
     {
      "id": "universal",
      "label": "Universal approximation, Neural networks",
      "transform": "translate(1243,6059)",
-     "htmlHash": "e8c080647c7644ca"
+     "htmlHash": "3527090c2119f04e"
     },
     {
      "id": "backprop",
      "label": "Backpropagation, Neural networks",
      "transform": "translate(1243,5681)",
-     "htmlHash": "137f84ae4f90dcfb"
+     "htmlHash": "74046f70c5f97d47"
     },
     {
      "id": "autodiff",
      "label": "Automatic differentiation, Neural networks",
      "transform": "translate(1243,9911)",
-     "htmlHash": "80728ceb914a6bcf"
+     "htmlHash": "380a33b21dbaa753"
     },
     {
      "id": "init",
      "label": "Weight initialization, Neural networks",
      "transform": "translate(1243,8765)",
-     "htmlHash": "5313d93d08c38b03"
+     "htmlHash": "d33f7576b48a4750"
     },
     {
      "id": "norm",
      "label": "LayerNorm / RMSNorm, Neural networks",
      "transform": "translate(1243,10472)",
-     "htmlHash": "cb3d37dcc3eff04c"
+     "htmlHash": "0ff66af50b6e5f58"
     },
     {
      "id": "residual",
      "label": "Residual connections, Neural networks",
      "transform": "translate(1243,10094)",
-     "htmlHash": "24b97cb911e03f63"
+     "htmlHash": "fb0d03c6b3e22e28"
     },
     {
      "id": "dropout",
      "label": "Dropout, Neural networks",
      "transform": "translate(1243,8960)",
-     "htmlHash": "6ce46bb2b0185066"
+     "htmlHash": "430a2e8f89304744"
     },
     {
      "id": "rnn",
      "label": "Recurrent neural networks, Neural networks",
      "transform": "translate(1243,6437)",
-     "htmlHash": "12e98593f9d322b0"
+     "htmlHash": "e2a0b05d01494cff"
     },
     {
      "id": "vanish",
      "label": "Vanishing gradients, Neural networks",
      "transform": "translate(1243,6632)",
-     "htmlHash": "e35922b12f2f0836"
+     "htmlHash": "40971fff6e2c12b3"
     },
     {
      "id": "lstm",
      "label": "Gated recurrent networks, Neural networks",
      "transform": "translate(1243,7595)",
-     "htmlHash": "0292e6a58c487aaf"
+     "htmlHash": "9e62ead5596bb6a3"
     },
     {
      "id": "seq2seq",
      "label": "Encoder-decoder (seq2seq), Neural networks",
      "transform": "translate(1243,9533)",
-     "htmlHash": "7ceab3c0d153ee42"
+     "htmlHash": "edf8668b2442b2b9"
     },
     {
      "id": "bahdanau",
      "label": "Attention (additive), Neural networks",
      "transform": "translate(1243,9716)",
-     "htmlHash": "bf869a79c803712e"
+     "htmlHash": "843dfe6f0df5b588"
     },
     {
      "id": "momentum",
      "label": "Momentum & adaptive rates, Neural networks",
      "transform": "translate(1243,4706)",
-     "htmlHash": "15032a678ef678cf"
+     "htmlHash": "c3a2a12e8dfb1188"
     },
     {
      "id": "adam",
      "label": "AdamW, Neural networks",
      "transform": "translate(1243,10850)",
-     "htmlHash": "8b905f798fca4aae"
+     "htmlHash": "eb3ed035a9c80880"
     },
     {
      "id": "lrsched",
      "label": "Learning-rate schedules, Neural networks",
      "transform": "translate(1243,10655)",
-     "htmlHash": "d904c38d51f1777f"
+     "htmlHash": "1c6ce2a1715a6504"
     },
     {
      "id": "gclip",
      "label": "Gradient clipping, Neural networks",
      "transform": "translate(1243,9143)",
-     "htmlHash": "f4abb83a6b6f498b"
+     "htmlHash": "c792376f19fb7423"
     },
     {
      "id": "dotattn",
      "label": "Dot-product attention, Transformer & architecture",
      "transform": "translate(1569,9911)",
-     "htmlHash": "5e99a44679d64422"
+     "htmlHash": "7994b839c014ba1a"
     },
     {
      "id": "selfattn",
      "label": "Self-attention, Transformer & architecture",
      "transform": "translate(1569,10655)",
-     "htmlHash": "09dc3e033871ef3b"
+     "htmlHash": "b615b752da17397c"
     },
     {
      "id": "causal",
      "label": "Causal masking, Transformer & architecture",
      "transform": "translate(1569,11960)",
-     "htmlHash": "8c407ecbbf8380a5"
+     "htmlHash": "baf4071ced16b041"
     },
     {
      "id": "mha",
      "label": "Multi-head attention, Transformer & architecture",
      "transform": "translate(1569,11033)",
-     "htmlHash": "5f63a68eec3d81dd"
+     "htmlHash": "6217bbd5ced7ce8e"
     },
     {
      "id": "posenc",
      "label": "Positional encoding, Transformer & architecture",
      "transform": "translate(1569,11216)",
-     "htmlHash": "f981081608ce0cbf"
+     "htmlHash": "a2d901869f226c9b"
     },
     {
      "id": "rope",
      "label": "Rotary embeddings (RoPE), Transformer & architecture",
      "transform": "translate(1569,13826)",
-     "htmlHash": "b81d5dea4d89f6d5"
+     "htmlHash": "d57422ddf3292446"
     },
     {
      "id": "ffn",
      "label": "Feed-forward block, Transformer & architecture",
      "transform": "translate(1569,10850)",
-     "htmlHash": "b76eb49c623c5815"
+     "htmlHash": "f2606ef9bc60e766"
     },
     {
      "id": "block",
      "label": "Transformer block, Transformer & architecture",
      "transform": "translate(1569,11582)",
-     "htmlHash": "61c60137a78f4642"
+     "htmlHash": "22bd1873c436a332"
     },
     {
      "id": "transformer",
      "label": "Transformer, Transformer & architecture",
      "transform": "translate(1569,11765)",
-     "htmlHash": "7fd49647383add7a"
+     "htmlHash": "69e1a2152d190da5"
     },
     {
      "id": "unembed",
      "label": "Output head (unembedding), Transformer & architecture",
      "transform": "translate(1569,10472)",
-     "htmlHash": "71216d2b136ce1d3"
+     "htmlHash": "de7c4a5330504ec5"
     },
     {
      "id": "decoder",
      "label": "Decoder-only language models, Transformer & architecture",
      "transform": "translate(1569,12326)",
-     "htmlHash": "f1b816ef47482030"
+     "htmlHash": "5366ac567239cd51"
     },
     {
      "id": "encoder",
      "label": "Encoder-only language models, Transformer & architecture",
      "transform": "translate(1569,12143)",
-     "htmlHash": "0d82c3b93b188d6e"
+     "htmlHash": "3135ae25568abcca"
     },
     {
      "id": "gqa",
      "label": "Grouped-query attention, Transformer & architecture",
      "transform": "translate(1569,14948)",
-     "htmlHash": "af77d289da20bd35"
+     "htmlHash": "77dcf2c4ccf1d900"
     },
     {
      "id": "mla",
      "label": "Multi-head latent attention, Transformer & architecture",
      "transform": "translate(1569,15875)",
-     "htmlHash": "6c2a177d42b10cb7"
+     "htmlHash": "8ae542f9ed5bb42e"
     },
     {
      "id": "sparseattn",
      "label": "Sparse / local attention, Transformer & architecture",
      "transform": "translate(1569,12521)",
-     "htmlHash": "983e584505437aa1"
+     "htmlHash": "5c733cc548c7c466"
     },
     {
      "id": "linattn",
      "label": "Linear attention, Transformer & architecture",
      "transform": "translate(1569,12899)",
-     "htmlHash": "ecffc1a5277c609d"
+     "htmlHash": "19de5ba160858d54"
     },
     {
      "id": "ssm",
      "label": "State-space models (Mamba), Transformer & architecture",
      "transform": "translate(1569,15314)",
-     "htmlHash": "d3563a2cd408706a"
+     "htmlHash": "75d897643535a0c9"
     },
     {
      "id": "moe",
      "label": "Mixture of experts, Transformer & architecture",
      "transform": "translate(1569,11399)",
-     "htmlHash": "99d3d5bc1e743029"
+     "htmlHash": "11d5e3e6ca9a07b8"
     },
     {
      "id": "flash",
      "label": "FlashAttention, Transformer & architecture",
      "transform": "translate(1569,14021)",
-     "htmlHash": "d001f4cf5b9a42bc"
+     "htmlHash": "d658a66f74977776"
     },
     {
      "id": "longctx",
      "label": "Long-context extension, Transformer & architecture",
      "transform": "translate(1569,15131)",
-     "htmlHash": "6160cf5a92103c78"
+     "htmlHash": "54b4e4b8f6a10c46"
     },
     {
      "id": "vit",
      "label": "Vision transformer, Transformer & architecture",
      "transform": "translate(1569,13082)",
-     "htmlHash": "92ae22125075a0dc"
+     "htmlHash": "1e45111117d0039f"
     },
     {
      "id": "pretrain",
      "label": "Pretraining (next token), Pretraining & scaling",
      "transform": "translate(1895,13082)",
-     "htmlHash": "f6fcc84ccb8f0960"
+     "htmlHash": "674252593a93faca"
     },
     {
      "id": "flops",
      "label": "Compute accounting (6ND), Pretraining & scaling",
      "transform": "translate(1895,12899)",
-     "htmlHash": "713a9732f311aabc"
+     "htmlHash": "0a29c3b611be822b"
     },
     {
      "id": "scaling",
      "label": "Scaling laws, Pretraining & scaling",
      "transform": "translate(1895,13448)",
-     "htmlHash": "8f22a88d6e2fe449"
+     "htmlHash": "1a4f8e783db951e1"
     },
     {
      "id": "mixedprec",
      "label": "Mixed precision (bf16/fp8), Pretraining & scaling",
      "transform": "translate(1895,10850)",
-     "htmlHash": "4af9726c7877ad6e"
+     "htmlHash": "b466a810d22d6fcb"
     },
     {
      "id": "gradaccum",
      "label": "Gradient accumulation, Pretraining & scaling",
      "transform": "translate(1895,9533)",
-     "htmlHash": "2fad52c1a8b325b3"
+     "htmlHash": "54523f027d111455"
     },
     {
      "id": "icl",
      "label": "In-context learning, Pretraining & scaling",
      "transform": "translate(1895,13265)",
-     "htmlHash": "9196099551253805"
+     "htmlHash": "79777514ef553792"
     },
     {
      "id": "transfer",
      "label": "Transfer learning, Pretraining & scaling",
      "transform": "translate(1895,4901)",
-     "htmlHash": "272278e10e5f774c"
+     "htmlHash": "5ec4ce550a7b3f6b"
     },
     {
      "id": "sft",
      "label": "Instruction tuning, Reinforcement learning & alignment",
      "transform": "translate(2221,14204)",
-     "htmlHash": "860f718b71854057"
+     "htmlHash": "0332f20e1f676f4a"
     },
     {
      "id": "peft",
      "label": "Parameter-efficient fine-tuning, Reinforcement learning & alignment",
      "transform": "translate(2221,13826)",
-     "htmlHash": "fd991c69ad5f644e"
+     "htmlHash": "d9b3c585f3c61e88"
     },
     {
      "id": "rl",
      "label": "Reinforcement learning, Reinforcement learning & alignment",
      "transform": "translate(2221,3755)",
-     "htmlHash": "301d8861fadfb7ed"
+     "htmlHash": "f1cb582e875f2338"
     },
     {
      "id": "pg",
      "label": "Policy gradient, Reinforcement learning & alignment",
      "transform": "translate(2221,6827)",
-     "htmlHash": "d7ed20cfac3269cc"
+     "htmlHash": "eabc54111e4f308c"
     },
     {
      "id": "ppo",
      "label": "Proximal policy optimization, Reinforcement learning & alignment",
      "transform": "translate(2221,10850)",
-     "htmlHash": "e75ddfef7fe18942"
+     "htmlHash": "867b8e045702b801"
     },
     {
      "id": "rm",
      "label": "Reward model, Reinforcement learning & alignment",
      "transform": "translate(2221,11033)",
-     "htmlHash": "50b8302e00fcf163"
+     "htmlHash": "01a8e057aecfe85a"
     },
     {
      "id": "rlhf",
      "label": "Learning from human feedback, Reinforcement learning & alignment",
      "transform": "translate(2221,11216)",
-     "htmlHash": "48214a2e96470fa5"
+     "htmlHash": "1e9eb991e870465f"
     },
     {
      "id": "dpo",
      "label": "Direct preference optimization, Reinforcement learning & alignment",
      "transform": "translate(2221,14948)",
-     "htmlHash": "0593404c3ebde912"
+     "htmlHash": "89e03f1cc7cc9304"
     },
     {
      "id": "rlvr",
      "label": "Learning from verifiable rewards, Reinforcement learning & alignment",
      "transform": "translate(2221,15875)",
-     "htmlHash": "c7f31464f7d8b0f2"
+     "htmlHash": "acb2a9657caa8577"
     },
     {
      "id": "cai",
      "label": "Constitutional AI & AI feedback, Reinforcement learning & alignment",
      "transform": "translate(2221,14021)",
-     "htmlHash": "0a707487d0eea604"
+     "htmlHash": "ae19092b4dc782eb"
     },
     {
      "id": "distill",
      "label": "Distillation, Reinforcement learning & alignment",
      "transform": "translate(2221,9911)",
-     "htmlHash": "9f3d852cd0ffd2e8"
+     "htmlHash": "0a78941cd6065eac"
     },
     {
      "id": "synth",
      "label": "Synthetic data, Reinforcement learning & alignment",
      "transform": "translate(2221,14387)",
-     "htmlHash": "54854d72b5238dd6"
+     "htmlHash": "54fceb48e99feef6"
     },
     {
      "id": "reasoning",
      "label": "Reasoning models, Reinforcement learning & alignment",
      "transform": "translate(2221,16058)",
-     "htmlHash": "29e44193e83e22e6"
+     "htmlHash": "430e7c18a19cf710"
     },
     {
      "id": "tts",
      "label": "Test-time compute scaling, Reinforcement learning & alignment",
      "transform": "translate(2221,16241)",
-     "htmlHash": "dd0385b5fd61a3a3"
+     "htmlHash": "29de5265874daec0"
     },
     {
      "id": "gpu",
      "label": "GPUs & memory hierarchy, Hardware & distributed training",
      "transform": "translate(2547,7985)",
-     "htmlHash": "60ed54d5cfb6ff87"
+     "htmlHash": "544a77b1bfaaadba"
     },
     {
      "id": "dp",
      "label": "Data parallelism, Hardware & distributed training",
      "transform": "translate(2547,9533)",
-     "htmlHash": "698bfd639fae2797"
+     "htmlHash": "8ba028dfd1ab0ea8"
     },
     {
      "id": "tp",
      "label": "Tensor parallelism, Hardware & distributed training",
      "transform": "translate(2547,12704)",
-     "htmlHash": "d48f2d5ab9944e9d"
+     "htmlHash": "fbf90915cc0b1edf"
     },
     {
      "id": "pp",
      "label": "Pipeline parallelism, Hardware & distributed training",
      "transform": "translate(2547,11960)",
-     "htmlHash": "23111df56f56f1c0"
+     "htmlHash": "d50187a23e38d778"
     },
     {
      "id": "fsdp",
      "label": "Sharded data parallelism, Hardware & distributed training",
      "transform": "translate(2547,12521)",
-     "htmlHash": "dd7262fe0f745e80"
+     "htmlHash": "b51d7d21e9fb53db"
     },
     {
      "id": "ckpt",
      "label": "Activation checkpointing, Hardware & distributed training",
      "transform": "translate(2547,10472)",
-     "htmlHash": "4f65c023cee262a3"
+     "htmlHash": "b0295e6562e97446"
     },
     {
      "id": "epar",
      "label": "Expert parallelism, Hardware & distributed training",
      "transform": "translate(2547,12899)",
-     "htmlHash": "7a7f280b40a2cf9c"
+     "htmlHash": "32a8dede845678b9"
     },
     {
      "id": "sampling",
      "label": "Decoding & sampling, Inference",
      "transform": "translate(2873,12521)",
-     "htmlHash": "1d5e503cca6aca5e"
+     "htmlHash": "e614165e8cf65d79"
     },
     {
      "id": "beam",
      "label": "Beam search, Inference",
      "transform": "translate(2873,4901)",
-     "htmlHash": "7e8dcf9d1e18d448"
+     "htmlHash": "78898f14d979d2ac"
     },
     {
      "id": "kvcache",
      "label": "Key-value cache, Inference",
      "transform": "translate(2873,12143)",
-     "htmlHash": "fb83d856acd06b9c"
+     "htmlHash": "f4208b9217b29461"
     },
     {
      "id": "roofline",
      "label": "Memory-bound decoding, Inference",
      "transform": "translate(2873,12704)",
-     "htmlHash": "5972af8cf21e1c31"
+     "htmlHash": "b03f0e7dff9f165d"
     },
     {
      "id": "contbatch",
      "label": "Continuous batching, Inference",
      "transform": "translate(2873,14021)",
-     "htmlHash": "cd96e8fe81b741b7"
+     "htmlHash": "c0e325e1fb16468c"
     },
     {
      "id": "paged",
      "label": "PagedAttention, Inference",
      "transform": "translate(2873,14948)",
-     "htmlHash": "e5e41e355a2418c9"
+     "htmlHash": "dd756c77601e854d"
     },
     {
      "id": "prefix",
      "label": "Prefix caching, Inference",
      "transform": "translate(2873,15131)",
-     "htmlHash": "630ddb8bb4ef8d31"
+     "htmlHash": "7bbc08d92869a12b"
     },
     {
      "id": "quant",
      "label": "Quantization, Inference",
      "transform": "translate(2873,14204)",
-     "htmlHash": "fa1c6161382e1f5d"
+     "htmlHash": "9a80ec48ade3c0c4"
     },
     {
      "id": "spec",
      "label": "Speculative decoding, Inference",
      "transform": "translate(2873,14387)",
-     "htmlHash": "4422aad8c2f7066d"
+     "htmlHash": "24d624e8eb2a301d"
     },
     {
      "id": "structured",
      "label": "Structured decoding, Inference",
      "transform": "translate(2873,15314)",
-     "htmlHash": "c86b8b1783068e12"
+     "htmlHash": "155675e98d745b78"
     },
     {
      "id": "perplexity",
      "label": "Perplexity, Applications, agents & evaluation",
      "transform": "translate(3199,5096)",
-     "htmlHash": "ba820209841612e8"
+     "htmlHash": "d27d02ae206bef55"
     },
     {
      "id": "prompting",
      "label": "Prompting, Applications, agents & evaluation",
      "transform": "translate(3199,13448)",
-     "htmlHash": "e03ffce199b7c094"
+     "htmlHash": "5b7776ae31ec45fb"
     },
     {
      "id": "cot",
      "label": "Chain-of-thought, Applications, agents & evaluation",
      "transform": "translate(3199,14021)",
-     "htmlHash": "befb1b6f787b5f2c"
+     "htmlHash": "1403590ec865381d"
     },
     {
      "id": "selfcons",
      "label": "Self-consistency & best-of-n, Applications, agents & evaluation",
      "transform": "translate(3199,14753)",
-     "htmlHash": "06ee47c74bfcb585"
+     "htmlHash": "7ffed1eddc8ac893"
     },
     {
      "id": "vecsearch",
      "label": "Vector search, Applications, agents & evaluation",
      "transform": "translate(3199,10850)",
-     "htmlHash": "df0b75cabad5fd6b"
+     "htmlHash": "30315a616d1b3e8c"
     },
     {
      "id": "rag",
      "label": "Retrieval-augmented generation, Applications, agents & evaluation",
      "transform": "translate(3199,13631)",
-     "htmlHash": "d5c6acedea346661"
+     "htmlHash": "14a387fc9b856be4"
     },
     {
      "id": "tools",
      "label": "Tool use / function calls, Applications, agents & evaluation",
      "transform": "translate(3199,15497)",
-     "htmlHash": "a1850a42507c4184"
+     "htmlHash": "a8a089e0b0317bb7"
     },
     {
      "id": "agents",
      "label": "Agents, Applications, agents & evaluation",
      "transform": "translate(3199,15680)",
-     "htmlHash": "77a015a76b538b0c"
+     "htmlHash": "cd78a1992dba4e9e"
     },
     {
      "id": "mcp",
      "label": "Tool protocols, Applications, agents & evaluation",
      "transform": "translate(3199,15875)",
-     "htmlHash": "e25b47f007a7ef19"
+     "htmlHash": "027ddfee5afd43fc"
     },
     {
      "id": "ctxeng",
      "label": "Context engineering, Applications, agents & evaluation",
      "transform": "translate(3199,16436)",
-     "htmlHash": "47b84951451bad4a"
+     "htmlHash": "9fd57a32ec0fc760"
     },
     {
      "id": "clip",
      "label": "Contrastive image-text learning, Applications, agents & evaluation",
      "transform": "translate(3199,13826)",
-     "htmlHash": "2a81a85886652996"
+     "htmlHash": "4e3a45369d864c99"
     },
     {
      "id": "multimodal",
      "label": "Multimodal language models, Applications, agents & evaluation",
      "transform": "translate(3199,14948)",
-     "htmlHash": "9fc89a99647b647d"
+     "htmlHash": "aaa1c29bcc6253d0"
     },
     {
      "id": "eval",
      "label": "Evaluation, Applications, agents & evaluation",
      "transform": "translate(3199,14204)",
-     "htmlHash": "ec98445c1eae4129"
+     "htmlHash": "b1ac58f4d3a4b6a8"
     },
     {
      "id": "halluc",
      "label": "Hallucination, Applications, agents & evaluation",
      "transform": "translate(3199,14387)",
-     "htmlHash": "a7495d3175b1a2de"
+     "htmlHash": "937bfd08ca4f4e68"
     },
     {
      "id": "safety",
      "label": "Safety & red-teaming, Applications, agents & evaluation",
      "transform": "translate(3199,14570)",
-     "htmlHash": "f232dde46035fd48"
+     "htmlHash": "7222abd4b2da0fe4"
     },
     {
      "id": "linreg",
      "label": "Linear regression, Learning basics",
      "transform": "translate(917,1817)",
-     "htmlHash": "9814f08e1fa73afb"
+     "htmlHash": "4aeac6d326c1e5f5"
     },
     {
      "id": "knn",
      "label": "Nearest neighbours, Classical machine learning",
      "transform": "translate(3525,3182)",
-     "htmlHash": "9a4460fb5a7e4b2b"
+     "htmlHash": "8a442964cb4d2ecc"
     },
     {
      "id": "bayes",
      "label": "Naive Bayes & Bayesian inference, Classical machine learning",
      "transform": "translate(3525,659)",
-     "htmlHash": "141878ec96bab331"
+     "htmlHash": "69b6814fee947524"
     },
     {
      "id": "tree",
      "label": "Decision trees, Classical machine learning",
      "transform": "translate(3525,5291)",
-     "htmlHash": "735aa46cfbf3a08f"
+     "htmlHash": "c6f4b1d81da0fddc"
     },
     {
      "id": "ensemble",
      "label": "Random forests & boosting, Classical machine learning",
      "transform": "translate(3525,7217)",
-     "htmlHash": "4229000ba3059d20"
+     "htmlHash": "19d477d8b88e4694"
     },
     {
      "id": "svm",
      "label": "Support vector machines, Classical machine learning",
      "transform": "translate(3525,7400)",
-     "htmlHash": "8e6686a2cc48a0c0"
+     "htmlHash": "6b3bd999440431c9"
     },
     {
      "id": "kmeans",
      "label": "Clustering (k-means), Classical machine learning",
      "transform": "translate(3525,3755)",
-     "htmlHash": "bbfdb9efd77e246a"
+     "htmlHash": "c0e4051bb0c15ab2"
     },
     {
      "id": "pca",
      "label": "Principal component analysis, Classical machine learning",
      "transform": "translate(3525,2012)",
-     "htmlHash": "05ebdf6be14ac994"
+     "htmlHash": "763350f8eef2f7d7"
     },
     {
      "id": "conv",
      "label": "Convolution, Neural networks",
      "transform": "translate(1243,5876)",
-     "htmlHash": "f844fe0c6f978eef"
+     "htmlHash": "6f30f4f6b336367d"
     },
     {
      "id": "cnn",
      "label": "Convolutional networks, Neural networks",
      "transform": "translate(1243,6242)",
-     "htmlHash": "65ceeeb5e0ac8016"
+     "htmlHash": "71f6ad5554792025"
     },
     {
      "id": "augment",
      "label": "Data augmentation, Learning basics",
      "transform": "translate(917,7790)",
-     "htmlHash": "6e96dcb9c403f4a3"
+     "htmlHash": "d356eaa77a0d919b"
     },
     {
      "id": "ae",
      "label": "Autoencoders, Generative models",
      "transform": "translate(3851,5681)",
-     "htmlHash": "d0071c4029beebf8"
+     "htmlHash": "55e4e7638f462ff3"
     },
     {
      "id": "vae",
      "label": "Variational autoencoders, Generative models",
      "transform": "translate(3851,9338)",
-     "htmlHash": "90364f812d2e9147"
+     "htmlHash": "b607188e3b176616"
     },
     {
      "id": "gan",
      "label": "Generative adversarial networks, Generative models",
      "transform": "translate(3851,9533)",
-     "htmlHash": "c3b150e4de7a5b11"
+     "htmlHash": "5fa74062cb5ed5a4"
     },
     {
      "id": "unet",
      "label": "U-Net & encoder-decoder CNNs, Generative models",
      "transform": "translate(3851,10277)",
-     "htmlHash": "7de6e0e081b8f724"
+     "htmlHash": "dbf599bae9cbb1b4"
     },
     {
      "id": "diffusion",
      "label": "Diffusion models, Generative models",
      "transform": "translate(3851,12899)",
-     "htmlHash": "372bce195b2225d8"
+     "htmlHash": "8c7b64e9cc1c352a"
     },
     {
      "id": "gnn",
      "label": "Graph neural networks, Neural networks",
      "transform": "translate(1243,8570)",
-     "htmlHash": "1a7695670e947863"
+     "htmlHash": "6e882040bc96198d"
     },
     {
      "id": "selfsup",
      "label": "Self-supervised learning, Learning basics",
      "transform": "translate(917,11960)",
-     "htmlHash": "d96aceb36f08186c"
+     "htmlHash": "40005688092ec364"
     },
     {
      "id": "dqn",
      "label": "Deep Q-networks, Reinforcement learning & alignment",
      "transform": "translate(2221,9338)",
-     "htmlHash": "5036f916d9d350cc"
+     "htmlHash": "6ba4cf61c11a8730"
     },
     {
      "id": "metrics",
      "label": "Classification metrics, Learning basics",
      "transform": "translate(917,3560)",
-     "htmlHash": "39179ae1113ae03e"
+     "htmlHash": "5fca2b78f6008eae"
     },
     {
      "id": "sae",
      "label": "Sparse autoencoders, Applications, agents & evaluation",
      "transform": "translate(3199,15131)",
-     "htmlHash": "cb1e4bc10073d3ca"
+     "htmlHash": "5ab25cf44a8a2bc9"
     },
     {
      "id": "interp",
      "label": "Interpretability, Applications, agents & evaluation",
      "transform": "translate(3199,12899)",
-     "htmlHash": "08bef5aa6e67142d"
+     "htmlHash": "1024ad855399f446"
     }
    ],
    "edges": [
