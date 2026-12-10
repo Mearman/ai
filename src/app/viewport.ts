@@ -7,6 +7,7 @@ import { buildNearPictures, stickTitles } from "./cards.ts";
 import { placeColumns } from "./timeline.ts";
 import { placeEndChips, selectEdge, select, syncHits, render } from "./selection.ts";
 import { updateEdgeLabels } from "./labels.ts";
+import { togglePinEdge, togglePinNode } from "./pinning.ts";
 import type { Ctx, NodeView } from "./types.ts";
 
 export const KMIN = 0.1;
@@ -334,8 +335,14 @@ export function bindViewportEvents(ctx: Ctx): void {
     const drag = ctx.drag;
     if (drag?.id === e.pointerId) {
       if (!drag.moved && e.type === "pointerup") {
-        if (drag.node !== null) select(ctx, drag.node);
-        else if (drag.edge !== null) selectEdge(ctx, drag.edge);
+        if (drag.node !== null) {
+          if (e.shiftKey) togglePinNode(ctx, drag.node);
+          else select(ctx, drag.node);
+        } else if (drag.edge !== null) {
+          const pinnedEdge = ctx.edges[drag.edge];
+          if (e.shiftKey && pinnedEdge !== undefined) togglePinEdge(ctx, pinnedEdge);
+          else selectEdge(ctx, drag.edge);
+        }
         else if (ctx.selected !== null || ctx.selectedEdge !== null) {
           ctx.selectedEdge = null;
           if (ctx.selected !== null) select(ctx, null);

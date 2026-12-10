@@ -10,6 +10,8 @@ export const dim = style({});
 export const faint = style({});
 export const hl = style({});
 export const sel = style({});
+/** A card or edge the user has pinned: it keeps its own highlight whatever is selected or dimmed. */
+export const pinned = style({});
 export const all = style({});
 export const open = style({});
 export const panning = style({});

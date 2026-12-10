@@ -15,11 +15,15 @@ export interface Shell {
   readonly hud: HTMLDivElement;
   readonly search: HTMLInputElement;
   readonly modeButtons: readonly HTMLButtonElement[];
+  readonly pinButton: HTMLButtonElement;
   readonly panelToggle: HTMLButtonElement;
   readonly areaPill: HTMLButtonElement;
   readonly panel: HTMLDivElement;
   readonly clearArea: HTMLButtonElement;
   readonly legend: HTMLDivElement;
+  readonly pinned: HTMLDivElement;
+  readonly pinnedList: HTMLDivElement;
+  readonly clearPins: HTMLButtonElement;
   readonly key: HTMLDivElement;
   readonly zoomIn: HTMLButtonElement;
   readonly zoomOut: HTMLButtonElement;
@@ -67,12 +71,14 @@ export function buildShell(root: HTMLElement): Shell {
     modeButton("time", "Timeline", false),
   ];
   modes.append(...modeButtons);
+  const pinButton = htmlElement("button", { attributes: { id: "pin", type: "button", "aria-pressed": "false", disabled: "" }, children: ["Pin"] });
+  pinButton.classList.add(hud.pinButton);
   const panelToggle = htmlElement("button", { attributes: { id: "tog", "aria-expanded": "false" }, children: ["Areas"] });
   panelToggle.classList.add(hud.panelToggle);
   const areaPill = htmlElement("button", { attributes: { id: "catpill", type: "button" } });
   areaPill.classList.add(hud.areaPill);
   areaPill.hidden = true;
-  const bar = htmlElement("div", { children: [title, search, modes, panelToggle, areaPill] });
+  const bar = htmlElement("div", { children: [title, search, modes, pinButton, panelToggle, areaPill] });
   bar.classList.add(hud.bar);
 
   const clearArea = htmlElement("button", { attributes: { id: "clr", type: "button" }, children: ["Show all"] });
@@ -81,11 +87,18 @@ export function buildShell(root: HTMLElement): Shell {
   const filterHeading = panelHeading([panelLabel("Filter by area"), clearArea]);
   const legend = htmlElement("div", { attributes: { id: "legend", role: "group", "aria-label": "Filter by area" } });
   legend.classList.add(hud.legend);
+  const clearPins = htmlElement("button", { attributes: { id: "clrpins", type: "button" }, children: ["Clear pins"] });
+  clearPins.classList.add(hud.clearArea);
+  const pinnedList = htmlElement("div", { attributes: { id: "pinned-list" } });
+  pinnedList.classList.add(hud.legend);
+  const pinned = htmlElement("div", { attributes: { id: "pinned" }, children: [panelHeading([panelLabel("Pinned"), clearPins]), pinnedList] });
+  pinned.classList.add(hud.pinnedSection);
+  pinned.hidden = true;
   const keyHeading = panelHeading([panelLabel("Colours when a concept is selected")]);
   keyHeading.classList.add(hud.panelHeadingKey);
   const key = htmlElement("div", { attributes: { id: "keyrow" } });
   key.classList.add(hud.key);
-  const panel = htmlElement("div", { children: [filterHeading, legend, keyHeading, key] });
+  const panel = htmlElement("div", { children: [filterHeading, legend, pinned, keyHeading, key] });
   panel.classList.add(hud.panel);
   panel.id = "panel";
   panelToggle.setAttribute("aria-controls", panel.id);
@@ -121,7 +134,7 @@ export function buildShell(root: HTMLElement): Shell {
 
   return {
     stage, svg, viewport, edges, timeline, timelineAxis, timelineEdges, edgeHits, nodes,
-    hud: hudElement, search, modeButtons, panelToggle, areaPill, panel, clearArea, legend, key,
+    hud: hudElement, search, modeButtons, pinButton, panelToggle, areaPill, panel, clearArea, legend, pinned, pinnedList, clearPins, key,
     zoomIn, zoomOut, zoomFit, detailLevel, labels, minimap, minimapSvg, endChips, timelineColumns,
   };
 }

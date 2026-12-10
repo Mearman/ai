@@ -45,15 +45,18 @@ export const edge = style({
     [`&${states.pre}`]: { stroke: vars.pre, strokeWidth: 2.2, opacity: 1 },
     [`&${states.post}`]: { stroke: vars.post, strokeWidth: 2.2, opacity: 1 },
     [`&${states.dim}`]: { opacity: 0.05 },
-    [`&${states.hl}`]: { stroke: vars.fg, strokeWidth: 3, opacity: 1 },
     [`&${states.faint}`]: { opacity: 0.08 },
+    /* A pinned edge outranks the selection's pre and post colours and the dimming, and only the focused edge's own highlight draws over it. */
+    [`&${states.pinned}`]: { stroke: vars.pin, strokeWidth: 3, opacity: 1 },
+    [`&${states.hl}`]: { stroke: vars.fg, strokeWidth: 3, opacity: 1 },
     [`${lod0} &`]: { vectorEffect: "non-scaling-stroke" },
-    [`${lod0} &:not(${states.dim}):not(${states.faint}):not(${states.pre}):not(${states.post})`]: {
+    [`${lod0} &:not(${states.dim}):not(${states.faint}):not(${states.pre}):not(${states.post}):not(${states.pinned})`]: {
       strokeWidth: "1.2px",
       opacity: 0.75,
     },
     [`${lod0} &${states.hl}`]: { strokeWidth: "3px" },
     [`${lod0} &${states.pre}, ${lod0} &${states.post}`]: { strokeWidth: "2.2px" },
+    [`${lod0} &${states.pinned}`]: { strokeWidth: "3px", opacity: 1 },
   },
 });
 
@@ -98,6 +101,7 @@ export const timelineEdge = style({
     [`&${states.all}`]: { stroke: vars.edge, strokeWidth: 1.4, opacity: 0.7 },
     [`&${states.pre}`]: { stroke: vars.pre },
     [`&${states.post}`]: { stroke: vars.post },
+    [`&${states.pinned}`]: { stroke: vars.pin, strokeWidth: 3, opacity: 1 },
     [`&${states.hl}`]: { stroke: vars.fg, strokeWidth: 3.2, opacity: 1 },
     [`&${states.dim}`]: { opacity: 0.1 },
   },
@@ -144,6 +148,8 @@ export const nodeBody = style({
   selectors: {
     [`${node}${states.pre} &`]: { stroke: vars.pre, strokeWidth: 2 },
     [`${node}${states.post} &`]: { stroke: vars.post, strokeWidth: 2 },
+    /* A pinned card keeps its pin outline under the prerequisite and dependant colours; only the selected card's own outline draws over it. */
+    [`${node}${states.pinned} &`]: { stroke: vars.pin, strokeWidth: 3 },
     [`${node}${states.sel} &`]: { stroke: vars.fg, strokeWidth: 2.5 },
     [`${node}:focus-visible &`]: { stroke: vars.focus, strokeWidth: 2.5, strokeDasharray: "4 2" },
     [`${lod0} ${node} &`]: { fill: accent, fillOpacity: 0.55 },
@@ -178,6 +184,17 @@ export const nodeStrip = style({
 export const nodeStripGroup = style({
   selectors: { [`${lod0} ${node} &`]: { display: "none" } },
 });
+
+
+/** The pin marker drawn in a pinned card's top corner; it is added to the card only while the card is pinned. */
+export const nodePin = style({
+  pointerEvents: "none",
+  selectors: { [`${lod0} ${node} &`]: { display: "none" } },
+});
+
+export const nodePinDisc = style({ fill: vars.pin });
+
+export const nodePinGlyph = style({ fill: vars.card });
 
 globalStyle(`${node}${states.dim}`, { opacity: 0.16 });
 

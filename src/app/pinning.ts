@@ -1,0 +1,174 @@
+import { NODEW } from "../layout/constants.ts";
+import * as graphStyles from "../styles/graph.css.ts";
+import * as hudStyles from "../styles/hud.css.ts";
+import { htmlElement, svgElement } from "./dom.ts";
+import { edgeKey, isEmpty, parseFragment, serialiseFragment, toggled } from "./pins.ts";
+import type { KnownIds, Pins } from "./pins.ts";
+import { render, select, selectEdge } from "./selection.ts";
+import type { Ctx, EdgeView, NodeView } from "./types.ts";
+
+/** Where the pin marker sits on a pinned card, measured from the card's top right corner. */
+const MARK_INSET = 16;
+const MARK_RADIUS = 9;
+
+/** The outline of the pin drawn inside the marker's disc, centred on the disc. */
+const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
+
+/** The key that names an edge in the pin set. */
+export function keyOfEdge(e: EdgeView): string {
+  return edgeKey(e.edge.from, e.edge.to);
+}
+
+/** The pinned cards and edges. */
+export function pinsOf(ctx: Ctx): Pins {
+  return { nodes: ctx.pinnedNodes, edges: ctx.pinnedEdges };
+}
+
+function knownIds(ctx: Ctx): KnownIds {
+  return { nodes: ctx.graph.nodes.map((n) => n.id), edges: ctx.edges.map(keyOfEdge) };
+}
+
+function sameMembers(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
+  return a.size === b.size && [...a].every((key) => b.has(key));
+}
+
+/** Draws or removes the pin marker in a card's top corner. */
+export function setPinMark(n: NodeView, pinned: boolean): void {
+  if (pinned && n.pinMark === undefined) {
+    const mark = svgElement("g", { transform: `translate(${String(NODEW - MARK_INSET)},${String(MARK_INSET)})` }, n.el);
+    mark.setAttribute("class", graphStyles.nodePin);
+    svgElement("circle", { r: MARK_RADIUS }, mark).setAttribute("class", graphStyles.nodePinDisc);
+    svgElement("path", { d: PIN_OUTLINE }, mark).setAttribute("class", graphStyles.nodePinGlyph);
+    n.pinMark = mark;
+  } else if (!pinned && n.pinMark !== undefined) {
+    n.pinMark.remove();
+    n.pinMark = undefined;
+  }
+}
+
+/**
+ * Writes the selected card and the pins to the address. With nothing pinned a selected card is still written the
+ * way it always was, as a bare id that adds a history entry; with pins the address is replaced in place, so pinning
+ * leaves no trail of history entries.
+ */
+export function syncHash(ctx: Ctx): void {
+  const state = { selected: ctx.selected, pins: pinsOf(ctx) };
+  const fragment = serialiseFragment(state, knownIds(ctx));
+  const current = location.hash.slice(1);
+  if (current === fragment) return;
+  if (isEmpty(state.pins) && state.selected !== null) {
+    location.hash = fragment;
+
+    return;
+  }
+  history.replaceState(null, "", fragment === "" ? location.pathname + location.search : `${location.pathname}${location.search}#${fragment}`);
+}
+
+/** Reads the address and makes the pins and the selected card match it. */
+export function applyFragment(ctx: Ctx): void {
+  const state = parseFragment(location.hash, knownIds(ctx));
+  const changed = !sameMembers(state.pins.nodes, ctx.pinnedNodes) || !sameMembers(state.pins.edges, ctx.pinnedEdges);
+  if (changed) {
+    ctx.pinnedNodes = state.pins.nodes;
+    ctx.pinnedEdges = state.pins.edges;
+    renderPinList(ctx);
+  }
+  if (state.selected !== null && state.selected !== ctx.selected) select(ctx, state.selected);
+  else if (changed) render(ctx);
+}
+
+function afterChange(ctx: Ctx): void {
+  renderPinList(ctx);
+  render(ctx);
+  syncHash(ctx);
+}
+
+export function togglePinNode(ctx: Ctx, id: string): void {
+  if (!ctx.nodeById.has(id)) return;
+  ctx.pinnedNodes = toggled(ctx.pinnedNodes, id);
+  afterChange(ctx);
+}
+
+export function togglePinEdge(ctx: Ctx, e: EdgeView): void {
+  ctx.pinnedEdges = toggled(ctx.pinnedEdges, keyOfEdge(e));
+  afterChange(ctx);
+}
+
+/** The card or edge the Pin button acts on: the selected card, else the selected edge. */
+export function pinTarget(ctx: Ctx): { readonly node: string } | { readonly edge: EdgeView } | null {
+  if (ctx.selected !== null) return { node: ctx.selected };
+  if (ctx.selectedEdge !== null) return { edge: ctx.selectedEdge };
+
+  return null;
+}
+
+/** Pins the Pin button's target, or unpins it when it is already pinned. */
+export function togglePinTarget(ctx: Ctx): void {
+  const target = pinTarget(ctx);
+  if (target === null) return;
+  if ("node" in target) togglePinNode(ctx, target.node);
+  else togglePinEdge(ctx, target.edge);
+}
+
+export function clearPins(ctx: Ctx): void {
+  ctx.pinnedNodes = new Set();
+  ctx.pinnedEdges = new Set();
+  afterChange(ctx);
+}
+
+/** Brings the Pin button's label, pressed state and availability in line with the selection. */
+export function updatePinButton(ctx: Ctx): void {
+  const target = pinTarget(ctx);
+  const pinned = target !== null && ("node" in target ? ctx.pinnedNodes.has(target.node) : ctx.pinnedEdges.has(keyOfEdge(target.edge)));
+  const { pinButton } = ctx.shell;
+  pinButton.disabled = target === null;
+  pinButton.setAttribute("aria-pressed", String(pinned));
+  pinButton.textContent = pinned ? "Unpin" : "Pin";
+}
+
+function pinChip(ctx: Ctx, text: string, open: () => void, remove: () => void): HTMLSpanElement {
+  const name = htmlElement("button", { attributes: { type: "button" }, children: [text] });
+  name.classList.add(hudStyles.pinChipName);
+  name.onclick = open;
+  const cross = htmlElement("button", { attributes: { type: "button", "aria-label": `Unpin ${text}` }, children: ["×"] });
+  cross.classList.add(hudStyles.pinChipRemove);
+  cross.onclick = remove;
+  const chip = htmlElement("span", { children: [name, cross] });
+  chip.classList.add(hudStyles.pinChip);
+
+  return chip;
+}
+
+/** Rebuilds the panel's list of pinned cards and edges, and hides the section when nothing is pinned. */
+export function renderPinList(ctx: Ctx): void {
+  const { pinned, pinnedList } = ctx.shell;
+  pinned.hidden = ctx.pinnedNodes.size === 0 && ctx.pinnedEdges.size === 0;
+  const chips: HTMLSpanElement[] = [];
+  for (const n of ctx.nodes) {
+    if (ctx.pinnedNodes.has(n.id)) chips.push(pinChip(ctx, n.label, () => { select(ctx, n.id); }, () => { togglePinNode(ctx, n.id); }));
+  }
+  for (const [i, e] of ctx.edges.entries()) {
+    if (!ctx.pinnedEdges.has(keyOfEdge(e))) continue;
+    const from = ctx.nodeById.get(e.edge.from);
+    const to = ctx.nodeById.get(e.edge.to);
+    if (from === undefined || to === undefined) throw new Error(`Edge ${keyOfEdge(e)} names an unknown card`);
+    chips.push(pinChip(ctx, `${from.label} → ${to.label}`, () => { selectEdge(ctx, i); }, () => { togglePinEdge(ctx, e); }));
+  }
+  pinnedList.replaceChildren(...chips);
+}
+
+/** Wires the Pin button, the Clear pins button, the `p` key and the address. */
+export function bindPins(ctx: Ctx): void {
+  ctx.shell.pinButton.onclick = () => { togglePinTarget(ctx); };
+  ctx.shell.clearPins.onclick = () => { clearPins(ctx); };
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "p" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target !== null && target.closest("input, textarea, select, [contenteditable]") !== null) return;
+    const card = target?.closest("[data-id]");
+    const id = card?.getAttribute("data-id");
+    if (id !== null && id !== undefined && id !== "") togglePinNode(ctx, id);
+    else togglePinTarget(ctx);
+  });
+  window.addEventListener("hashchange", () => { applyFragment(ctx); });
+}
