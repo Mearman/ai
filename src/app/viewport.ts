@@ -3,6 +3,7 @@ import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
 import { CONTROLS_INSET, LOD_CARDS, LOD_CLOSE_UP, LOD_DETAIL, LOD_OVERVIEW } from "./constants.ts";
 import { easeInOutCubic, prefersReducedMotion } from "./motion.ts";
+import { showsCardPins } from "./cardpin.ts";
 import { buildNearPictures, stickTitles } from "./cards.ts";
 import { placeColumns } from "./timeline.ts";
 import { placeEndChips, selectEdge, select, syncHits, render } from "./selection.ts";
@@ -99,6 +100,7 @@ function updateLOD(ctx: Ctx): void {
     ctx.lod = lod;
     ctx.shell.svg.classList.toggle(states.lod0, lod === LOD_OVERVIEW);
     ctx.shell.svg.classList.toggle(detailVisible, lod >= LOD_CLOSE_UP);
+    ctx.shell.svg.classList.toggle(states.cardPinsShown, showsCardPins(ctx));
     ctx.shell.detailLevel.textContent = LOD_NAMES[lod];
   }
   updateLabels(ctx);
