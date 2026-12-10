@@ -26,6 +26,8 @@ export interface InfoView {
   readonly slot: HTMLDivElement;
   /** Holds the heading's place in the layout. */
   readonly heading: HTMLHeadingElement;
+  /** The pin button beside the heading. */
+  readonly pinButton: HTMLButtonElement;
   /** The links inside the prose, by the id of the concept they name. */
   readonly links: ReadonlyMap<string, HTMLAnchorElement>;
   fitKey: string;
@@ -64,6 +66,8 @@ export interface NodeView {
   readonly stripAccent: SVGRectElement;
   /** The pin marker, present only while the card is pinned. */
   pinMark: SVGGElement | undefined;
+  /** The pin button on the card's title bar, created the first time the view is zoomed in far enough to show it. */
+  cardPin: SVGGElement | undefined;
   readonly titleEl: SVGTextElement;
   /** The estimated width of the label at 12px. */
   readonly titleEstimate: number;

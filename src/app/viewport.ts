@@ -1,7 +1,7 @@
 import { NODEH, NODEW } from "../layout/constants.ts";
 import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
-import { CONTROLS_INSET } from "./constants.ts";
+import { CONTROLS_INSET, LOD_CARDS, LOD_CLOSE_UP, LOD_DETAIL, LOD_OVERVIEW } from "./constants.ts";
 import { easeInOutCubic, prefersReducedMotion } from "./motion.ts";
 import { buildNearPictures, stickTitles } from "./cards.ts";
 import { placeColumns } from "./timeline.ts";
@@ -73,11 +73,6 @@ const LEAVE_FOCUS_PROGRESS = 0.3;
 
 /** How long the flight back to the whole map takes, in milliseconds. */
 const LEAVE_FOCUS_FLIGHT_MS = 600;
-
-const LOD_OVERVIEW = 0;
-const LOD_CARDS = 1;
-const LOD_CLOSE_UP = 2;
-const LOD_DETAIL = 3;
 
 const LOD_NAMES = ["Overview", "Cards", "Close-up", "Detail"] as const;
 

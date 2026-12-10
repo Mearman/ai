@@ -5,6 +5,7 @@ import * as states from "../styles/states.css.ts";
 import { setVar } from "./cards.ts";
 import { setArea } from "./hud.ts";
 import { updateEdgeLabels } from "./labels.ts";
+import { dimCardPin } from "./cardpin.ts";
 import { bindPins, keyOfEdge, setPinMark, syncHash, updatePinButton } from "./pinning.ts";
 import { tlLines } from "./timeline.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
@@ -85,6 +86,7 @@ export function render(ctx: Ctx): void {
     setPinMark(n, pinnedNode);
     if (dim) c.push(states.dim);
     n.el.setAttribute("class", nodeClasses(...c));
+    dimCardPin(n, dim);
     n.overviewLabel.setAttribute("opacity", String(dim ? DIMMED_TITLE_OPACITY : 1));
     n.minimapRect.setAttribute("opacity", String(dim ? DIMMED_MINIMAP_OPACITY : 1));
   }
@@ -232,8 +234,8 @@ export function bindSelectionEvents(ctx: Ctx): void {
   const { nodes, svg } = ctx.shell;
   nodes.addEventListener("pointerover", (e) => {
     if (e.pointerType !== "mouse") return;
-    const nd = e.target instanceof Element ? e.target.closest("[data-id]") : null;
-    const id = nd === null ? null : nd.getAttribute("data-id");
+    const nd = e.target instanceof Element ? e.target.closest("[data-id], [data-pin-id]") : null;
+    const id = nd === null ? null : (nd.getAttribute("data-id") ?? nd.getAttribute("data-pin-id"));
     if (id !== ctx.hovered) {
       ctx.hovered = id;
       render(ctx);

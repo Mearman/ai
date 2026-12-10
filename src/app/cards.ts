@@ -9,6 +9,7 @@ import { detailVisible, fillClass, visualRoot } from "../visuals/visuals.css.ts"
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
+import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, placeCardPin, showsCardPins } from "./cardpin.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
@@ -96,6 +97,9 @@ const HEADING_GLIDE_SPAN = 0.43;
 const TEXT_FADE_START = 0.68;
 const TEXT_FADE_SPAN = 0.27;
 const PICTURE_GLIDE_END = 0.75;
+
+/** Above this progress of the layout text's fade-in, the pin button beside the heading takes presses and focus. */
+const HEADING_PIN_LIVE = 0.5;
 
 /** Below this growth progress the title text is left as it was. */
 const TITLE_SWAP_PROGRESS = 0.02;
@@ -234,6 +238,7 @@ export function createNodeView(
     stripBg,
     stripAccent,
     pinMark: undefined,
+    cardPin: undefined,
     titleEl,
     titleEstimate: estimate,
     overviewLabel,
@@ -365,7 +370,10 @@ function buildInfo(ctx: Ctx, n: NodeView): InfoView {
   right.appendChild(cat);
   const heading = htmlElement("h2", { children: [n.node.full] }); /* only holds the title's place: the card's own title glides here */
   heading.classList.add(graphStyles.infoHeading);
-  right.appendChild(heading);
+  const pinButton = createHeadingPin(ctx, n);
+  const headingRow = htmlElement("div", { children: [heading, pinButton] });
+  headingRow.classList.add(graphStyles.infoHeadingRow);
+  right.appendChild(headingRow);
   /* the description is prose in which each prerequisite and dependant is woven into the argument as a link: [[id|text]] */
   const links = new Map<string, HTMLAnchorElement>();
   const link = (i: string, txt: string): HTMLAnchorElement => {
@@ -450,6 +458,7 @@ function buildInfo(ctx: Ctx, n: NodeView): InfoView {
     box: inner,
     slot,
     heading,
+    pinButton,
     links,
     fitKey: "",
     padTop: undefined,
@@ -493,6 +502,10 @@ interface StripGeometry {
   readonly bottom: number;
   readonly ah: number;
   readonly title: SVGTextElement;
+  /** The pin button's size in card units, or 0 while the zoom is too small for the button. */
+  readonly pinSize: number;
+  /** The right edge of the part of the card inside the window. */
+  readonly visR: number;
 }
 
 /** Finds the card nearest the window's centre that the window is inside, and how far it has grown to fill the window. */
@@ -548,7 +561,11 @@ function placeStrip(ctx: Ctx, n: NodeView, r: Readonly<DOMRect>): StripGeometry 
   const visR = Math.min(NODEW, (r.width - sx) / k);
   pad = Math.min(pad, (visR - visL) / TITLE_PADDING_VISIBLE_DIVISOR);
   const title = n.titleEl;
-  const avail = Math.max(TITLE_MIN_AVAILABLE_WIDTH, visR - visL - 2 * pad);
+  /* above the close-up zoom the bar carries a pin button at its right end, and the title keeps clear of it */
+  const pinSize = showsCardPins(ctx) ? CARD_PIN_SCREEN_SIZE / k : 0;
+  const pinRoom = pinSize === 0 ? 0 : pinSize + pad;
+  const avail = Math.max(TITLE_MIN_AVAILABLE_WIDTH, visR - visL - 2 * pad - pinRoom);
+  placeCardPin(ctx, n, pinSize === 0 ? null : { x: visR - pad - pinSize / 2, y: stripY + sh / 2, opacity: 1 });
   title.setAttribute("x", String(visL + pad));
   title.setAttribute("y", String(stripY + sh / 2 + TITLE_BASELINE_FACTOR * fs));
   title.style.fontSize = `${String(fs)}px`;
@@ -564,19 +581,20 @@ function placeStrip(ctx: Ctx, n: NodeView, r: Readonly<DOMRect>): StripGeometry 
   /* a sliver of card too narrow to hold even a few letters shows no title at all */
   title.style.display = avail * k < TITLE_MIN_SCREEN_WIDTH ? "none" : "";
 
-  return { sh, fs, pad, bottom, ah, title };
+  return { sh, fs, pad, bottom, ah, title, pinSize, visR };
 }
 
 /** Grows the focused card towards the window: its background, outline, title bar, heading, text and picture. */
 function growFocus(frame: TitleFrame, n: NodeView, strip: StripGeometry): void {
   const { ctx, r, ip } = frame;
-  const { sh, fs, pad, bottom, ah, title: T } = strip;
+  const { sh, fs, pad, bottom, ah, title: T, pinSize, visR } = strip;
   const t = ctx.view;
   const k = t.k;
   const fo = n.info ?? buildInfo(ctx, n);
   if (ctx.lastFocus !== n) {
     ctx.lastFocus = n;
     ctx.shell.nodes.appendChild(n.el);
+    followCard(n);
   }
   if (!n.artMoved) {
     fo.group.insertBefore(n.artBg, fo.fo);
@@ -650,6 +668,11 @@ function growFocus(frame: TitleFrame, n: NodeView, strip: StripGeometry): void {
   n.titleEl.setAttribute("y", String(bb - sh / 2 + TITLE_BASELINE_FACTOR * fs + (hy + TITLE_BASELINE_FACTOR * tfs - (bb - sh / 2 + TITLE_BASELINE_FACTOR * fs)) * qt));
   n.stripGroup.style.opacity = String(bo);
   n.titleEl.style.opacity = "1";
+  /* the pin button rides at the right end of the bar and dissolves with it; the maximised layout has its own beside the heading */
+  placeCardPin(ctx, n, pinSize === 0 || bo <= 0 ? null : { x: L(visR, lx + vw) - pad - pinSize / 2, y: bb - sh / 2, opacity: bo });
+  const headingPinLive = tp > HEADING_PIN_LIVE;
+  fo.pinButton.style.pointerEvents = headingPinLive ? "auto" : "none";
+  fo.pinButton.tabIndex = headingPinLive ? 0 : -1;
   fitInfo(n, fo, r.width, r.height);
   glidePicture(frame, n, fo, ah);
 }
@@ -689,6 +712,7 @@ function stickTitle(frame: TitleFrame, n: NodeView): void {
     if (n.stuck) {
       n.stuck = false;
       stripBlank(n);
+      placeCardPin(ctx, n, null);
     }
 
     return;
