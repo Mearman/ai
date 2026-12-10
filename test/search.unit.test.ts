@@ -6,7 +6,8 @@ import { searchLayout } from "../src/layout/search/search.ts";
 /** Time allowed for a full layout search. */
 const SEARCH_TIMEOUT_MS = 600_000;
 
-// The search spends most of its time polishing edge anchors, so it runs only under `pnpm test:search`.
+/* A full search is minutes of work (the anneal alone is a fixed number of cost evaluations over every edge), so it
+   runs only under `pnpm test:search`. */
 describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
   const graph = buildGraph();
   const options = { anneal: 2000 };
@@ -16,6 +17,10 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
 
     return cached;
   };
+
+  it("reproduces the stored layout exactly from the options stored with it", () => {
+    expect(searchLayout(graph, storedLayout.options)).toEqual(storedLayout);
+  }, SEARCH_TIMEOUT_MS);
 
   it("is deterministic", () => {
     expect(searchLayout(graph, options)).toEqual(result());

@@ -44,6 +44,8 @@ export function searchLayout(graph: Graph, options: SearchOptions = {}): StoredL
     if (r.lane !== undefined) lanes[key] = [r.lane.g, r.lane.k];
   }
 
-  return { sig: graph.signature, slots, rows: rowOf, lanes, ports, metrics: { ...metrics } };
+  const { lambda, anneal, seed, freeRows } = resolved;
+
+  return { sig: graph.signature, options: { lambda, anneal, seed, freeRows }, slots, rows: rowOf, lanes, ports, metrics: { ...metrics } };
 }
 
