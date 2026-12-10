@@ -31,6 +31,7 @@
   "private": true,
   "scripts": {
     "build": "tsc && vite build",
+    "check:dark-reader": "node scripts/check-dark-reader.ts",
     "check:live-pins": "node scripts/check-live-pins.ts",
     "check:pwa": "node scripts/check-pwa.ts",
     "commitlint": "commitlint",
