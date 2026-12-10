@@ -166,6 +166,13 @@ function on(flag: boolean | number | undefined): boolean {
   return flag !== undefined && flag !== false && flag !== 0;
 }
 
+/** The length of the vector `(dx, dy)`, or 1 for a zero or undefined length, so dividing by it is safe. */
+export function lengthOrOne(dx: number, dy: number): number {
+  const length = Math.hypot(dx, dy);
+
+  return length === 0 || Number.isNaN(length) ? 1 : length;
+}
+
 function n(v: number): number {
   return Math.round(v * 100) / 100;
 }
@@ -229,8 +236,7 @@ export function A({ x1, y1, x2, y2 }: Readonly<Segment>, o: Readonly<ArrowOption
   const hs = o.hs ?? 7;
   const dx = x2 - x1;
   const dy = y2 - y1;
-  const hyp = Math.hypot(dx, dy);
-  const len = hyp === 0 || Number.isNaN(hyp) ? 1 : hyp;
+  const len = lengthOrOne(dx, dy);
   const ux = dx / len;
   const uy = dy / len;
   const bx = x2 - ux * hs;

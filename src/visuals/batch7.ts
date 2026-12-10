@@ -1,16 +1,16 @@
-import { nth, lookup, R, C, E, L, P, D, A, T, G, GRID, BARS, AXES, NET, rnd, type Visual, type Point, type Colour, type Markup } from "./helpers";
+import { nth, R, C, E, L, P, D, A, T, G, GRID, BARS, AXES, NET, rnd, type Visual, type Point, type Colour, type Markup } from "./helpers";
 
 export const batch7: Record<string, Visual> = {};
 
 
-function trap(x: number,y: number,w1: number,w2: number,h: number,f: Colour,s?: Colour){ // trapezoid, left edge width w1 (vertical extent), right edge w2, centred on y
+function trap([x,y]: Point,{w1,w2,h}: {w1: number; w2: number; h: number},f: Colour,s?: Colour){ // trapezoid, left edge width w1 (vertical extent), right edge w2, centred on y
   return P([[x,y-w1/2],[x+h,y-w2/2],[x+h,y+w2/2],[x,y+w1/2]],{closed:1,f:f,s:s||"ink",sw:1.8});
 }
 
 batch7.pca = {
   cap: "Correlated 2-D points projected onto their principal axes. PC1 (blue) is the direction of greatest variance; PC2 (amber) is perpendicular and captures the rest. Keeping only PC1 reduces 2 dimensions to 1 while keeping most of the variance.",
   draw: function(){
-    let out=[], th=-0.5, ux=Math.cos(th), uy=Math.sin(th), vx=-uy, vy=ux, cx=110, cy=80, pts: Point[]=[], s1=0, s2=0;
+    const out=[], th=-0.5, ux=Math.cos(th), uy=Math.sin(th), vx=-uy, vy=ux, cx=110, cy=80, pts: Point[]=[]; let s1=0, s2=0;
     for(let i=0;i<28;i++){
       const a=(rnd(i+1)+rnd(i+50)+rnd(i+90)-1.5)*2*58, b=(rnd(i+200)-0.5)*2*13;
       pts.push([a,b]); s1+=a*a; s2+=b*b;
@@ -67,11 +67,11 @@ batch7.cnn = {
   cap: "A convolutional network: stacks of feature maps shrink spatially through convolution and pooling while the channel count grows, then a dense layer maps the final features to class scores.",
   draw: function(){
     const out=[];
-    function stack(x: number,y: number,s: number,n: number,f: Colour,op: number){ for(let i=n-1;i>=0;i--) out.push(R({ x: x+i*5, y: y-i*5, w: s, h: s },{f:f,s:"ink",sw:1.5,op:op,rx:2})); }
+    function stack([x,y]: Point,{s,n}: {s: number; n: number},f: Colour,op: number){ for(let i=n-1;i>=0;i--) out.push(R({ x: x+i*5, y: y-i*5, w: s, h: s },{f:f,s:"ink",sw:1.5,op:op,rx:2})); }
     // image: 3 channels
-    stack(12,76,50,3,"card",1); out.push(T(30,136,"image",{fs:10}));
-    stack(100,76,36,4,"a",0.7); out.push(T(112,136,"conv",{fs:10}));
-    stack(166,76,22,6,"a",0.7); out.push(T(172,136,"pool + conv",{fs:10}));
+    stack([12,76],{s:50,n:3},"card",1); out.push(T(30,136,"image",{fs:10}));
+    stack([100,76],{s:36,n:4},"a",0.7); out.push(T(112,136,"conv",{fs:10}));
+    stack([166,76],{s:22,n:6},"a",0.7); out.push(T(172,136,"pool + conv",{fs:10}));
     const nn=NET({ x: 232, y: 40, w: 40, h: 64 },[5,3],{f:["b","b"] as const,r:4,eop:0.5});
     out.push(nn.svg);
     out.push(T(252,136,"dense",{fs:10}));
@@ -89,7 +89,7 @@ function glyph(f: Colour,op: number){ // asymmetric "F" in a 20x26 box centred o
 batch7.augment = {
   cap: "One labelled image is turned into many by label-preserving transforms: flip, rotate, crop and zoom, brightness change, noise. The model sees more variety than the dataset really holds, which reduces overfitting.",
   draw: function(){
-    const out=[], tiles=[], tx=[132,190,248], ty=[26,82];
+    const out=[], tx=[132,190,248], ty=[26,82];
     out.push(R({ x: 18, y: 42, w: 56, h: 56 },{f:"card",s:"a",sw:2.5,rx:6}), G(glyph("a",1),{x:46,y:70}), T(46,34,"original",{fs:11,b:1}));
     out.push(A({ x1: 80, y1: 70, x2: 124, y2: 70 },{s:"mut",sw:2,hs:6}));
     function tile(i: number,child: Markup,name: string){
@@ -117,7 +117,7 @@ batch7.ae = {
     function bars(x: number,vals: readonly number[],f: Colour,op: number){ out.push(BARS({ x, y: cy-28, w: 28, h: 56 },vals,{f:f,gap:2,max:1,op:op,rx:1})); }
     const v=[0.9,0.4,0.7,0.2,0.6,0.35], w=[0.82,0.45,0.66,0.28,0.58,0.4];
     bars(10,v,"a",1);
-    out.push(trap(48,cy,56,14,70,"a"), trap(172,cy,14,56,70,"c"));
+    out.push(trap([48,cy],{w1:56,w2:14,h:70},"a"), trap([172,cy],{w1:14,w2:56,h:70},"c"));
     out.push(R({ x: 118, y: cy-9, w: 18, h: 18 },{f:"b",s:"ink",sw:2,rx:4}));
         bars(250,w,"c",1);
     out.push(A({ x1: 38, y1: cy, x2: 46, y2: cy },{sw:1.5,hs:5}), A({ x1: 240, y1: cy, x2: 248, y2: cy },{sw:1.5,hs:5}));
@@ -135,7 +135,7 @@ batch7.vae = {
   draw: function(){
     const out=[], cy=70;
     out.push(R({ x: 10, y: cy-18, w: 26, h: 36 },{f:"a",op:0.8,rx:3}), T(23,cy+36,"x",{fs:12,b:1}));
-    out.push(trap(44,cy,36,12,44,"a"));
+    out.push(trap([44,cy],{w1:36,w2:12,h:44},"a"));
     // latent plane
     const px=128,py=24,pw=84,ph=84, mx=px+pw/2, my=py+ph/2;
     out.push(R({ x: px, y: py, w: pw, h: ph },{f:"card",s:"mut",sw:1.5,rx:4}));
@@ -147,7 +147,7 @@ batch7.vae = {
     out.push(T(px+pw-2,py+ph-6,"N(0,1)",{fs:9,f:"mut",a:"e"}));
     out.push(A({ x1: 92, y1: cy, x2: 124, y2: cy },{sw:1.5,hs:5}));
     out.push(A({ x1: 216, y1: cy, x2: 230, y2: cy },{sw:1.5,hs:5}));
-    out.push(trap(232,cy,12,36,40,"c"));
+    out.push(trap([232,cy],{w1:12,w2:36,h:40},"c"));
     out.push(R({ x: 280, y: cy-18, w: 26, h: 36 },{f:"c",op:0.8,rx:3}), T(293,cy+36,"x̂",{fs:12,b:1}));
     out.push(A({ x1: 274, y1: cy, x2: 278, y2: cy },{sw:1.5,hs:4}));
     out.push(T(238,cy+36,"z",{fs:11,f:"d",b:1}));
@@ -164,7 +164,7 @@ batch7.gan = {
     const nz=[]; for(let i=0;i<12;i++) nz.push(C(14+rnd(i+3)*30,gy-14+rnd(i+30)*28,2.2,{f:"mut"}));
     out.push(nz.join(""), T(29,gy+30,"noise z",{fs:10,f:"mut"}));
     out.push(A({ x1: 50, y1: gy, x2: 66, y2: gy },{sw:1.5,hs:5}));
-    out.push(trap(68,gy,16,40,44,"a"), T(90,gy+4,"G",{fs:13,b:1,f:"card"}));
+    out.push(trap([68,gy],{w1:16,w2:40,h:44},"a"), T(90,gy+4,"G",{fs:13,b:1,f:"card"}));
     out.push(A({ x1: 114, y1: gy, x2: 140, y2: gy },{sw:1.5,hs:5}));
     // fake samples
     const fk=[[150,gy-8],[160,gy+6],[170,gy-4],[156,gy+12],[168,gy-14]];
@@ -176,7 +176,7 @@ batch7.gan = {
     out.push(T(160,ry+30,"real data",{fs:10,f:"c",b:1}));
     // D
     out.push(A({ x1: 182, y1: gy+6, x2: 206, y2: ry-36 },{sw:1.5,hs:5}), A({ x1: 182, y1: ry-6, x2: 206, y2: ry-26 },{sw:1.5,hs:5}));
-    out.push(trap(208,72,56,16,44,"b"), T(228,76,"D",{fs:13,b:1}));
+    out.push(trap([208,72],{w1:56,w2:16,h:44},"b"), T(228,76,"D",{fs:13,b:1}));
     out.push(A({ x1: 254, y1: 72, x2: 270, y2: 72 },{sw:1.5,hs:5}));
     out.push(R({ x: 272, y: 60, w: 34, h: 24 },{f:"card",s:"ink",sw:1.5,rx:4}), T(289,76,"real?",{fs:10,f:"c",b:1}));
     // feedback to G

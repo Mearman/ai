@@ -1,4 +1,4 @@
-import { nth, lookup, R, C, L, A, T, GRID, BARS, NET, rnd, type Visual } from "./helpers";
+import { nth, R, C, L, A, T, GRID, BARS, NET, rnd, type Visual } from "./helpers";
 
 export const batch8: Record<string, Visual> = {};
 
@@ -27,7 +27,7 @@ batch8.unet = {
 batch8.diffusion = {
   cap: "Forward: an X-shaped image is progressively buried in Gaussian noise (t=0 clean, t=T pure noise). A learned network (a U-Net) is trained to undo one noise step, so running it backward from pure noise generates a new image.",
   draw: function(){
-    let out=[], X=function(r: number,c: number){ return r===c||r+c===3; }, i: number, x0=32, tw=40.5, gap=14;
+    const out=[], X=function(r: number,c: number){ return r===c||r+c===3; }; let i: number; const x0=32, tw=40.5, gap=14;
     for(i=0;i<5;i++){
       var t=i/4, x=x0+i*(tw+gap);
       out.push(GRID({ x, y: 20, rows: 4, cols: 4, cw: 9, ch: 9 },function(r,c){ const v=(1-t)*(X(r,c)?1:0)+t*rnd(r*4+c+i*16+1);
@@ -113,7 +113,7 @@ batch8.dqn = {
 batch8.metrics = {
   cap: "Confusion matrix of 200 cases (TP 40, FN 10, FP 20, TN 130) and the scores it yields: accuracy 170/200 = 0.85, precision 40/60 = 0.67, recall 40/50 = 0.80, F1 = 0.73. Accuracy looks good here partly because negatives dominate.",
   draw: function(){
-    let out=[], cells=[["TP 40","c"],["FN 10","b"],["FP 20","b"],["TN 130","c"]] as const, i;
+    const out=[], cells=[["TP 40","c"],["FN 10","b"],["FP 20","b"],["TN 130","c"]] as const;
     out.push(T(78,24,"pred +",{fs:10}),T(136,24,"pred −",{fs:10}));
     out.push(T(44,54,"actual +",{fs:10,a:"e"}),T(44,96,"actual −",{fs:10,a:"e"}));
     cells.forEach(function(c,k){ const x=50+(k%2)*58, y=30+Math.floor(k/2)*42; out.push(R({ x, y, w: 56, h: 40 },{f:c[1],op:k===0||k===3?0.75:0.55,rx:4}),T(x+28,y+25,c[0],{fs:12,b:1})); });

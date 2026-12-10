@@ -19,18 +19,17 @@ for (const token of tokens) {
 const originalise = (markup: string): string =>
   markup.replace(/class="([^"]*)"/g, (_match, names: string) => `class="${names.split(" ").map((name) => literals.get(name) ?? name).join(" ")}"`);
 
-const originals: Record<string, { render: string; caption: string }> = original;
 
 describe("concept visuals", () => {
   it("covers exactly the ids the original page drew", () => {
-    expect([...visualIds].sort()).toEqual(Object.keys(originals).sort());
+    expect([...visualIds].sort()).toEqual(Object.keys(original).sort());
   });
 
   it("maps every generated class name to a distinct original literal", () => {
     expect(new Set(literals.values()).size).toBe(literals.size);
   });
 
-  for (const [id, expected] of Object.entries(originals)) {
+  for (const [id, expected] of Object.entries(original)) {
     it(`draws ${id} as the original did`, () => {
       expect(originalise(renderVisual(id))).toBe(expected.render);
       expect(caption(id)).toBe(expected.caption);
