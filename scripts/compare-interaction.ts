@@ -115,6 +115,15 @@ const readState = (states: readonly string[]): PageState => {
   };
 };
 
+/** Ids of the toolbar controls this build adds to the original page. */
+const ADDED_CONTROL_IDS: readonly string[] = ["pin"];
+
+/** Removes the controls this build adds to the toolbar and lets the page lay itself out again. Runs in the page. */
+const removeAddedControls = (ids: readonly string[]): void => {
+  for (const id of ids) document.getElementById(id)?.remove();
+  window.dispatchEvent(new Event("resize"));
+};
+
 const record = async (page: Page): Promise<PageState> => page.evaluate(readState, STATES);
 
 /** The centre of a card, in page coordinates. */
@@ -222,6 +231,9 @@ async function run(browser: Readonly<Browser>, target: { readonly url: string; r
     });
     await page.goto(target.url);
     await page.waitForSelector("#nodes > [data-id]");
+    /* The added controls widen the toolbar, which moves where edge chips fit, so they are taken out to
+       compare everything else like for like. */
+    if (target.name === "built") await page.evaluate(removeAddedControls, ADDED_CONTROL_IDS);
     await page.waitForTimeout(LOAD_SETTLE_MS);
     const records = await runSteps(page, stepsFor(target.name), 1, async (position, label) => {
       await page.screenshot({ path: join(shotDir, `${target.name}-${scheme}-${String(position)}-${label.replaceAll(" ", "-")}.png`) });
