@@ -3,7 +3,11 @@ export interface Category {
   readonly colour: string;
 }
 
-export const categories = {
+export const categoryKeys = ["M", "D", "L", "N", "A", "T", "P", "S", "I", "X", "C", "G"] as const;
+
+export type CategoryKey = (typeof categoryKeys)[number];
+
+export const categories: Readonly<Record<CategoryKey, Category>> = {
   "M": {
     "name": "Math & information",
     "colour": "#7b8cff"
@@ -52,8 +56,4 @@ export const categories = {
     "name": "Generative models",
     "colour": "#b5845a"
   }
-} as const satisfies Record<string, Category>;
-
-export type CategoryKey = keyof typeof categories;
-
-export const categoryKeys = Object.keys(categories) as CategoryKey[];
+};
