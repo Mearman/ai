@@ -83,6 +83,12 @@ async function expectTheme(page: Page, theme: Theme): Promise<void> {
   await expect.poll(async () => themeColour(page)).toBe(chromePalette[theme].bg);
 }
 
+async function expectThemeColour(page: Page, label: string, expected: Theme): Promise<void> {
+  await choose(page, label);
+  await expect.poll(async () => themeColour(page)).toBe(chromePalette[expected].bg);
+  expect(await page.locator('meta[name="theme-color"]').count()).toBe(1);
+}
+
 async function zoomToDetail(page: Page, stepsLeft: number): Promise<void> {
   if ((await page.textContent("#lod")) === "Detail") return;
   if (stepsLeft === 0) throw new Error("the card never reached the detail level");
@@ -162,6 +168,20 @@ describe("theme control", () => {
     },
     TEST_TIMEOUT_MS,
   );
+
+  for (const system of ["light", "dark"] as const) {
+    it(
+      `keeps one theme colour that matches the effective theme in every mode on a ${system} system`,
+      async () => {
+        const page = await open(system);
+        await expectThemeColour(page, "Auto", system);
+        await expectThemeColour(page, "Light", "light");
+        await expectThemeColour(page, "Dark", "dark");
+        await page.context().close();
+      },
+      TEST_TIMEOUT_MS,
+    );
+  }
 
   it(
     "draws the maximised card in the chosen theme",
