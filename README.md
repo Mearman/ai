@@ -37,7 +37,7 @@ The stored layout is checked against the graph by a signature, and a mismatch th
 
 ## Conventions and checks
 
-- `test/golden.json` records node positions, routed edge paths and the computed style of every card element in both colour schemes, taken from the original single-file page (commit 2961972). The tests and `scripts/compare-golden.mjs` compare the build against it. A difference is a bug in the code, never a reason to edit the fixture.
+- `test/golden.json` records node positions, routed edge paths and the computed style of every card element in both colour schemes, taken from the original single-file page (commit 2961972). The tests and `scripts/compare-golden.ts` compare the build against it. A difference is a bug in the code, never a reason to edit the fixture.
 - The page makes no network requests of its own and has no analytics or third-party scripts.
 - `index.html` declares `darkreader-lock` and `color-scheme` meta tags so the Dark Reader extension leaves the page's own light and dark themes alone.
 - `dist/` is never committed. CI builds the site and deploys it to GitHub Pages on a push to `main`.
