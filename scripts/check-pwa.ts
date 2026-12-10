@@ -35,7 +35,7 @@ const WINDOWS = [
   { name: "desktop", viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false },
 ] as const;
 
-type AppWindow = Readonly<(typeof WINDOWS)[number]>;
+type AppWindow = (typeof WINDOWS)[number];
 
 const manifestSchema = z.object({
   id: z.string(),
@@ -116,11 +116,11 @@ async function checkMaskableIcon(page: Page, manifestUrl: string, manifest: z.in
  * display-mode specific styling, and the manifest's `display` is checked through the protocol above.
  */
 async function checkAppWindows(browser: Browser, url: string, directory: string): Promise<void> {
-  await Promise.all(WINDOWS.map(async (window: AppWindow) => checkAppWindow(browser, url, directory, window)));
+  await Promise.all(WINDOWS.map(async (window: Readonly<AppWindow>) => checkAppWindow(browser, url, directory, window)));
 }
 
 /** One window of {@link checkAppWindows}: renders the page at its size and saves a screenshot. */
-async function checkAppWindow(browser: Browser, url: string, directory: string, window: AppWindow): Promise<void> {
+async function checkAppWindow(browser: Browser, url: string, directory: string, window: Readonly<AppWindow>): Promise<void> {
   const context = await browser.newContext({ viewport: window.viewport, isMobile: window.isMobile, hasTouch: window.hasTouch });
   try {
     const page = await context.newPage();
