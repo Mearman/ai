@@ -24,20 +24,29 @@ try {
   const worker = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     const active = registration.active;
-    return { scope: registration.scope, state: active?.state ?? null, script: active?.scriptURL ?? null };
+    if (active === null) throw new Error("The service worker has no active worker");
+    if (active.state !== "activated") {
+      await new Promise((resolve) => {
+        active.addEventListener("statechange", () => {
+          if (active.state === "activated") resolve(undefined);
+        });
+      });
+    }
+    return { scope: registration.scope, state: active.state, script: active.scriptURL };
   });
   check(worker.state === "activated", `service worker is activated (${worker.state})`);
   check(worker.scope === new URL("./", url).href, `service worker scope is ${worker.scope}`);
+
+  // Workbox keeps its fetch handler in the module the worker loads, so read both files.
   const scriptText = await page.evaluate(async (script) => (await fetch(script)).text(), worker.script);
-  check(/addEventListener\(\s*["']fetch["']/.test(scriptText) || scriptText.includes("importScripts"), "service worker handles fetch (directly or through workbox)");
-  // Workbox registers its fetch handler in the imported module, so look there too.
-  const imported = [...scriptText.matchAll(/importScripts\(\s*["']([^"']+)["']/g)].map((match) => match[1]);
+  const loaded = [...scriptText.matchAll(/\["\.\/(workbox-[^"]+)"\]/g)].map((match) => new URL(`${match[1]}.js`, worker.script).href);
+  check(loaded.length > 0, "the worker loads the workbox module");
   let fetchHandler = /addEventListener\(\s*["']fetch["']/.test(scriptText);
-  for (const file of imported) {
-    const text = await page.evaluate(async (target) => (await fetch(target)).text(), new URL(file, worker.script).href);
+  for (const file of loaded) {
+    const text = await page.evaluate(async (target) => (await fetch(target)).text(), file);
     if (/addEventListener\(\s*["']fetch["']/.test(text)) fetchHandler = true;
   }
-  check(fetchHandler, "a fetch handler is registered by the service worker");
+  check(fetchHandler, "the service worker registers a fetch handler");
 
   const manifestHref = await page.evaluate(() => document.querySelector('link[rel="manifest"]')?.href ?? null);
   check(manifestHref !== null, `manifest is linked (${manifestHref})`);

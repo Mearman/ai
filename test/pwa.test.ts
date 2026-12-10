@@ -60,7 +60,7 @@ describe("progressive web app", () => {
 
   it("builds a service worker whose precache lists only files that exist", () => {
     const worker = readFileSync(join(outDir, "sw.js"), "utf8");
-    const precached = [...worker.matchAll(/url:"([^"]+)"/g)].map((match) => match[1] ?? "");
+    const precached = [...worker.matchAll(/url:\s*"([^"]+)"/g)].map((match) => match[1] ?? "");
     expect(precached).toContain("index.html");
     expect(precached).toContain("manifest.webmanifest");
     expect(precached.some((url) => url.startsWith("assets/") && url.endsWith(".js"))).toBe(true);
