@@ -3,8 +3,10 @@ import { buildGraph } from "../src/graph/graph.ts";
 import { storedLayout } from "../src/layout/stored.ts";
 import { searchLayout } from "../src/layout/search/search.ts";
 
-/** Time allowed for a full layout search. */
-const SEARCH_TIMEOUT_MS = 600_000;
+/* A search takes however long the machine needs for a fixed amount of work, so no wall-clock budget can be derived for
+   it: a limit that suits a quiet machine fails on a busy runner. The tests run without a Vitest timeout and the CI job's
+   own `timeout-minutes` bounds the run. */
+const NO_TEST_TIMEOUT = 0;
 
 /* A full search is minutes of work (the anneal alone is a fixed number of cost evaluations over every edge), so it
    runs only under `pnpm test:search`. */
@@ -20,11 +22,11 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
 
   it("reproduces the stored layout exactly from the options stored with it", () => {
     expect(searchLayout(graph, storedLayout.options)).toEqual(storedLayout);
-  }, SEARCH_TIMEOUT_MS);
+  }, NO_TEST_TIMEOUT);
 
   it("is deterministic", () => {
     expect(searchLayout(graph, options)).toEqual(result());
-  }, SEARCH_TIMEOUT_MS);
+  }, NO_TEST_TIMEOUT);
 
   it("describes the graph it was given", () => {
     const found = result();
@@ -69,4 +71,4 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
       }
     }
   });
-}, SEARCH_TIMEOUT_MS);
+}, NO_TEST_TIMEOUT);
