@@ -38,16 +38,31 @@ jobs:
       - run: pnpm compare:golden
       - name: Compare interaction with the original page
         run: |
-          git show 2961972:index.html > "$RUNNER_TEMP/original.html"
+          node scripts/original-page.ts "$RUNNER_TEMP/original.html"
           pnpm compare:interaction "$RUNNER_TEMP/original.html" "$RUNNER_TEMP/interaction"
       - run: pnpm check:pwa
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
+  test-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.23.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:search
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, test-search]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -61,7 +76,7 @@ jobs:
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, test-search]
     runs-on: ubuntu-latest
     permissions:
       contents: write
