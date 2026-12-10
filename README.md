@@ -18,6 +18,8 @@ Prerequisites: Node.js 22.12 or later and pnpm. Install with `pnpm install`, the
 | `pnpm typecheck` | Type-checks the project with `tsc` (strict). |
 | `pnpm test` | Runs the Vitest suite. |
 | `pnpm build` | Type-checks, then builds the site into `dist/`. |
+| `pnpm commitlint` | Checks commit messages against the Conventional Commits types in `release.config.ts`. |
+| `pnpm release` | Runs semantic-release, which tags the next version and creates a GitHub Release from the commits since the last tag. |
 | `pnpm golden:capture` | Records the rendered graph of a page into a JSON fixture (see below). |
 
 `pnpm test:search` runs the slow layout-search tests and `pnpm precompute-layout` recomputes the stored layout. Both are long-running and are not part of CI.
@@ -39,4 +41,4 @@ The stored layout is checked against the graph by a signature, and a mismatch th
 - The page makes no network requests of its own and has no analytics or third-party scripts.
 - `index.html` declares `darkreader-lock` and `color-scheme` meta tags so the Dark Reader extension leaves the page's own light and dark themes alone.
 - `dist/` is never committed. CI builds the site and deploys it to GitHub Pages on a push to `main`.
-- Commits use Conventional Commits.
+- Commits use Conventional Commits. `release.config.ts` is the single list of accepted types and the release level each one triggers, and `commitlint.config.ts` reads it. A release makes only a tag and a GitHub Release: no commit is pushed back to `main`, and there is no changelog file.
