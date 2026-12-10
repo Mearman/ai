@@ -12,10 +12,10 @@ batch3.dotattn = {
     sc.forEach(function(v,i){
       const y=32+i*34;
       o.push(A({ x1: 38, y1: 70, x2: 60, y2: y+12 },{s:"mut",sw:1.5,hs:5}));
-      o.push(R({ x: 60, y, w: 22, h: 24 },{f:"a",rx:3}), T(71,y+16,"k"+(i+1),{fs:9,f:"bg"}));
+      o.push(R({ x: 60, y, w: 22, h: 24 },{f:"a",rx:3}), T(71,y+16,"k"+String(i+1),{fs:9,f:"bg"}));
       o.push(R({ x: 92, y: y+4, w: Math.max(3,v*18+3), h: 16 },{f:"mut",rx:3}), T(96+v*18+4,y+16,v.toFixed(1),{a:"s",fs:9}));
-      o.push(R({ x: 150, y: y+4, w: nth(w, i)*90, h: 16 },{f:"c",rx:3}), T(154+nth(w, i)*90,y+16,Math.round(nth(w, i)*100)+"%",{a:"s",fs:9}));
-      o.push(R({ x: 236, y, w: 22, h: 24 },{f:"b",rx:3,op:0.35+0.65*nth(w, i)}), T(247,y+16,"v"+(i+1),{fs:9}));
+      o.push(R({ x: 150, y: y+4, w: nth(w, i)*90, h: 16 },{f:"c",rx:3}), T(154+nth(w, i)*90,y+16,String(Math.round(nth(w, i)*100))+"%",{a:"s",fs:9}));
+      o.push(R({ x: 236, y, w: 22, h: 24 },{f:"b",rx:3,op:0.35+0.65*nth(w, i)}), T(247,y+16,"v"+String(i+1),{fs:9}));
       o.push(A({ x1: 260, y1: y+12, x2: 282, y2: 70 },{s:"mut",sw:1.5,hs:5,op:0.4+0.6*nth(w, i)}));
     });
     o.push(R({ x: 282, y: 52, w: 26, h: 36 },{f:"b",rx:4}), T(295,46,"out",{fs:10,b:1}));
@@ -31,9 +31,9 @@ batch3.selfattn = {
     const o=[], xs=[40,100,160,220,280], y=110; let i, j;
     for(i=0;i<5;i++) for(j=i+1;j<5;j++){
       const hi=(i===2||j===2), mx=(nth(xs, i)+nth(xs, j))/2, h=14+(nth(xs, j)-nth(xs, i))*0.3;
-      o.push(D("M"+xs[i]+","+(y-12)+" Q"+mx+","+(y-12-h*1.6)+" "+xs[j]+","+(y-12),{s:hi?"d":"mut",sw:hi?2.5:1.5,op:hi?1:0.55}));
+      o.push(D("M"+String(nth(xs, i))+","+String(y-12)+" Q"+String(mx)+","+String(y-12-h*1.6)+" "+String(nth(xs, j))+","+String(y-12),{s:hi?"d":"mut",sw:hi?2.5:1.5,op:hi?1:0.55}));
     }
-    xs.forEach(function(x,k){ o.push(R({ x: x-18, y: y-12, w: 36, h: 24 },{f:k===2?"d":"card",s:"ink",sw:1.5,rx:5})); o.push(T(x,y+4,"t"+(k+1),{fs:11})); });
+    xs.forEach(function(x,k){ o.push(R({ x: x-18, y: y-12, w: 36, h: 24 },{f:k===2?"d":"card",s:"ink",sw:1.5,rx:5})); o.push(T(x,y+4,"t"+String(k+1),{fs:11})); });
     o.push(T(160,28,"all pairs, one parallel step",{fs:11,b:1}));
     o.push(T(160,152,"Q, K, V all come from the same sequence",{fs:10}));
 
@@ -65,7 +65,7 @@ batch3.mha = {
       o.push(A({ x1: 36, y1: 72, x2: 86, y2: y+16 },{s:"mut",sw:1.5,hs:5}));
       o.push(R({ x: 80, y: y-2, w: 76, h: 36 },{f:"card",s:f,sw:2,rx:5}));
       o.push(GRID({ x: 94, y: y+2, rows: 4, cols: 4, cw: 6, ch: 6 },function(r,c){return nth(pats, h)(r,c)?{f:f}:{f:"mut",op:0.25};},{gap:1.2,rx:1}));
-      o.push(T(142,y+19,"h"+(h+1),{fs:10,b:1}));
+      o.push(T(142,y+19,"h"+String(h+1),{fs:10,b:1}));
       o.push(A({ x1: 158, y1: y+16, x2: 200, y2: 72 },{s:"mut",sw:1.5,hs:5}));
     });
     o.push(R({ x: 200, y: 50, w: 22, h: 44 },{f:"card",s:"ink",rx:3}), R({ x: 200, y: 50, w: 22, h: 15 },{f:"a",op:0.8}), R({ x: 200, y: 65, w: 22, h: 15 },{f:"b",op:0.8}), R({ x: 200, y: 80, w: 22, h: 14 },{f:"c",op:0.8}));
@@ -105,7 +105,7 @@ batch3.rope = {
       o.push(C(x,cy,r,{s:"mut",sw:1.5,op:0.6}), L({ x1: x-r-4, y1: cy, x2: x+r+4, y2: cy },{s:"mut",sw:1,op:0.4}), L({ x1: x, y1: cy-r-4, x2: x, y2: cy+r+4 },{s:"mut",sw:1,op:0.4}));
       o.push(A({ x1: x, y1: cy, x2: x+r*Math.cos(a1), y2: cy+r*Math.sin(a1) },{s:"d",sw:3,hs:8}));
       o.push(A({ x1: x, y1: cy, x2: x+r*Math.cos(a2), y2: cy+r*Math.sin(a2) },{s:"a",sw:3,hs:8}));
-      const rr=24; o.push(D("M"+(x+rr*Math.cos(a2))+","+(cy+rr*Math.sin(a2))+" A"+rr+","+rr+" 0 0 1 "+(x+rr*Math.cos(a1))+","+(cy+rr*Math.sin(a1)),{s:"c",sw:3}));
+      const rr=24; o.push(D("M"+String(x+rr*Math.cos(a2))+","+String(cy+rr*Math.sin(a2))+" A"+String(rr)+","+String(rr)+" 0 0 1 "+String(x+rr*Math.cos(a1))+","+String(cy+rr*Math.sin(a1)),{s:"c",sw:3}));
       o.push(T(x,cy+r+18,p[2],{fs:10}));
     });
     o.push(T(82+20,40,"q",{f:"d",fs:12,b:1}), T(82-22,36,"k",{f:"a",fs:12,b:1}), T(160,20,"angle = 60° both times",{fs:10,f:"c",b:1}));
@@ -297,7 +297,7 @@ batch3.gqa = {
       for(i=0;i<4;i++){ const qx=x0+i*22; o.push(L({ x1: qx, y1: 50, x2: nth(kvx, nth(c[2], i)), y2: 98 },{s:"mut",sw:1.5})); }
       for(i=0;i<4;i++) o.push(C(x0+i*22,44,8,{f:"a",s:"ink",sw:1.5}));
       for(i=0;i<c[0];i++) o.push(R({ x: nth(kvx, i)-8, y: 98, w: 16, h: 16 },{f:"b",s:"ink",sw:1.5,rx:3}));
-      o.push(T(x0+33,32,c[1],{fs:11,b:1}), T(x0+33,132,c[0]+" KV",{fs:10}));
+      o.push(T(x0+33,32,c[1],{fs:11,b:1}), T(x0+33,132,String(c[0])+" KV",{fs:10}));
     });
     o.push(T(160,152,"cache size: 4 : 2 : 1",{fs:10}));
 
@@ -361,10 +361,10 @@ batch3.ssm = {
   draw: function(){
     const o=[], xs=[30,100,170,240]; let i; const g=[0.9,0.3,0.8,0.5];
     for(i=0;i<4;i++){
-      o.push(R({ x: nth(xs, i), y: 62, w: 44, h: 30 },{f:"a",rx:7,op:0.5+0.1*i}), T(nth(xs, i)+22,82,"h"+(i+1),{fs:11,b:1,f:"ink"}));
+      o.push(R({ x: nth(xs, i), y: 62, w: 44, h: 30 },{f:"a",rx:7,op:0.5+0.1*i}), T(nth(xs, i)+22,82,"h"+String(i+1),{fs:11,b:1,f:"ink"}));
       if(i<3) o.push(A({ x1: nth(xs, i)+44, y1: 77, x2: nth(xs, i+1), y2: 77 },{s:"ink",sw:1+nth(g, i)*3,hs:6}));
-      o.push(A({ x1: nth(xs, i)+22, y1: 128, x2: nth(xs, i)+22, y2: 96 },{s:"b",sw:2.5,hs:6}), R({ x: nth(xs, i)+7, y: 128, w: 30, h: 16 },{f:"card",s:"ink",sw:1.5,rx:4}), T(nth(xs, i)+22,140,"x"+(i+1),{fs:10}));
-      o.push(A({ x1: nth(xs, i)+22, y1: 60, x2: nth(xs, i)+22, y2: 32 },{s:"c",sw:2.5,hs:6}), T(nth(xs, i)+22,26,"y"+(i+1),{fs:10,b:1}));
+      o.push(A({ x1: nth(xs, i)+22, y1: 128, x2: nth(xs, i)+22, y2: 96 },{s:"b",sw:2.5,hs:6}), R({ x: nth(xs, i)+7, y: 128, w: 30, h: 16 },{f:"card",s:"ink",sw:1.5,rx:4}), T(nth(xs, i)+22,140,"x"+String(i+1),{fs:10}));
+      o.push(A({ x1: nth(xs, i)+22, y1: 60, x2: nth(xs, i)+22, y2: 32 },{s:"c",sw:2.5,hs:6}), T(nth(xs, i)+22,26,"y"+String(i+1),{fs:10,b:1}));
       if(i<3) o.push(C(nth(xs, i)+58,77-12,4+nth(g, i)*4,{f:"d"}));
     }
     o.push(T(160,160,"thicker arrow = keep more memory (input-dependent)",{fs:10}));
@@ -383,7 +383,7 @@ batch3.moe = {
     for(i=0;i<4;i++){
       const y=14+i*32, on=sel.includes(i);
       o.push(A({ x1: 110, y1: 78, x2: 150, y2: y+12 },{s:on?"c":"mut",sw:on?3:1.5,hs:6,op:on?1:0.5,dash:on?null:"3 3"}));
-      o.push(R({ x: 152, y, w: 56, h: 24 },{f:on?"c":"card",s:on?"ink":"mut",sw:1.5,rx:5,op:on?1:0.7}), T(180,y+16,"E"+(i+1),{fs:11,b:1,f:on?"bg":"mut"}));
+      o.push(R({ x: 152, y, w: 56, h: 24 },{f:on?"c":"card",s:on?"ink":"mut",sw:1.5,rx:5,op:on?1:0.7}), T(180,y+16,"E"+String(i+1),{fs:11,b:1,f:on?"bg":"mut"}));
       if(on) o.push(A({ x1: 210, y1: y+12, x2: 244, y2: 78 },{s:"c",sw:3,hs:6}), T(232,y+(i===0?4:26),(i===0?"0.6":"0.4"),{fs:10,b:1,f:"c"}));
     }
     o.push(R({ x: 246, y: 64, w: 30, h: 28 },{f:"card",s:"ink",sw:1.5,rx:5}), T(261,82,"Σ",{fs:14,b:1}));
@@ -453,7 +453,7 @@ batch3.pretrain = {
       o.push(R({ x: x+9, y: 72-nth(p, i)*18, w: 10, h: nth(p, i)*18 },{f:"c",rx:1}), R({ x: x+22, y: 72-(1-nth(p, i))*8, w: 10, h: (1-nth(p, i))*8 },{f:"mut"}), R({ x: x+35, y: 72-(1-nth(p, i))*5, w: 10, h: (1-nth(p, i))*5 },{f:"mut"}));
       o.push(A({ x1: x+28, y1: 84, x2: x+28, y2: 98 },{s:"mut",sw:1.5,hs:5}));
       o.push(R({ x, y: 100, w: 56, h: 20 },{f:"c",rx:4,op:0.25,s:"c"}), T(x+28,114,nth(nx, i),{fs:10,b:1}));
-      o.push(T(x+28,134,"p="+p[i],{fs:9}));
+      o.push(T(x+28,134,"p="+String(nth(p, i)),{fs:9}));
     }
     o.push(T(160,152,"loss = −log p(true next token), averaged",{fs:10}));
 
@@ -499,7 +499,7 @@ batch3.mixedprec = {
   cap: "Fewer bits per number (top) means less memory and faster math. Training keeps an fp32 master copy of the weights, computes forward/backward in bf16, then applies the update to the fp32 copy.",
   draw: function(){
     const o=[];
-    ([[32,"fp32","mut"],[16,"bf16","a"],[8,"fp8","c"]] as const).forEach(function(b,k){ o.push(R({ x: 40, y: 18+k*18, w: b[0]*3.2, h: 12 },{f:b[2],rx:3}), T(36,28+k*18,b[1],{a:"e",fs:10}), T(46+b[0]*3.2,28+k*18,b[0]+" bit",{a:"s",fs:9})); });
+    ([[32,"fp32","mut"],[16,"bf16","a"],[8,"fp8","c"]] as const).forEach(function(b,k){ o.push(R({ x: 40, y: 18+k*18, w: b[0]*3.2, h: 12 },{f:b[2],rx:3}), T(36,28+k*18,b[1],{a:"e",fs:10}), T(46+b[0]*3.2,28+k*18,String(b[0])+" bit",{a:"s",fs:9})); });
     o.push(R({ x: 24, y: 86, w: 76, h: 34 },{f:"mut",op:0.5,rx:6,s:"ink"}), T(62,107,"fp32 master",{fs:10,b:1}));
     o.push(R({ x: 124, y: 86, w: 70, h: 34 },{f:"a",rx:6}), T(159,107,"bf16 copy",{fs:10,b:1,f:"bg"}));
     o.push(R({ x: 228, y: 86, w: 70, h: 34 },{f:"b",rx:6}), T(263,107,"fwd + bwd",{fs:10,b:1}));
@@ -517,9 +517,9 @@ batch3.gradaccum = {
     const o=[]; let i; const hs=[10,16,8,14];
     for(i=0;i<4;i++){
       const x=14+i*52;
-      o.push(R({ x, y: 16, w: 40, h: 22 },{f:"card",s:"ink",sw:1.5,rx:4}), T(x+20,31,"mb"+(i+1),{fs:10}));
+      o.push(R({ x, y: 16, w: 40, h: 22 },{f:"card",s:"ink",sw:1.5,rx:4}), T(x+20,31,"mb"+String(i+1),{fs:10}));
       o.push(A({ x1: x+20, y1: 40, x2: x+20, y2: 52 },{s:"mut",sw:1.5,hs:5}));
-      o.push(R({ x: x+14, y: 56, w: 12, h: nth(hs, i)+8 },{f:"a",rx:2}), T(x+20,100,"g"+(i+1),{fs:9}));
+      o.push(R({ x: x+14, y: 56, w: 12, h: nth(hs, i)+8 },{f:"a",rx:2}), T(x+20,100,"g"+String(i+1),{fs:9}));
       o.push(A({ x1: x+20, y1: 102, x2: 170, y2: 112 },{s:"mut",sw:1.5,hs:5,op:0.7}));
     }
     o.push(R({ x: 130, y: 112, w: 80, h: 24 },{f:"b",rx:6}), T(170,128,"Σ g buffer",{fs:11,b:1}));
@@ -532,7 +532,7 @@ batch3.gradaccum = {
 batch3.icl = {
   cap: "The prompt holds two worked examples; the frozen model (padlock, no weight updates) sees the pattern English to French and completes the third. The learning happens inside the forward pass.",
   draw: function(){
-    const o=[], rows=[["dog","chien"],["cheese","fromage"],["cat","?"]];
+    const o=[], rows=[["dog","chien"],["cheese","fromage"],["cat","?"]] as const;
     o.push(R({ x: 14, y: 20, w: 118, h: 92 },{f:"card",s:"ink",sw:2,rx:6}), T(73,16,"prompt",{fs:10,b:1}));
     rows.forEach(function(r,i){ const y=34+i*26; o.push(R({ x: 24, y, w: 98, h: 20 },{f:i<2?"a":"b",rx:4,op:0.25}), T(30,y+14,r[0]+" → "+r[1],{a:"s",fs:11})); });
     o.push(A({ x1: 134, y1: 66, x2: 164, y2: 66 },{s:"ink",sw:2.5,hs:8}));
@@ -551,7 +551,7 @@ batch3.transfer = {
     const o=[];
     o.push(AXES({ x: 30, y: 16, w: 170, h: 110 }));
     o.push(CURVE({ x: 30, y: 20, w: 170, h: 106 },function(t){return 0.12+0.8*Math.exp(-2.2*t);},{s:"mut",sw:3,n:40}));
-    o.push(CURVE({ x: 30, y: 20, w: 170, h: 106 },function(t){return 0.12+0.35*Math.exp(-5*t)-0.0;},{s:"c",sw:3,n:40}));
+    o.push(CURVE({ x: 30, y: 20, w: 170, h: 106 },function(t){return 0.12+0.35*Math.exp(-5*t);},{s:"c",sw:3,n:40}));
     o.push(T(120,48,"from scratch",{fs:10,a:"s"}), T(110,98,"pretrained init",{fs:10,a:"s",f:"c",b:1}));
     o.push(T(115,140,"training steps →",{fs:10}), T(34,14,"loss",{fs:10,a:"s"}));
     o.push(R({ x: 222, y: 24, w: 84, h: 30 },{f:"e",rx:6,op:0.8}), T(264,43,"pretrained",{fs:11,b:1,f:"bg"}));

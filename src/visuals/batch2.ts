@@ -184,7 +184,7 @@ batch2.rnn = {
     const out=[], xs=[50,128,206,284], toks=["the","cat","sat","on"], y=76;
     out.push(D("M284,58 Q167,6 50,58",{s:"d",sw:2.2,dash:"5 3"}),A({ x1: 54, y1: 56, x2: 48, y2: 60 },{s:"d",sw:2,hs:7}));
     xs.forEach(function(x,i){
-      out.push(C(x,y,16,{f:"e",op:0.25+0.2*i,s:"e",sw:2.5}),T(x,y+4,"h"+(i+1),{fs:11,b:1}));
+      out.push(C(x,y,16,{f:"e",op:0.25+0.2*i,s:"e",sw:2.5}),T(x,y+4,"h"+String(i+1),{fs:11,b:1}));
       out.push(A({ x1: x, y1: 108, x2: x, y2: y+17 },{sw:2,hs:6}),R({ x: x-20, y: 108, w: 40, h: 20 },{f:"card",s:"ink",sw:1.8,rx:4}),T(x,122,nth(toks, i),{fs:10}));
       if(i<3) out.push(A({ x1: x+17, y1: y, x2: nth(xs, i+1)-17, y2: y },{s:"e",sw:3,hs:8}));
     });

@@ -171,7 +171,7 @@ batch1.autoreg = {
       const y=18+i*29;
       for(let j=0;j<=i;j++) out.push(R({ x: 12+j*(w+g), y, w, h: 20 },{f:"a",op:0.3,s:"a",sw:1.5,rx:4}), T(12+j*(w+g)+w/2,y+14,nth(toks, j),{fs:10}));
       out.push(R({ x: 12+(i+1)*(w+g), y, w, h: 20 },{f:"c",op:0.45,s:"c",sw:2,rx:4,dash:"4 2"}), T(12+(i+1)*(w+g)+w/2,y+14,nth(toks, i+1),{fs:10,b:1}));
-      out.push(T(206,y+14,"P("+toks[i+1]+" | "+toks.slice(0,i+1).join(" ")+")",{a:"s",fs:9}));
+      out.push(T(206,y+14,"P("+nth(toks, i+1)+" | "+toks.slice(0,i+1).join(" ")+")",{a:"s",fs:9}));
     }
     out.push(T(160,146,"P(sentence) = product of the P(…) above",{fs:10,f:"mut"}));
 
@@ -202,7 +202,7 @@ batch1.bpe = {
     function bx(i: number){return x0+i*(w+g);}
     ["l","o","w","e","r"].forEach(function(s,i){ out.push(R({ x: bx(i), y: 22, w, h: 24 },{f:i<2?"b":"card",op:i<2?0.5:1,s:"ink",sw:1.5,rx:4}), T(bx(i)+w/2,39,s,{fs:12})); });
     out.push(R({ x: bx(0), y: 60, w: 2*w+g, h: 24 },{f:"c",op:0.5,s:"ink",sw:1.5,rx:4}), T(bx(0)+w+g/2,77,"lo",{fs:12}));
-    ["w","e","r"].forEach(function(s,i){ out.push(R({ x: bx(i+2), y: 60, w, h: 24 },{f:i==0?"b":"card",op:i==0?0.5:1,s:"ink",sw:1.5,rx:4}), T(bx(i+2)+w/2,77,s,{fs:12})); });
+    ["w","e","r"].forEach(function(s,i){ out.push(R({ x: bx(i+2), y: 60, w, h: 24 },{f:i===0?"b":"card",op:i===0?0.5:1,s:"ink",sw:1.5,rx:4}), T(bx(i+2)+w/2,77,s,{fs:12})); });
     out.push(R({ x: bx(0), y: 98, w: 3*w+2*g, h: 24 },{f:"c",op:0.5,s:"ink",sw:1.5,rx:4}), T(bx(0)+(3*w+2*g)/2,115,"low",{fs:12}));
     ["e","r"].forEach(function(s,i){ out.push(R({ x: bx(i+3), y: 98, w, h: 24 },{f:"card",s:"ink",sw:1.5,rx:4}), T(bx(i+3)+w/2,115,s,{fs:12})); });
     out.push(A({ x1: 100, y1: 48, x2: 100, y2: 58 },{s:"mut",sw:2,hs:6}), A({ x1: 100, y1: 86, x2: 100, y2: 96 },{s:"mut",sw:2,hs:6}));
@@ -221,7 +221,7 @@ batch1.embed = {
     const out=[], row=3;
     out.push(R({ x: 6, y: 64, w: 40, h: 24 },{f:"card",s:"ink",sw:1.5,rx:4}), T(26,80,"cat",{fs:11}), T(26,58,"id 3",{fs:9,f:"mut"}));
     out.push(A({ x1: 47, y1: 76, x2: 66, y2: 76 },{s:"ink",sw:2,hs:6}));
-    out.push(GRID({ x: 70, y: 28, rows: 6, cols: 3, cw: 16, ch: 14 },function(r,c){ return {f:r==row?"b":"a",op:r==row?0.8:0.15+0.5*rnd(r*3+c+1)}; },{gap:1.5}));
+    out.push(GRID({ x: 70, y: 28, rows: 6, cols: 3, cw: 16, ch: 14 },function(r,c){ return {f:r===row?"b":"a",op:r===row?0.8:0.15+0.5*rnd(r*3+c+1)}; },{gap:1.5}));
     out.push(R({ x: 67.5, y: 27.5+row*15.5-1.5, w: 56, h: 17 },{s:"ink",sw:2,rx:3}));
     out.push(T(98,20,"table",{fs:10}));
     out.push(A({ x1: 128, y1: 81, x2: 168, y2: 81 },{s:"ink",sw:2,hs:6}));
@@ -240,9 +240,9 @@ batch1.w2v = {
   draw: function(){
     const out=[], t=["the","quick","brown","fox","jumps","over"], w=42, g=3, x0=26, y=108, c=3;
     function cxs(i: number){return x0+i*(w+g)+w/2;}
-    t.forEach(function(s,i){ const ctx=i!=c&&Math.abs(i-c)<=2; out.push(R({ x: x0+i*(w+g), y, w, h: 22 },{f:i==c?"b":(ctx?"c":"card"),op:i==c?0.8:(ctx?0.5:1),s:ctx||i==c?"ink":"mut",sw:1.5,rx:4}), T(cxs(i),y+15,s,{fs:10})); });
+    t.forEach(function(s,i){ const ctx=i!==c&&Math.abs(i-c)<=2; out.push(R({ x: x0+i*(w+g), y, w, h: 22 },{f:i===c?"b":(ctx?"c":"card"),op:i===c?0.8:(ctx?0.5:1),s:ctx||i===c?"ink":"mut",sw:1.5,rx:4}), T(cxs(i),y+15,s,{fs:10})); });
     [1,2,4,5].forEach(function(i){ const dx=Math.abs(cxs(i)-cxs(c)), mx=(cxs(i)+cxs(c))/2;
-      out.push(D("M"+cxs(c)+","+(y-2)+" Q"+mx+","+(y-2-dx*1.05)+" "+cxs(i)+","+(y-2),{s:"c",sw:2.5}));
+      out.push(D("M"+String(cxs(c))+","+String(y-2)+" Q"+String(mx)+","+String(y-2-dx*1.05)+" "+String(cxs(i))+","+String(y-2),{s:"c",sw:2.5}));
       out.push(head([cxs(i),y-2],[cxs(i)-mx,dx*1.05],"c")); });
     out.push(T(160,30,"centre word predicts its neighbours",{fs:10,b:1}));
     out.push(T(160,150,"window = ±2 words",{fs:10,f:"mut"}));
@@ -258,7 +258,7 @@ batch1.corpus = {
     for(let i=0;i<14;i++) out.push(R({ x: 20+i*20.6, y: 22, w: 14, h: 18 },{f:"card",s:"mut",sw:1.2,rx:2,op:1-i*0.04}), L({ x1: 23+i*20.6, y1: 28, x2: 31+i*20.6, y2: 28 },{s:"mut",sw:1.5}), L({ x1: 23+i*20.6, y1: 34, x2: 31+i*20.6, y2: 34 },{s:"mut",sw:1.5}));
     out.push(T(160,58,"≈ 10¹³ tokens of text",{fs:11,b:1}));
     segs.forEach(function(s){ const w=2.8*s[1]; out.push(R({ x, y: 68, w, h: 32 },{f:s[2],s:"bg",sw:1.5})); x+=w; });
-    segs.forEach(function(s,i){ const px=20+(i%3)*100, py=i<3?118:134; out.push(DET([R({ x: px, y: py-9, w: 10, h: 10 },{f:s[2]}), T(px+14,py,s[0]+" "+s[1]+"%",{a:"s",fs:10})])); });
+    segs.forEach(function(s,i){ const px=20+(i%3)*100, py=i<3?118:134; out.push(DET([R({ x: px, y: py-9, w: 10, h: 10 },{f:s[2]}), T(px+14,py,s[0]+" "+String(s[1])+"%",{a:"s",fs:10})])); });
 
     return out;
   }
@@ -269,7 +269,7 @@ batch1.curation = {
   draw: function(){
     const out=[], dup: Record<number,number>={2:1,7:1,11:1,17:1}, low: Record<number,number>={0:1,5:1,9:1,13:1,15:1,19:1}, xs=[12,86,160];
     xs.forEach(function(x0,s){
-      out.push(GRID({ x: x0, y: 40, rows: 4, cols: 5, cw: 9, ch: 9 },function(r,c){ const i=r*5+c, isd=dup[i], isl=low[i];
+      out.push(GRID({ x: x0, y: 40, rows: 4, cols: 5, cw: 9, ch: 9 },function(r,c){ const i=r*5+c, isd=dup[i]!==undefined, isl=low[i]!==undefined;
         if(s>=1&&isd) return {f:"none",s:"mut",sw:1,op:0.7};
         if(s>=2&&isl) return {f:"none",s:"mut",sw:1,op:0.7};
 
@@ -363,9 +363,9 @@ batch1.gd = {
     out.push(AXES({ x: ax, y: ay, w, h }));
     out.push(CURVE({ x: ax, y: ay, w, h },f,{s:"mut",sw:3}));
     let t=0.95; const pts: Point[]=[];
-    for(var i=0;i<6;i++){ pts.push([ax+t*w, ay+h-f(t)*h]); t=t-0.05*3.6*(2*t-1); }
-    for(i=0;i<pts.length-1;i++) out.push(A({ x1: nth(pts, i)[0]-1, y1: nth(pts, i)[1]-6, x2: nth(pts, i+1)[0]+2, y2: nth(pts, i+1)[1]-6 },{s:"d",sw:2,hs:6}));
-    pts.forEach(function(p,i){ out.push(C(p[0],p[1],i?4:5,{f:i?"b":"d",s:"ink",sw:1.2})); });
+    for(let i=0;i<6;i++){ pts.push([ax+t*w, ay+h-f(t)*h]); t=t-0.05*3.6*(2*t-1); }
+    for(let i=0;i<pts.length-1;i++) out.push(A({ x1: nth(pts, i)[0]-1, y1: nth(pts, i)[1]-6, x2: nth(pts, i+1)[0]+2, y2: nth(pts, i+1)[1]-6 },{s:"d",sw:2,hs:6}));
+    pts.forEach(function(p,k){ out.push(C(p[0],p[1],k!==0?4:5,{f:k!==0?"b":"d",s:"ink",sw:1.2})); });
     out.push(T(nth(pts, 0)[0],nth(pts, 0)[1]-18,"start",{fs:10,b:1}), T(ax+0.5*w,ay+h+14,"minimum",{fs:10,f:"c",b:1}));
     out.push(T(160,34,"slope shrinks → steps shrink",{fs:10,f:"mut"}), T(160,154,"w ← w − η · slope",{fs:11}));
 
@@ -380,7 +380,7 @@ batch1.sgd = {
     [3,9,14,20,27,33].forEach(function(i){picked[i]=1;});
     out.push(GRID({ x: 14, y: 32, rows: 6, cols: 6, cw: 9, ch: 9 },function(r,c){ const i=r*6+c;
 
- return picked[i]?{f:"a"}:{f:"mut",op:0.4}; },{gap:3,rx:2}));
+ return picked[i]!==undefined?{f:"a"}:{f:"mut",op:0.4}; },{gap:3,rx:2}));
     out.push(T(48,26,"dataset",{fs:10,b:1}), T(48,112,"6 random rows",{fs:9,f:"a"}), T(48,124,"= minibatch",{fs:9,f:"a"}));
     out.push(A({ x1: 86, y1: 70, x2: 116, y2: 70 },{s:"ink",sw:2.5,hs:7}));
     const ax=124, ay=22, w=178, h=100, fn=function(t: number){return 0.15+0.8*Math.pow(1-t,2);}, pts: Point[]=[];
@@ -421,8 +421,8 @@ batch1.generalize = {
   draw: function(){
     const out=[], ax=30, ay=20, w=260, h=105;
     const tr=function(t: number){return .05+.8*Math.exp(-4.5*t);}, va=function(t: number){return .15+.7*Math.exp(-4*t)+.9*Math.pow(Math.max(0,t-.4),1.5);};
-    let best=0,bv=9; for(var i=0;i<=100;i++){ if(va(i/100)<bv){bv=va(i/100);best=i/100;} }
-    const up: Point[]=[],dn: Point[]=[]; for(i=Math.round(best*40);i<=40;i++){ const t=i/40; up.push([ax+t*w,ay+h-va(t)*h]); dn.unshift([ax+t*w,ay+h-tr(t)*h]); }
+    let best=0,bv=9; for(let i=0;i<=100;i++){ if(va(i/100)<bv){bv=va(i/100);best=i/100;} }
+    const up: Point[]=[],dn: Point[]=[]; for(let i=Math.round(best*40);i<=40;i++){ const t=i/40; up.push([ax+t*w,ay+h-va(t)*h]); dn.unshift([ax+t*w,ay+h-tr(t)*h]); }
     out.push(P(up.concat(dn),{closed:true,f:"d",op:0.25}));
     out.push(AXES({ x: ax, y: ay, w, h }));
     out.push(CURVE({ x: ax, y: ay, w, h },tr,{s:"a",sw:3}), CURVE({ x: ax, y: ay, w, h },va,{s:"b",sw:3}));

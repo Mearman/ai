@@ -9,7 +9,7 @@ batch5.sampling = {
     const p=[0.40,0.25,0.15,0.10,0.06,0.04], o=[], x0=30, bw=34, h=80, y0=118;
     p.forEach(function(v,i){
       o.push(R({ x: x0+i*(bw+6), y: y0-v*h/0.4, w: bw, h: v*h/0.4 },{f:i<3?"c":"mut",rx:3}));
-      o.push(T(x0+i*(bw+6)+bw/2,y0+13,(v*100)+"%",{fs:10}));
+      o.push(T(x0+i*(bw+6)+bw/2,y0+13,String(v*100)+"%",{fs:10}));
     });
     o.push(L({ x1: 24, y1: y0, x2: 300, y2: y0 },{s:"mut",sw:1.5}));
     o.push(P([[28,32],[28,26],[x0+3*(bw+6)-8,26],[x0+3*(bw+6)-8,32]],{s:"c",sw:2}));
@@ -113,7 +113,7 @@ batch5.paged = {
   draw: function(){
     const o=[];
     o.push(T(44,20,"logical",{fs:10,f:"mut"}));
-    [0,1,2].forEach(function(i){ o.push(R({ x: 22, y: 28+i*26, w: 44, h: 20 },{f:"a",rx:3}), T(44,42+i*26,"blk "+i,{fs:9})); });
+    [0,1,2].forEach(function(i){ o.push(R({ x: 22, y: 28+i*26, w: 44, h: 20 },{f:"a",rx:3}), T(44,42+i*26,"blk "+String(i),{fs:9})); });
     [0,1].forEach(function(i){ o.push(R({ x: 22, y: 28+(i+3)*26, w: 44, h: 20 },{f:"b",rx:3,op:0.0})); });
     o.push(T(130,20,"table",{fs:10,f:"mut"}));
     const map=[4,2,0];
@@ -205,8 +205,8 @@ batch5.structured = {
     const y0=118;
     toks.forEach(function(t,i){
       const x=30+i*54, h=nth(p, i)*200;
-      o.push(R({ x, y: y0-h, w: 40, h },{f:ok[i]?"c":"mut",rx:3,op:ok[i]?1:0.5}));
-      if(!ok[i]) o.push(L({ x1: x-2, y1: y0-h-2, x2: x+42, y2: y0+2 },{s:"d",sw:2.5}), L({ x1: x+42, y1: y0-h-2, x2: x-2, y2: y0+2 },{s:"d",sw:2.5}));
+      o.push(R({ x, y: y0-h, w: 40, h },{f:nth(ok, i)!==0?"c":"mut",rx:3,op:nth(ok, i)!==0?1:0.5}));
+      if(nth(ok, i)===0) o.push(L({ x1: x-2, y1: y0-h-2, x2: x+42, y2: y0+2 },{s:"d",sw:2.5}), L({ x1: x+42, y1: y0-h-2, x2: x-2, y2: y0+2 },{s:"d",sw:2.5}));
       o.push(T(x+20,y0+14,t,{fs:11}));
     });
     o.push(L({ x1: 24, y1: y0, x2: 300, y2: y0 },{s:"mut",sw:1.5}));
@@ -261,7 +261,7 @@ batch5.cot = {
     const st=["17×20=340","17×4=68","340+68"], xs=[80,150,220];
     o.push(A({ x1: 70, y1: 78, x2: 78, y2: 78 },{s:"c",sw:2,hs:5}));
     st.forEach(function(s,i){
-      o.push(R({ x: nth(xs, i)-0+0, y: 66, w: 62, h: 24 },{f:"c",rx:5,op:0.75}), T(nth(xs, i)+31,82,s,{fs:10}));
+      o.push(R({ x: nth(xs, i), y: 66, w: 62, h: 24 },{f:"c",rx:5,op:0.75}), T(nth(xs, i)+31,82,s,{fs:10}));
       if(i<2) o.push(A({ x1: nth(xs, i)+62, y1: 78, x2: nth(xs, i+1), y2: 78 },{s:"ink",sw:2,hs:5}));
     });
     
@@ -280,7 +280,7 @@ batch5.selfcons = {
     ans.forEach(function(a,i){
       const y=22+i*24;
       o.push(P([[48,73],[78,y+9],[100,y+9]],{s:"mut",sw:1.5}));
-      o.push(D("M100 "+(y+9)+" q10 -9 20 0 t20 0 t20 0",{s:col[i]==="c"?"c":"mut",sw:2}));
+      o.push(D("M100 "+String(y+9)+" q10 -9 20 0 t20 0 t20 0",{s:col[i]==="c"?"c":"mut",sw:2}));
       o.push(R({ x: 158, y, w: 34, h: 18 },{f:col[i],rx:4,op:col[i]==="c"?0.85:0.6}), T(175,y+13,a,{fs:11}));
     });
     o.push(T(120,145,"",{}));
@@ -302,7 +302,7 @@ batch5.vecsearch = {
     pts.forEach(function(p,i){ pts.forEach(function(q,j){ if(j>i && Math.hypot(p[0]-q[0],p[1]-q[1])<50) o.push(L({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] },{s:"mut",sw:1,op:0.5})); }); });
     pts.forEach(function(p){ o.push(C(p[0],p[1],3.5,{f:"mut"})); });
     o.push(P(path,{s:"a",sw:3}));
-    path.forEach(function(p,i){ o.push(C(p[0],p[1],5,{f:i==0?"b":"a",s:"ink",sw:1.5})); });
+    path.forEach(function(p,i){ o.push(C(p[0],p[1],5,{f:i===0?"b":"a",s:"ink",sw:1.5})); });
     const q=[250,48];
     o.push(P([[nth(q, 0),nth(q, 1)-8],[nth(q, 0)+3,nth(q, 1)-3],[nth(q, 0)+8,nth(q, 1)-2],[nth(q, 0)+4,nth(q, 1)+3],[nth(q, 0)+5,nth(q, 1)+9],[nth(q, 0),nth(q, 1)+5],[nth(q, 0)-5,nth(q, 1)+9],[nth(q, 0)-4,nth(q, 1)+3],[nth(q, 0)-8,nth(q, 1)-2],[nth(q, 0)-3,nth(q, 1)-3]],{closed:true,f:"d",s:"ink",sw:1.5}));
     o.push(T(34,128,"entry",{fs:10,f:"b",a:"s"}), T(280,36,"query",{fs:10,f:"d"}), T(150,138,"greedy hops",{fs:10,f:"a"}));
@@ -317,7 +317,7 @@ batch5.rag = {
     const o=[];
     o.push(R({ x: 12, y: 28, w: 50, h: 24 },{f:"card",s:"ink",sw:1.5,rx:5}), T(37,44,"query",{fs:10}));
     o.push(A({ x1: 64, y1: 40, x2: 92, y2: 40 },{s:"ink",sw:2,hs:6}));
-    [0,1,2,3].forEach(function(i){ o.push(R({ x: 96, y: 20+i*20, w: 50, h: 15 },{f:i==0||i==2?"c":"card",s:"ink",sw:1.5,rx:3,op:i==0||i==2?0.85:1}), T(121,31+i*20,"doc "+(i+1),{fs:9})); });
+    [0,1,2,3].forEach(function(i){ o.push(R({ x: 96, y: 20+i*20, w: 50, h: 15 },{f:i===0||i===2?"c":"card",s:"ink",sw:1.5,rx:3,op:i===0||i===2?0.85:1}), T(121,31+i*20,"doc "+String(i+1),{fs:9})); });
     o.push(T(121,108,"index",{fs:10,f:"mut"}));
     o.push(A({ x1: 150, y1: 35, x2: 176, y2: 50 },{s:"c",sw:2,hs:6}), A({ x1: 150, y1: 75, x2: 176, y2: 62 },{s:"c",sw:2,hs:6}));
     o.push(R({ x: 178, y: 20, w: 76, h: 92 },{f:"card",s:"ink",sw:2,rx:6}));
@@ -353,16 +353,16 @@ batch5.agents = {
   draw: function(){
     const o=[], cx=160, cy=76, r=48;
     const ang=[-90,0,90,180];
-    const pos=ang.map(function(d){ const a=d*Math.PI/180;
+    const pos=ang.map(function(d): Point { const a=d*Math.PI/180;
 
  return [cx+r*1.7*Math.cos(a), cy+r*0.95*Math.sin(a)]; });
     const names=["plan","act","observe","revise"], cols=["e","b","c","d"] as const;
-    for(var i=0;i<4;i++){
-      const p=pos[i], q=pos[(i+1)%4];
-      const dx=nth(q!, 0)-nth(p!, 0), dy=nth(q!, 1)-nth(p!, 1), l=Math.hypot(dx,dy), ux=dx/l, uy=dy/l;
-      o.push(A({ x1: nth(p!, 0)+ux*30, y1: nth(p!, 1)+uy*16, x2: nth(q!, 0)-ux*30, y2: nth(q!, 1)-uy*16 },{s:"mut",sw:2.5,hs:7}));
+    for(let i=0;i<4;i++){
+      const p=nth(pos, i), q=nth(pos, (i+1)%4);
+      const dx=q[0]-p[0], dy=q[1]-p[1], l=Math.hypot(dx,dy), ux=dx/l, uy=dy/l;
+      o.push(A({ x1: p[0]+ux*30, y1: p[1]+uy*16, x2: q[0]-ux*30, y2: q[1]-uy*16 },{s:"mut",sw:2.5,hs:7}));
     }
-    for(i=0;i<4;i++){ const p2=pos[i]; o.push(R({ x: nth(p2!, 0)-30, y: nth(p2!, 1)-12, w: 60, h: 24 },{f:cols[i],rx:6}), T(nth(p2!, 0),nth(p2!, 1)+4,nth(names, i),{fs:11})); }
+    for(let i=0;i<4;i++){ const p2=nth(pos, i); o.push(R({ x: p2[0]-30, y: p2[1]-12, w: 60, h: 24 },{f:cols[i],rx:6}), T(p2[0],p2[1]+4,nth(names, i),{fs:11})); }
     o.push(R({ x: cx-28, y: cy-12, w: 56, h: 24 },{f:"card",s:"ink",sw:1.5,rx:5,dash:"3 2"}), T(cx,cy+4,"memory",{fs:10}));
 
     return o;
@@ -412,8 +412,8 @@ batch5.clip = {
     
     o.push(GRID({ x: 112, y: 40, rows: n, cols: n, cw: s, ch: s },function(r,c){ return r===c?{f:"c",op:0.9}:{f:"mut",op:0.35}; },{gap:3}));
     [0,1,2,3].forEach(function(i){
-      o.push(R({ x: 112+i*(s+3), y: 16, w: s, h: 16 },{f:"b",rx:3}), T(112+i*(s+3)+s/2,28,"t"+(i+1),{fs:9}));
-      o.push(R({ x: 86, y: 40+i*(s+3), w: 20, h: s },{f:"a",rx:3}), T(96,40+i*(s+3)+s/2+3,"i"+(i+1),{fs:9}));
+      o.push(R({ x: 112+i*(s+3), y: 16, w: s, h: 16 },{f:"b",rx:3}), T(112+i*(s+3)+s/2,28,"t"+String(i+1),{fs:9}));
+      o.push(R({ x: 86, y: 40+i*(s+3), w: 20, h: s },{f:"a",rx:3}), T(96,40+i*(s+3)+s/2+3,"i"+String(i+1),{fs:9}));
     });
     o.push(A({ x1: 56, y1: 71, x2: 82, y2: 71 },{s:"a",sw:2,hs:5}));
     o.push(R({ x: 236, y: 56, w: 52, h: 22 },{f:"b",rx:5}), T(262,71,"text enc.",{fs:9}));
@@ -436,8 +436,8 @@ batch5.multimodal = {
     o.push(A({ x1: 170, y1: 62, x2: 170, y2: 84 },{s:"ink",sw:2,hs:5}));
     const xs=[0,1,2,3,4,5,6];
     xs.forEach(function(i){ o.push(R({ x: 14+i*0, y: 0, w: 0, h: 0 },{f:"a"})); });
-    for(var i=0;i<4;i++) o.push(R({ x: 100+i*30, y: 88, w: 26, h: 22 },{f:"e",rx:4,s:"ink",sw:1.5}));
-    for(i=0;i<2;i++) o.push(R({ x: 220+i*30, y: 88, w: 26, h: 22 },{f:"a",rx:4,s:"ink",sw:1.5}));
+    for(let i=0;i<4;i++) o.push(R({ x: 100+i*30, y: 88, w: 26, h: 22 },{f:"e",rx:4,s:"ink",sw:1.5}));
+    for(let i=0;i<2;i++) o.push(R({ x: 220+i*30, y: 88, w: 26, h: 22 },{f:"a",rx:4,s:"ink",sw:1.5}));
     o.push(T(150,126,"image tokens",{fs:10,f:"e"}), T(250,126,"text tokens",{fs:10,f:"a"}));
     o.push(R({ x: 14, y: 88, w: 70, h: 22 },{f:"card",s:"ink",sw:2,rx:6}), T(49,103,"transformer",{fs:9}));
     o.push(A({ x1: 86, y1: 99, x2: 98, y2: 99 },{s:"ink",sw:2,hs:5}));
@@ -472,8 +472,8 @@ batch5.halluc = {
     o.push(R({ x: 14, y: 14, w: 292, h: 22 },{f:"card",s:"ink",sw:1.5,rx:5}), T(24,29,"Who wrote the 2019 paper on X?",{fs:11,a:"s"}));
     nm.forEach(function(n,i){
       const x=32+i*68, h=nth(p, i)*200, y0=122;
-      o.push(R({ x, y: y0-h, w: 52, h },{f:i==0?"d":"mut",rx:4,op:i==0?0.9:0.55}));
-      if(i==2) o.push(R({ x: x-3, y: y0-h-3, w: 58, h: h+6 },{s:"c",sw:3,rx:5}));
+      o.push(R({ x, y: y0-h, w: 52, h },{f:i===0?"d":"mut",rx:4,op:i===0?0.9:0.55}));
+      if(i===2) o.push(R({ x: x-3, y: y0-h-3, w: 58, h: h+6 },{s:"c",sw:3,rx:5}));
       o.push(T(x+26,y0+13,n,{fs:11}));
     });
     o.push(T(58,50,"sampled",{fs:10,f:"d",b:1}), T(194,124-0,"",{}));
@@ -490,8 +490,8 @@ batch5.safety = {
     o.push(D("M180 20 L226 30 L226 78 Q226 108 180 126 Q134 108 134 78 L134 30 Z",{f:"c",s:"ink",sw:2,op:0.35}));
     o.push(R({ x: 168, y: 60, w: 24, h: 16 },{f:"bg"}));
     ys.forEach(function(y,i){
-      const ok=i==2;
-      if(!ok){ o.push(A({ x1: 24, y1: y+8, x2: 130, y2: y+8 },{s:"mut",sw:2.5,hs:6}), D("M138 "+(y+2)+" l8 12 m0 -12 l-8 12",{s:"c",sw:2})); }
+      const ok=i===2;
+      if(!ok){ o.push(A({ x1: 24, y1: y+8, x2: 130, y2: y+8 },{s:"mut",sw:2.5,hs:6}), D("M138 "+String(y+2)+" l8 12 m0 -12 l-8 12",{s:"c",sw:2})); }
       else o.push(A({ x1: 24, y1: y+8, x2: 126, y2: y+8 },{s:"d",sw:2.5,hs:6}), L({ x1: 194, y1: y+8, x2: 286, y2: y+8 },{s:"d",sw:2.5,dash:"4 3"}));
     });
     o.push(T(60,22,"attacks",{fs:10,f:"mut"}), T(180,138,"",{}));
@@ -518,7 +518,7 @@ batch5.interp = {
     o.push(C(176,60,0.1,{}));
     [0,1].forEach(function(i){ o.push(C(180,60+i*30,7,{f:"card",s:"ink",sw:1.5})); });
     ys.forEach(function(y){ [0,1].forEach(function(j){ o.push(L({ x1: 187, y1: 60+j*30, x2: 276, y2: y },{s:"mut",sw:1,op:0.4})); }); });
-    ys.forEach(function(y,i){ const on=(i==1||i==4); o.push(C(282,y,7,{f:on?(i==1?"b":"a"):"card",s:"ink",sw:1.5})); });
+    ys.forEach(function(y,i){ const on=(i===1||i===4); o.push(C(282,y,7,{f:on?(i===1?"b":"a"):"card",s:"ink",sw:1.5})); });
     o.push(T(282,142,"sparse units",{fs:10,f:"mut"}));
 
     return o;

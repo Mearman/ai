@@ -3,14 +3,15 @@ import { nth, R, C, E, L, P, D, A, T, G, GRID, BARS, AXES, NET, rnd, type Visual
 export const batch7: Record<string, Visual> = {};
 
 
-function trap([x,y]: Point,{w1,w2,h}: {w1: number; w2: number; h: number},f: Colour,s?: Colour){ // trapezoid, left edge width w1 (vertical extent), right edge w2, centred on y
-  return P([[x,y-w1/2],[x+h,y-w2/2],[x+h,y+w2/2],[x,y+w1/2]],{closed:1,f:f,s:s||"ink",sw:1.8});
+/** Trapezoid: left edge width w1 (vertical extent), right edge w2, centred on y. */
+function trap([x,y]: Point,{w1,w2,h}: {w1: number; w2: number; h: number},f: Colour,s?: Colour){
+  return P([[x,y-w1/2],[x+h,y-w2/2],[x+h,y+w2/2],[x,y+w1/2]],{closed:1,f:f,s:s??"ink",sw:1.8});
 }
 
 batch7.pca = {
   cap: "Correlated 2-D points projected onto their principal axes. PC1 (blue) is the direction of greatest variance; PC2 (amber) is perpendicular and captures the rest. Keeping only PC1 reduces 2 dimensions to 1 while keeping most of the variance.",
   draw: function(){
-    const out=[], th=-0.5, ux=Math.cos(th), uy=Math.sin(th), vx=-uy, vy=ux, cx=110, cy=80, pts: Point[]=[]; let s1=0, s2=0;
+    const out=[], th=-0.5, ux=Math.cos(th), uy=Math.sin(th), vx=-uy, cx=110, cy=80, pts: Point[]=[]; let s1=0, s2=0;
     for(let i=0;i<28;i++){
       const a=(rnd(i+1)+rnd(i+50)+rnd(i+90)-1.5)*2*58, b=(rnd(i+200)-0.5)*2*13;
       pts.push([a,b]); s1+=a*a; s2+=b*b;
@@ -19,18 +20,18 @@ batch7.pca = {
     out.push(AXES({ x: 10, y: 18, w: 200, h: 118 }));
     out.push(L({ x1: cx-ux*85, y1: cy-uy*85, x2: cx+ux*85, y2: cy+uy*85 },{s:"mut",sw:1,dash:"3 3"}));
     pts.forEach(function(p){
-      const x=cx+p[0]*ux+p[1]*vx, y=cy+p[0]*uy+p[1]*vy, px=cx+p[0]*ux, py=cy+p[0]*uy;
+      const x=cx+p[0]*ux+p[1]*vx, y=cy+p[0]*uy+p[1]*ux, px=cx+p[0]*ux, py=cy+p[0]*uy;
       out.push(L({ x1: x, y1: y, x2: px, y2: py },{s:"mut",sw:0.8,op:0.7}));
     });
-    pts.forEach(function(p){ const x=cx+p[0]*ux+p[1]*vx, y=cy+p[0]*uy+p[1]*vy; out.push(C(x,y,3,{f:"c"})); });
-    out.push(A({ x1: cx, y1: cy, x2: cx+ux*80, y2: cy+uy*80 },{s:"a",sw:3,hs:8}), A({ x1: cx, y1: cy, x2: cx+vx*34, y2: cy+vy*34 },{s:"b",sw:3,hs:8}));
-    out.push(T(cx+ux*82+2,cy+uy*82-4,"PC1",{fs:11,f:"a",b:1,a:"s"}), T(cx+vx*36+4,cy+vy*36+10,"PC2",{fs:11,f:"b",b:1,a:"s"}));
+    pts.forEach(function(p){ const x=cx+p[0]*ux+p[1]*vx, y=cy+p[0]*uy+p[1]*ux; out.push(C(x,y,3,{f:"c"})); });
+    out.push(A({ x1: cx, y1: cy, x2: cx+ux*80, y2: cy+uy*80 },{s:"a",sw:3,hs:8}), A({ x1: cx, y1: cy, x2: cx+vx*34, y2: cy+ux*34 },{s:"b",sw:3,hs:8}));
+    out.push(T(cx+ux*82+2,cy+uy*82-4,"PC1",{fs:11,f:"a",b:1,a:"s"}), T(cx+vx*36+4,cy+ux*36+10,"PC2",{fs:11,f:"b",b:1,a:"s"}));
     // 1-D result
     out.push(T(268,26,"keep PC1 only",{fs:11,b:1}));
     out.push(L({ x1: 236, y1: 80, x2: 300, y2: 80 },{s:"mut",sw:1.5}));
     pts.forEach(function(p){ out.push(C(268+p[0]*0.55,80,2.6,{f:"c",op:0.8})); });
     out.push(A({ x1: 222, y1: 80, x2: 232, y2: 80 },{s:"ink",sw:1.5,hs:5}));
-    out.push(T(268,110,pct+"% of variance",{fs:11,f:"a",b:1}), T(268,124,"kept (1 of 2 dims)",{fs:10,f:"mut"}));
+    out.push(T(268,110,String(pct)+"% of variance",{fs:11,f:"a",b:1}), T(268,124,"kept (1 of 2 dims)",{fs:10,f:"mut"}));
 
     return out;
   }
@@ -44,7 +45,9 @@ batch7.conv = {
 
  return s; }
     const wr=0, wc=1, cs=17, gap=1.5, step=cs+gap;
-    out.push(GRID({ x: 14, y: 26, rows: 5, cols: 5, cw: cs, ch: cs },function(r,c){ return {f:nth(img, r)[c]?"a":"card",s:"mut",sw:1,op:nth(img, r)[c]?0.75:1,t:nth(img, r)[c],tf:nth(img, r)[c]?"card":"mut"}; },{fs:9}));
+    out.push(GRID({ x: 14, y: 26, rows: 5, cols: 5, cw: cs, ch: cs },function(r,c){ const v=nth(nth(img, r), c);
+
+ return {f:v!==0?"a":"card",s:"mut",sw:1,op:v!==0?0.75:1,t:v,tf:v!==0?"card":"mut"}; },{fs:9}));
     out.push(R({ x: 14+wc*step-1.5, y: 26+wr*step-1.5, w: 3*step+1.5, h: 3*step+1.5 },{s:"b",sw:3,rx:3}));
     out.push(T(14+2.5*step,18,"image",{fs:11,b:1}));
     out.push(GRID({ x: 138, y: 44, rows: 3, cols: 3, cw: 17, ch: 17 },function(r,c){ return {f:"b",op:0.35,t:nth(k, r)[c],tf:"ink"}; },{fs:10}));
@@ -83,7 +86,8 @@ batch7.cnn = {
   }
 };
 
-function glyph(f: Colour,op: number){ // asymmetric "F" in a 20x26 box centred on origin
+/** An asymmetric "F" in a 20x26 box centred on the origin. */
+function glyph(f: Colour,op: number){
   return R({ x: -8, y: -13, w: 5, h: 26 },{f:f,op:op})+R({ x: -3, y: -13, w: 11, h: 5 },{f:f,op:op})+R({ x: -3, y: -3, w: 8, h: 5 },{f:f,op:op});
 }
 batch7.augment = {
@@ -168,7 +172,7 @@ batch7.gan = {
     out.push(A({ x1: 114, y1: gy, x2: 140, y2: gy },{sw:1.5,hs:5}));
     // fake samples
     const fk=[[150,gy-8],[160,gy+6],[170,gy-4],[156,gy+12],[168,gy-14]];
-    fk.forEach(function(p){ out.push(C(nth(p, 0),gy-0+(nth(p, 1)-gy),4,{f:"a",s:"ink",sw:1})); });
+    fk.forEach(function(p){ out.push(C(nth(p, 0),gy+(nth(p, 1)-gy),4,{f:"a",s:"ink",sw:1})); });
     out.push(T(160,gy+30,"fake",{fs:10,f:"a",b:1}));
     // real samples
     const rl=[[150,ry-8],[160,ry+6],[170,ry-4],[156,ry+12],[168,ry-14]];

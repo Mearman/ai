@@ -155,7 +155,7 @@ batch4.rlvr = {
     o.push(L({ x1: 250, y1: 22, x2: 250, y2: 126 },{s:"mut",sw:1}));
     for(let i=0;i<4;i++){ const y=26+i*27;
       o.push(R({ x: 62, y, w: 100, h: 18 },{f:"card",s:"mut",rx:4}), L({ x1: 70, y1: y+9, x2: 150, y2: y+9 },{s:"mut",sw:2,dash:"6 4"}));
-      if(ok[i]){ o.push(C(186,y+9,9,{f:"c",op:0.25,s:"c"}), P([[181,y+9],[185,y+13],[192,y+5]],{s:"c",sw:2.5}));
+      if(nth(ok, i)!==0){ o.push(C(186,y+9,9,{f:"c",op:0.25,s:"c"}), P([[181,y+9],[185,y+13],[192,y+5]],{s:"c",sw:2.5}));
         o.push(R({ x: 250, y: y+3, w: 34, h: 12 },{f:"c",rx:3}), T(288,y+13,"+1",{fs:10,a:"s"})); }
       else { o.push(C(186,y+9,9,{f:"d",op:0.25,s:"d"}), L({ x1: 181, y1: y+4, x2: 191, y2: y+14 },{s:"d",sw:2.5}), L({ x1: 191, y1: y+4, x2: 181, y2: y+14 },{s:"d",sw:2.5}));
         o.push(R({ x: 216, y: y+3, w: 34, h: 12 },{f:"d",rx:3}), T(212,y+13,"−1",{fs:10,a:"e"})); }
@@ -315,7 +315,7 @@ batch4.pp = {
     o.push(GRID({ x: 60, y: 20, rows: 4, cols: 7, cw: 30, ch: 18 },function(s,t){ const m=t-s; if(m>=0&&m<4) return {f:cols[m],t:String(m+1),tf:"bg"};
 
  return {f:"mut",op:0.15}; },{gap:1.5,rx:3,fs:11}));
-    for(let s=0;s<4;s++) o.push(T(54,34+s*19.5,"GPU "+s,{fs:10,a:"e"}));
+    for(let s=0;s<4;s++) o.push(T(54,34+s*19.5,"GPU "+String(s),{fs:10,a:"e"}));
     o.push(A({ x1: 60, y1: 112, x2: 279, y2: 112 },{s:"mut",sw:2}), T(279,126,"time",{fs:10,a:"e"}));
     o.push(R({ x: 60, y: 120, w: 14, h: 10 },{f:"mut",op:0.3,rx:2}), T(80,129,"idle bubble",{fs:10,a:"s"}));
 
@@ -359,9 +359,9 @@ batch4.epar = {
   cap: "Each GPU holds one expert (bottom). Tokens (coloured by the expert the router chose) sit on whatever GPU they started on, so they are shipped across devices to their expert in an all-to-all exchange.",
   draw: function(){
     const o=[], cols=["a","b","c","e"] as const, tok=[[0,2],[1,0],[3,2],[1,3]], lines: Markup[]=[], toks: Markup[]=[];
-    for(var d=0;d<4;d++){
-      o.push(R({ x: 12+d*78, y: 12, w: 64, h: 46 },{f:"card",s:"mut",rx:5}), T(44+d*78,23,"GPU "+d,{fs:9}));
-      o.push(R({ x: 12+d*78, y: 100, w: 64, h: 32 },{f:cols[d],op:0.35,s:cols[d],rx:5}), T(44+d*78,120,"expert "+d,{fs:10}));
+    for(let d=0;d<4;d++){
+      o.push(R({ x: 12+d*78, y: 12, w: 64, h: 46 },{f:"card",s:"mut",rx:5}), T(44+d*78,23,"GPU "+String(d),{fs:9}));
+      o.push(R({ x: 12+d*78, y: 100, w: 64, h: 32 },{f:cols[d],op:0.35,s:cols[d],rx:5}), T(44+d*78,120,"expert "+String(d),{fs:10}));
       nth(tok, d).forEach(function(e,k){ const x=12+d*78+14+k*22+7;
         lines.push(L({ x1: x, y1: 40, x2: 12+e*78+32, y2: 100 },{s:cols[e],sw:2,op:0.85}));
         toks.push(R({ x: x-7, y: 28, w: 14, h: 14 },{f:cols[e],rx:3,s:"card",sw:1})); });
