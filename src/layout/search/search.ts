@@ -18,6 +18,7 @@ export function searchLayout(graph: Graph, options: SearchOptions = {}): StoredL
   const nodes: SearchNode[] = graph.nodes.map((node) => {
     const col = rows.get(node.id);
     if (col === undefined) throw new Error(`no row for ${node.id}`);
+
     return { node, col, s: 0, x: 0, y: 0, yc: 0, bc: 0, inc: [] };
   });
   const metrics = new SlotSearch(graph, nodes, resolved).run();
@@ -43,6 +44,7 @@ export function searchLayout(graph: Graph, options: SearchOptions = {}): StoredL
     ports[key] = [r.px1, r.px2];
     if (r.lane !== undefined) lanes[key] = [r.lane.g, r.lane.k];
   }
+
   return { sig: graph.signature, slots, rows: rowOf, lanes, ports, metrics: { ...metrics } };
 }
 

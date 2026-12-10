@@ -11,6 +11,7 @@ export function initialRows(graph: Graph, options: ResolvedSearchOptions): Map<s
   const colOf = (id: string): number => {
     const found = col.get(id);
     if (found === undefined) throw new Error(`no row for ${id}`);
+
     return found;
   };
   for (const n of graph.order.slice().reverse()) {
@@ -40,5 +41,6 @@ export function initialRows(graph: Graph, options: ResolvedSearchOptions): Map<s
   }
   const usedCols = Array.from(new Set(graph.nodes.map((n) => colOf(n.id)))).sort((a, b) => a - b);
   for (const n of graph.nodes) col.set(n.id, usedCols.indexOf(colOf(n.id)));
+
   return col;
 }

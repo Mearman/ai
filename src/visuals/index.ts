@@ -27,6 +27,7 @@ export function renderVisual(id: string): string {
     console.warn("visual failed:", id, e);
   }
   if (inner == null) inner = R(120, 50, 80, 56, { f: "card", s: "mut", sw: 2, rx: 8, dash: "6 4" }) + T(160, 82, "?", { fs: 28, f: "mut", keep: true });
+
   return R(0, 0, 320, 180, { f: "bg" }) + inner;
 }
 

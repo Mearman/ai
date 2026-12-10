@@ -121,18 +121,21 @@ export function buildShell(root: HTMLElement): Shell {
 function modeButton(mode: string, text: string, pressed: boolean): HTMLButtonElement {
   const button = htmlElement("button", { type: "button", "data-m": mode, "aria-pressed": String(pressed) }, [text]);
   button.classList.add(hud.modeButton);
+
   return button;
 }
 
 function panelHeading(children: readonly (Node | string)[]): HTMLDivElement {
   const heading = htmlElement("div", {}, children);
   heading.classList.add(hud.panelHeading);
+
   return heading;
 }
 
 function zoomButton(label: string, text: string): HTMLButtonElement {
   const button = htmlElement("button", { "aria-label": label }, [text]);
   button.classList.add(hud.zoomButton);
+
   return button;
 }
 

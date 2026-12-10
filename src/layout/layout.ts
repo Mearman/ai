@@ -7,6 +7,7 @@ import type { EdgeRoute, Layout, NodePlacement, Placed, StoredLayout } from "./t
 function stored(table: Readonly<Record<string, number>>, key: string, what: string): number {
   const value = table[key];
   if (value === undefined) throw new Error(`stored layout has no ${what} for ${key}`);
+
   return value;
 }
 
@@ -46,12 +47,14 @@ export function computeLayout(graph: Graph, layout: StoredLayout = storedLayout)
     targetAnchor: r.px2,
     lane: r.lane === undefined ? undefined : { ...r.lane },
   }));
+
   return {
     nodes,
     edges,
     placement(id) {
       const found = byId.get(id);
       if (found === undefined) throw new Error(`no placement for ${id}`);
+
       return found;
     },
     width: router.width,

@@ -10,6 +10,7 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
   let cached: ReturnType<typeof searchLayout> | undefined;
   const result = (): ReturnType<typeof searchLayout> => {
     cached ??= searchLayout(graph, options);
+
     return cached;
   };
 
