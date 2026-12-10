@@ -39,6 +39,7 @@ jobs:
         run: |
           git show 2961972:index.html > "$RUNNER_TEMP/original.html"
           pnpm compare:interaction "$RUNNER_TEMP/original.html" "$RUNNER_TEMP/interaction"
+      - run: pnpm check:pwa
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
