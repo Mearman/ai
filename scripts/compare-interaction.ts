@@ -147,9 +147,11 @@ const firstCardInView = ({ margin, topMargin }: { readonly margin: number; reado
 const stepsFor = (name: string): readonly Step[] => [
   { label: "open", act: async () => Promise.resolve() },
   {
-    label: "click linalg",
+    label: "click a card in view",
     act: async (page) => {
-      const { x, y } = await centreOf(page, "linalg");
+      const id = await page.evaluate(firstCardInView, { margin: HOVER_MARGIN, topMargin: HOVER_TOP_MARGIN });
+      if (id === null) throw new Error(`${name}: no card is fully in view to click`);
+      const { x, y } = await centreOf(page, id);
       await page.mouse.click(x, y);
     },
   },
