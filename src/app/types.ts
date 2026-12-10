@@ -1,6 +1,6 @@
 import type { CategoryKey } from "../data/categories.ts";
-import type { Graph, GraphEdge, GraphNode } from "../graph/index.ts";
-import type { EdgeRoute, Layout, Point } from "../layout/index.ts";
+import type { Graph, GraphEdge, GraphNode } from "../graph/graph.ts";
+import type { EdgeRoute, Layout, Point } from "../layout/types.ts";
 import type { Shell } from "./shell.ts";
 
 export type Mode = "deps" | "time";

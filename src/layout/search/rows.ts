@@ -1,5 +1,8 @@
-import type { Graph } from "../../graph/index.ts";
+import type { Graph } from "../../graph/graph.ts";
 import type { ResolvedSearchOptions } from "./options.ts";
+
+/** Passes of the row-shortening sweeps before they stop. */
+const MAX_ROW_PASSES = 60;
 
 /**
  * The row of every concept. Starts from the depth-based rows, shortens vertical edges by moving each card to the
@@ -18,7 +21,7 @@ export function initialRows(graph: Graph, options: ResolvedSearchOptions): Map<s
     col.set(n.id, n.kids.length > 0 ? Math.min(...n.kids.map(colOf)) - 1 : n.depth);
   }
   const maxCol0 = Math.max(...graph.nodes.map((n) => colOf(n.id)));
-  for (let rp = 0; rp < 60; rp++) {
+  for (let rp = 0; rp < MAX_ROW_PASSES; rp++) {
     let moved = false;
     for (const n of rp % 2 ? graph.order.slice().reverse() : graph.order) {
       const lo = n.deps.length > 0 ? Math.max(...n.deps.map(colOf)) + 1 : 0;

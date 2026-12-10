@@ -1,6 +1,6 @@
 import { categories } from "../data/categories.ts";
-import { NODEH, NODEW } from "../layout/index.ts";
-import type { Point } from "../layout/index.ts";
+import { NODEH, NODEW } from "../layout/constants.ts";
+import type { Point } from "../layout/types.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { setVar } from "./cards.ts";

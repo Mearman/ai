@@ -19,7 +19,6 @@ for (const token of tokens) {
 const originalise = (markup: string): string =>
   markup.replace(/class="([^"]*)"/g, (_match, names: string) => `class="${names.split(" ").map((name) => literals.get(name) ?? name).join(" ")}"`);
 
-
 describe("concept visuals", () => {
   it("covers exactly the ids the original page drew", () => {
     expect([...visualIds].sort()).toEqual(Object.keys(original).sort());

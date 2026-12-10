@@ -1,4 +1,4 @@
-import type { GraphEdge, GraphNode } from "../graph/index.ts";
+import type { GraphEdge, GraphNode } from "../graph/graph.ts";
 
 export type Point = readonly [x: number, y: number];
 
@@ -33,23 +33,55 @@ export interface Pass {
   d: number;
 }
 
-export interface Route {
+export class Route {
   readonly i: number;
+
   readonly e: GraphEdge;
+
   readonly a: Placed;
+
   readonly b: Placed;
+
   readonly ra: number;
+
   readonly rb: number;
+
   readonly span: number;
-  lane: Lane | undefined;
+
+  lane: Lane | undefined = undefined;
+
   /** Where the edge leaves its source card. */
-  px1: number;
+  px1 = 0;
+
   /** Where the edge enters its target card. */
-  px2: number;
+  px2 = 0;
+
   /** The horizontal position the edge heads for, used to order anchors. */
-  fx: number;
-  passes: Pass[];
-  pts: Point[];
+  fx = 0;
+
+  passes: Pass[] = [];
+
+  pts: Point[] = [];
+
+  constructor(i: number, e: GraphEdge, a: Placed, b: Placed) {
+    this.i = i;
+    this.e = e;
+    this.a = a;
+    this.b = b;
+    this.ra = a.col;
+    this.rb = b.col;
+    this.span = b.col - a.col;
+  }
+
+  /** Moves one end of the route to `x` along its card: `px1` leaves the source, `px2` enters the target. */
+  setAnchor(key: "px1" | "px2", x: number): void {
+    this[key] = x;
+  }
+
+  /** Moves the route onto `lane`. */
+  setLane(lane: Readonly<Lane>): void {
+    this.lane = lane;
+  }
 }
 
 export interface ChannelItem {

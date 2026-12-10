@@ -55,16 +55,20 @@ interface MutableNode {
 
 /** Builds the graph from the concept data. Throws on a duplicate id, a missing prerequisite or a cycle. */
 export function buildGraph(): Graph {
-  const built: MutableNode[] = concepts.map((concept) => ({
-    id: concept.id,
-    label: concept.label,
-    full: concept.label + (abbreviations[concept.id] !== undefined ? ` (${abbreviations[concept.id]})` : ""),
-    area: concept.area,
-    description: concept.description,
-    deps: [...concept.prerequisites],
-    kids: [],
-    depth: 0,
-  }));
+  const built: MutableNode[] = concepts.map((concept) => {
+    const abbreviation = abbreviations[concept.id];
+
+    return {
+      id: concept.id,
+      label: concept.label,
+      full: concept.label + (abbreviation === undefined ? "" : ` (${abbreviation})`),
+      area: concept.area,
+      description: concept.description,
+      deps: [...concept.prerequisites],
+      kids: [],
+      depth: 0,
+    };
+  });
   const byId = new Map<string, MutableNode>();
   for (const node of built) {
     if (byId.has(node.id)) throw new Error(`dup ${node.id}`);

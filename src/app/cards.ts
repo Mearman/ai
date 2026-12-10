@@ -3,7 +3,7 @@ import { categories } from "../data/categories.ts";
 import { prose } from "../data/prose.ts";
 import { references } from "../data/references.ts";
 import { years } from "../data/years.ts";
-import { NODEH, NODEW } from "../layout/index.ts";
+import { NODEH, NODEW } from "../layout/constants.ts";
 import { caption, renderVisual } from "../visuals/render.ts";
 import { detailVisible, fillClass, visualRoot } from "../visuals/visuals.css.ts";
 import * as graphStyles from "../styles/graph.css.ts";
@@ -11,7 +11,7 @@ import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
-import type { GraphNode } from "../graph/index.ts";
+import type { GraphNode } from "../graph/graph.ts";
 import type { Box, Ctx, InfoView, NodeView } from "./types.ts";
 
 /** Height of a card's title bar. */

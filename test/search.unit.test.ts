@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildGraph } from "../src/graph/index.ts";
-import { storedLayout } from "../src/layout/index.ts";
-import { searchLayout } from "../src/layout/search/index.ts";
+import { buildGraph } from "../src/graph/graph.ts";
+import { storedLayout } from "../src/layout/stored.ts";
+import { searchLayout } from "../src/layout/search/search.ts";
+
+/** Time allowed for a full layout search. */
+const SEARCH_TIMEOUT_MS = 600_000;
 
 // The search spends most of its time polishing edge anchors, so it runs only under `pnpm test:search`.
 describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
@@ -16,7 +19,7 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
 
   it("is deterministic", () => {
     expect(searchLayout(graph, options)).toEqual(result());
-  }, 600_000);
+  }, SEARCH_TIMEOUT_MS);
 
   it("describes the graph it was given", () => {
     const found = result();
@@ -35,7 +38,7 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
     const found = result();
     const taken = new Set<string>();
     for (const node of graph.nodes) {
-      const place = `${found.rows[node.id]}:${found.slots[node.id]}`;
+      const place = `${String(found.rows[node.id])}:${String(found.slots[node.id])}`;
       expect(taken.has(place)).toBe(false);
       taken.add(place);
     }
@@ -55,10 +58,10 @@ describe.skipIf(process.env.SEARCH_TESTS === undefined)("layout search", () => {
       }
       if (lane === undefined) throw new Error(`no lane for ${edge.from}>${edge.to}`);
       for (let row = from; row < to; row++) {
-        const key = `${lane[0]}:${lane[1]}:${row}`;
+        const key = `${String(lane[0])}:${String(lane[1])}:${String(row)}`;
         expect(used.has(key)).toBe(false);
         used.add(key);
       }
     }
   });
-}, 600_000);
+}, SEARCH_TIMEOUT_MS);

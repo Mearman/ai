@@ -1,4 +1,4 @@
-import type { Graph } from "../graph/index.ts";
+import type { Graph } from "../graph/graph.ts";
 import { at } from "./at.ts";
 import { Router } from "./router.ts";
 import { storedLayout } from "./stored.ts";

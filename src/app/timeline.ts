@@ -1,8 +1,8 @@
 import { categories, categoryKeys } from "../data/categories.ts";
 import { years } from "../data/years.ts";
-import { compareStrings } from "../graph/index.ts";
-import { NODEH, NODEW, PAD } from "../layout/index.ts";
-import type { Point } from "../layout/index.ts";
+import { compareStrings } from "../graph/compare.ts";
+import { NODEH, NODEW, PAD } from "../layout/constants.ts";
+import type { Point } from "../layout/types.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { setVar } from "./cards.ts";
