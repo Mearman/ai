@@ -22,6 +22,7 @@ Prerequisites: Node.js 22.12 or later and pnpm. Install with `pnpm install`, the
 | `pnpm release` | Runs semantic-release, which tags the next version and creates a GitHub Release from the commits since the last tag. |
 | `pnpm check:pwa [url]` | Checks Chromium's installability verdict and manifest parse, the service worker and its precache, the maskable icon's safe zone and the page at phone and desktop window sizes, then reloads offline and checks every card renders. Serves the build, or checks a deployed site given its URL. Needs the Playwright Chromium. |
 | `pnpm check:live-pins [url]` | Opens a shared pin address on the published site (or `url`) in light and dark and checks the pins are drawn in the pin colour and listed. Not part of CI. |
+| `pnpm check:dark-reader` | Loads the real Dark Reader extension (a pinned release, checked by digest) into Chromium and checks that it darkens a control page and leaves this page alone. Takes a URL or `--local`, needs network access and is not part of CI. |
 | `pnpm icons` | Renders the PNG icons in `public/` from `assets/icon.svg`. |
 | `pnpm golden:capture` | Records the rendered graph of a page into a JSON fixture (see below). |
 
