@@ -14,6 +14,9 @@ const MARK_RADIUS = 9;
 /** The outline of the pin drawn inside the marker's disc, centred on the disc. */
 const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
 
+/** What a card's accessible name ends with while the card is pinned, so a screen reader says so. */
+const PINNED_NAME_SUFFIX = ", pinned";
+
 /** The key that names an edge in the pin set. */
 export function keyOfEdge(e: EdgeView): string {
   return edgeKey(e.edge.from, e.edge.to);
@@ -32,8 +35,24 @@ function sameMembers(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
   return a.size === b.size && [...a].every((key) => b.has(key));
 }
 
-/** Draws or removes the pin marker in a card's top corner. */
+function labelOf(ctx: Ctx, id: string): string {
+  const n = ctx.nodeById.get(id);
+  if (n === undefined) throw new Error(`Unknown card ${id}`);
+
+  return n.label;
+}
+
+/** Says `message` to assistive technology through the page's polite live region. */
+function announce(ctx: Ctx, message: string): void {
+  ctx.shell.announcer.textContent = message;
+}
+
+/** Draws or removes the pin marker in a card's top corner, and adds or removes "pinned" in the card's accessible name. */
 export function setPinMark(n: NodeView, pinned: boolean): void {
+  const name = n.el.getAttribute("aria-label");
+  if (name === null) throw new Error(`Card ${n.id} has no accessible name`);
+  if (pinned && !name.endsWith(PINNED_NAME_SUFFIX)) n.el.setAttribute("aria-label", `${name}${PINNED_NAME_SUFFIX}`);
+  else if (!pinned && name.endsWith(PINNED_NAME_SUFFIX)) n.el.setAttribute("aria-label", name.slice(0, -PINNED_NAME_SUFFIX.length));
   if (pinned && n.pinMark === undefined) {
     const mark = svgElement("g", { transform: `translate(${String(NODEW - MARK_INSET)},${String(MARK_INSET)})` }, n.el);
     mark.setAttribute("class", graphStyles.nodePin);
@@ -87,11 +106,13 @@ export function togglePinNode(ctx: Ctx, id: string): void {
   if (!ctx.nodeById.has(id)) return;
   ctx.pinnedNodes = toggled(ctx.pinnedNodes, id);
   afterChange(ctx);
+  announce(ctx, `${ctx.pinnedNodes.has(id) ? "Pinned" : "Unpinned"} ${labelOf(ctx, id)}`);
 }
 
 export function togglePinEdge(ctx: Ctx, e: EdgeView): void {
   ctx.pinnedEdges = toggled(ctx.pinnedEdges, keyOfEdge(e));
   afterChange(ctx);
+  announce(ctx, `${ctx.pinnedEdges.has(keyOfEdge(e)) ? "Pinned" : "Unpinned"} the edge from ${labelOf(ctx, e.edge.from)} to ${labelOf(ctx, e.edge.to)}`);
 }
 
 /** The card or edge the Pin button acts on: the selected card, else the selected edge. */
@@ -111,19 +132,20 @@ export function togglePinTarget(ctx: Ctx): void {
 }
 
 export function clearPins(ctx: Ctx): void {
+  const count = ctx.pinnedNodes.size + ctx.pinnedEdges.size;
   ctx.pinnedNodes = new Set();
   ctx.pinnedEdges = new Set();
   afterChange(ctx);
+  if (count > 0) announce(ctx, "Cleared all pins");
 }
 
-/** Brings the Pin button's label, pressed state and availability in line with the selection. */
+/** Brings the Pin button's pressed state and availability in line with the selection. Its name stays "Pin": the pressed state says which way it toggles. */
 export function updatePinButton(ctx: Ctx): void {
   const target = pinTarget(ctx);
   const pinned = target !== null && ("node" in target ? ctx.pinnedNodes.has(target.node) : ctx.pinnedEdges.has(keyOfEdge(target.edge)));
   const { pinButton } = ctx.shell;
   pinButton.disabled = target === null;
   pinButton.setAttribute("aria-pressed", String(pinned));
-  pinButton.textContent = pinned ? "Unpin" : "Pin";
 }
 
 function pinChip(ctx: Ctx, text: string, open: () => void, remove: () => void): HTMLSpanElement {

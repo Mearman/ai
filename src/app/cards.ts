@@ -15,6 +15,12 @@ import type { Shell } from "./shell.ts";
 import type { GraphNode } from "../graph/graph.ts";
 import type { Box, Ctx, InfoView, NodeView, Rect } from "./types.ts";
 
+/** What a card is to assistive technology: a button that selects it. */
+const CARD_ROLE = "button";
+
+/** What a card is while it fills the window: it then holds links and text, which a button must not. */
+const MAXIMISED_CARD_ROLE = "group";
+
 /** Height of a card's title bar. */
 export const STRIP = 22;
 /** The title bar's text and bar stop growing at these sizes as you zoom in. */
@@ -144,7 +150,7 @@ export function createNodeView(
     {
       transform: `translate(${String(x)},${String(y)})`,
       tabindex: "0",
-      role: "button",
+      role: CARD_ROLE,
       "aria-label": `${label}, ${categories[node.area].name}`,
       "data-id": id,
     },
@@ -300,6 +306,7 @@ export function infoOff(n: NodeView): void {
     info.fo.setAttribute("opacity", "0");
     info.fo.setAttribute("display", "none");
     info.group.setAttribute("display", "none");
+    n.el.setAttribute("role", CARD_ROLE);
   }
 }
 
@@ -577,6 +584,7 @@ function growFocus(frame: TitleFrame, n: NodeView, strip: StripGeometry): void {
     n.artMoved = true;
   }
   fo.group.removeAttribute("display");
+  n.el.setAttribute("role", MAXIMISED_CARD_ROLE);
   /* the card grows until it is the window; its contents are laid out for that window's own shape */
   const vw = r.width / k;
   const vh = r.height / k;

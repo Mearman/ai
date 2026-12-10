@@ -83,6 +83,19 @@ export const modeButton = style({
   },
 });
 
+/** Hides an element from sight and from layout while it stays in the accessibility tree. */
+export const visuallyHidden = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  border: 0,
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+});
+
 export const pinButton = style({
   flex: "none",
   whiteSpace: "nowrap",
