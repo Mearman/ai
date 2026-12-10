@@ -4,6 +4,7 @@ import * as hudStyles from "../styles/hud.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { edgeKey, isEmpty, parseFragment, serialiseFragment, toggled } from "./pins.ts";
 import type { KnownIds, Pins } from "./pins.ts";
+import { syncCardPins } from "./cardpin.ts";
 import { render, select, selectEdge } from "./selection.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
 
@@ -12,7 +13,7 @@ const MARK_INSET = 16;
 const MARK_RADIUS = 9;
 
 /** The outline of the pin drawn inside the marker's disc, centred on the disc. */
-const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
+export const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
 
 /** What a card's accessible name ends with while the card is pinned, so a screen reader says so. */
 const PINNED_NAME_SUFFIX = ", pinned";
@@ -63,6 +64,7 @@ export function setPinMark(n: NodeView, pinned: boolean): void {
     n.pinMark.remove();
     n.pinMark = undefined;
   }
+  syncCardPins(n, pinned);
 }
 
 /**
@@ -187,8 +189,8 @@ export function bindPins(ctx: Ctx): void {
     if (e.key !== "p" || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (target !== null && target.closest("input, textarea, select, [contenteditable]") !== null) return;
-    const card = target?.closest("[data-id]");
-    const id = card?.getAttribute("data-id");
+    const card = target?.closest("[data-id], [data-pin-id]");
+    const id = card?.getAttribute("data-id") ?? card?.getAttribute("data-pin-id");
     if (id !== null && id !== undefined && id !== "") togglePinNode(ctx, id);
     else togglePinTarget(ctx);
   });

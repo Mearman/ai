@@ -196,6 +196,44 @@ export const nodePinDisc = style({ fill: vars.pin });
 
 export const nodePinGlyph = style({ fill: vars.card });
 
+/** The pin button beside a maximised card's heading, sized with the heading. */
+export const infoPin = style({
+  flex: "none",
+  width: `calc(${textScale} * clamp(18px, calc(1.6cqw + 1.3cqh), 40px))`,
+  height: `calc(${textScale} * clamp(18px, calc(1.6cqw + 1.3cqh), 40px))`,
+  padding: 0,
+  border: 0,
+  background: "none",
+  cursor: "pointer",
+  pointerEvents: "none",
+  outline: "none",
+});
+
+globalStyle(`${infoPin} svg`, { display: "block", width: "100%", height: "100%", overflow: "visible" });
+
+/** A card's pin button on its title bar: a disc with the pin glyph, outlined while the card is not pinned. */
+export const cardPin = style({ cursor: "pointer", outline: "none" });
+
+export const cardPinDisc = style({
+  fill: "transparent",
+  stroke: vars.mut,
+  strokeWidth: 1.5,
+  selectors: {
+    [`${cardPin}[aria-pressed="true"] &, ${infoPin}[aria-pressed="true"] &`]: { fill: vars.pin, stroke: vars.pin },
+    [`${cardPin}:hover &, ${infoPin}:hover &`]: { stroke: vars.fg },
+    [`${cardPin}[aria-pressed="true"]:hover &, ${infoPin}[aria-pressed="true"]:hover &`]: { fill: vars.pin, stroke: vars.fg },
+    [`${cardPin}:focus-visible &, ${infoPin}:focus-visible &`]: { stroke: vars.focus, strokeDasharray: "4 2" },
+  },
+});
+
+export const cardPinGlyph = style({
+  fill: vars.mut,
+  selectors: { [`${cardPin}[aria-pressed="true"] &, ${infoPin}[aria-pressed="true"] &`]: { fill: vars.card } },
+});
+
+/** Set on a card's pin button while the card is dimmed, which dims the button with it. */
+export const cardPinDim = style({ opacity: 0.16 });
+
 globalStyle(`${node}${states.dim}`, { opacity: 0.16 });
 
 export const overviewLabel = style({
@@ -391,6 +429,9 @@ export const infoYear = style({
   pointerEvents: "auto",
   cursor: "help",
 });
+
+/** The heading's place and the pin button beside it. */
+export const infoHeadingRow = style({ display: "flex", alignItems: "center", gap: ".5em" });
 
 export const infoHeading = style({
   margin: "0 0 .45em",
