@@ -15,11 +15,16 @@ export function svgElement<K extends keyof SVGElementTagNameMap>(
   return element;
 }
 
+/** The attributes and children (text or elements) an HTML element is created with. */
+interface HtmlElementOptions {
+  readonly attributes?: Attributes;
+  readonly children?: readonly (Node | string)[];
+}
+
 /** Creates an HTML element with the given attributes and children (text or elements). */
 export function htmlElement<K extends keyof HTMLElementTagNameMap>(
   tag: K,
-  attributes: Attributes = {},
-  children: readonly (Node | string)[] = [],
+  { attributes = {}, children = [] }: HtmlElementOptions = {},
 ): HTMLElementTagNameMap[K] {
   const element = document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));

@@ -9,14 +9,23 @@ import { setMode } from "./timeline.ts";
 import type { Ctx } from "./types.ts";
 import { apply, fit, flyTo, KMIN, leaveFocus } from "./viewport.ts";
 
+/** The largest zoom an area is brought into view at. */
+const AREA_ZOOM_MAX = 1.1;
+
+/** How long the flight to an area takes, in milliseconds. */
+const AREA_FLIGHT_MS = 700;
+
+/** Larger than any card coordinate, so the first card replaces it when an area's extent is measured. */
+const EXTENT_BOUND = 1e9;
+
 /** Brings the whole area into view, below the controls. */
 function showArea(ctx: Ctx, k: CategoryKey): void {
   const m = ctx.nodes.filter((n) => n.area === k);
-  if (!m.length) return;
-  let x0 = 1e9;
-  let x1 = -1e9;
-  let y0 = 1e9;
-  let y1 = -1e9;
+  if (m.length === 0) return;
+  let x0 = EXTENT_BOUND;
+  let x1 = -EXTENT_BOUND;
+  let y0 = EXTENT_BOUND;
+  let y1 = -EXTENT_BOUND;
   for (const n of m) {
     x0 = Math.min(x0, n.x);
     x1 = Math.max(x1, n.x + NODEW);
@@ -26,8 +35,8 @@ function showArea(ctx: Ctx, k: CategoryKey): void {
   const r = ctx.shell.stage.getBoundingClientRect();
   const top = 72;
   const pad = 48;
-  const k2 = Math.max(KMIN, Math.min(1.1, (r.width - 2 * pad) / (x1 - x0), (r.height - top - pad) / (y1 - y0)));
-  flyTo(ctx, (x0 + x1) / 2, (y0 + y1) / 2 - top / 2 / k2, k2, 700);
+  const k2 = Math.max(KMIN, Math.min(AREA_ZOOM_MAX, (r.width - 2 * pad) / (x1 - x0), (r.height - top - pad) / (y1 - y0)));
+  flyTo(ctx, { x: (x0 + x1) / 2, y: (y0 + y1) / 2 - top / 2 / k2, k: k2 }, AREA_FLIGHT_MS);
 }
 
 /** Filters the cards to one area, or shows them all when `k` is null. */
@@ -35,9 +44,9 @@ export function setArea(ctx: Ctx, k: CategoryKey | null): void {
   ctx.area = k;
   for (const [c, b] of ctx.areaButtons) b.setAttribute("aria-pressed", c === k ? "true" : "false");
   const { clearArea, areaPill } = ctx.shell;
-  clearArea.hidden = !k;
-  areaPill.hidden = !k;
-  if (k) {
+  clearArea.hidden = k === null;
+  areaPill.hidden = k === null;
+  if (k !== null) {
     areaPill.innerHTML = "";
     const d = htmlElement("span");
     d.classList.add(hudStyles.dot);
@@ -60,12 +69,12 @@ export function bindHud(ctx: Ctx): void {
   const counts = new Map<CategoryKey, number>();
   for (const n of ctx.nodes) counts.set(n.area, (counts.get(n.area) ?? 0) + 1);
   for (const k of categoryKeys) {
-    const b = htmlElement("button", { type: "button", "aria-pressed": "false" });
+    const b = htmlElement("button", { attributes: { type: "button", "aria-pressed": "false" } });
     b.classList.add(hudStyles.legendButton);
     const d = htmlElement("span");
     d.classList.add(hudStyles.dot);
     d.style.background = categories[k].colour;
-    const count = htmlElement("span", {}, [String(counts.get(k) ?? 0)]);
+    const count = htmlElement("span", { children: [String(counts.get(k) ?? 0)] });
     count.classList.add(hudStyles.legendCount);
     b.append(d, document.createTextNode(categories[k].name), count);
     b.onclick = () => {
@@ -80,12 +89,12 @@ export function bindHud(ctx: Ctx): void {
       }
     };
     b.onmouseenter = () => {
-      if (ctx.area || ctx.selected) return;
+      if (ctx.area !== null || ctx.selected !== null) return;
       ctx.hoveredArea = k;
       render(ctx);
     };
     b.onmouseleave = () => {
-      if (ctx.hoveredArea) {
+      if (ctx.hoveredArea !== null) {
         ctx.hoveredArea = null;
         render(ctx);
       }
@@ -96,7 +105,8 @@ export function bindHud(ctx: Ctx): void {
   const keyRule = (cls: string, text: string): HTMLSpanElement => {
     const rule = htmlElement("i");
     rule.classList.add(hudStyles.keyRule, cls);
-    return htmlElement("span", {}, [rule, text]);
+
+    return htmlElement("span", { children: [rule, text] });
   };
   key.appendChild(keyRule(hudStyles.keyRulePre, "prerequisites"));
   key.appendChild(keyRule(hudStyles.keyRulePost, "dependants"));
@@ -105,7 +115,7 @@ export function bindHud(ctx: Ctx): void {
     fit(ctx);
   };
 
-  panelToggle.onclick = () => setPanel(ctx, !panel.classList.contains(states.open));
+  panelToggle.onclick = () => { setPanel(ctx, !panel.classList.contains(states.open)); };
   document.addEventListener("pointerdown", (e) => {
     if (panel.classList.contains(states.open) && !(e.target instanceof Element && hud.contains(e.target))) setPanel(ctx, false);
   });
@@ -124,7 +134,7 @@ export function bindHud(ctx: Ctx): void {
     if (e.key === "Enter") {
       const m = ctx.nodes.filter((n) => matches(ctx, n));
       const first = m[0];
-      if (first && ctx.query) select(ctx, first.id);
+      if (first !== undefined && ctx.query !== "") select(ctx, first.id);
     } else if (e.key === "Escape") {
       search.value = "";
       ctx.query = "";
@@ -135,8 +145,8 @@ export function bindHud(ctx: Ctx): void {
     b.onclick = () => {
       const m = b.getAttribute("data-m");
       if (m === "deps" || m === "time") setMode(ctx, m);
-      else throw new Error(`Unknown arrangement ${m}`);
+      else throw new Error(`Unknown arrangement ${String(m)}`);
     };
   }
-  window.addEventListener("resize", () => apply(ctx));
+  window.addEventListener("resize", () => { apply(ctx); });
 }
