@@ -121,7 +121,7 @@ describe("pins", () => {
       const page = await open(`${site.url}#${PINNED_CARD}`);
       expect(await page.locator("#pin").isEnabled()).toBe(true);
       await page.locator("#pin").click();
-      expect(await page.locator("#pin").textContent()).toBe("Unpin");
+      expect(await page.locator("#pin").textContent()).toBe("Pin");
       expect(await page.locator("#pin").getAttribute("aria-pressed")).toBe("true");
       expect(await pinned(page)).toEqual({ nodes: [PINNED_CARD], edges: [] });
       expect(new URL(page.url()).hash).toBe(`#sel=${PINNED_CARD}&pin=${PINNED_CARD}`);

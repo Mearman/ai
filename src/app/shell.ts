@@ -37,6 +37,8 @@ export interface Shell {
   readonly minimapSvg: SVGSVGElement;
   readonly endChips: HTMLDivElement;
   readonly timelineColumns: HTMLDivElement;
+  /** A polite live region that says what a pin or unpin did, for assistive technology; it is visually hidden. */
+  readonly announcer: HTMLDivElement;
 }
 
 const GRAPH_LABEL =
@@ -44,7 +46,7 @@ const GRAPH_LABEL =
 
 /** Builds the page's fixed structure inside `root` and returns handles to the parts the app drives. */
 export function buildShell(root: HTMLElement): Shell {
-  const svg = svgElement("svg", { id: "svg", role: "img", "aria-label": GRAPH_LABEL });
+  const svg = svgElement("svg", { id: "svg", role: "group", "aria-label": GRAPH_LABEL });
   svg.classList.add(graph.canvas);
   const viewport = svgElement("g", { id: "vp" }, svg);
   const edges = svgElement("g", { id: "edges" }, viewport);
@@ -135,7 +137,11 @@ export function buildShell(root: HTMLElement): Shell {
   timelineColumns.classList.add(graph.timelineColumns);
   const endChips = htmlElement("div", { attributes: { id: "eends" } });
   endChips.classList.add(graph.endChips);
-  const stage = htmlElement("div", { attributes: { id: "stage" }, children: [svg, hudElement, zoom, labels, minimap, timelineColumns, endChips] });
+  const announcer = htmlElement("div", { attributes: { id: "announce", role: "status", "aria-live": "polite" } });
+  announcer.classList.add(hud.visuallyHidden);
+  /* The controls come before the graph in the document so keyboard focus reaches them before the cards. The graph is not positioned, so
+     moving it in the document does not change what is painted over it. */
+  const stage = htmlElement("div", { attributes: { id: "stage" }, children: [hudElement, zoom, svg, labels, minimap, timelineColumns, endChips, announcer] });
   stage.classList.add(graph.stage);
   const main = htmlElement("main", { children: [stage] });
   main.classList.add(graph.main);
@@ -144,7 +150,7 @@ export function buildShell(root: HTMLElement): Shell {
   return {
     stage, svg, viewport, edges, timeline, timelineAxis, timelineEdges, edgeHits, nodes,
     hud: hudElement, search, modeButtons, themeButtons, pinButton, panelToggle, areaPill, panel, clearArea, legend, pinned, pinnedList, clearPins, key,
-    zoomIn, zoomOut, zoomFit, detailLevel, labels, minimap, minimapSvg, endChips, timelineColumns,
+    zoomIn, zoomOut, zoomFit, detailLevel, labels, minimap, minimapSvg, endChips, timelineColumns, announcer,
   };
 }
 
