@@ -24,14 +24,15 @@ Prerequisites: Node.js 22.12 or later and pnpm. Install with `pnpm install`, the
 | `pnpm check:live-pins [url]` | Opens a shared pin address on the published site (or `url`) in light and dark and checks the pins are drawn in the pin colour and listed. Not part of CI. |
 | `pnpm icons` | Renders the PNG icons in `public/` from `assets/icon.svg`. |
 | `pnpm golden:capture` | Records the rendered graph of a page into a JSON fixture (see below). |
+| `pnpm fixtures:regenerate` | Rewrites `test/golden.json` and `test/layout-original.json` from the original renderer given the stored layout. Run it after the stored layout changes. |
 
-`pnpm test:search` runs the slow layout-search tests and `pnpm precompute-layout` recomputes the stored layout. Both are long-running and are not part of CI.
+`pnpm precompute-layout` searches for a layout and prints the data module (`node scripts/precompute-layout.ts > src/data/precomputed-layout.ts`, then `pnpm fixtures:regenerate`). `pnpm test:search` runs the layout-search tests, including the one that searches again with the options stored in the layout and requires exactly the stored layout; a full search is minutes of work, so it is a separate CI job and not part of `pnpm test`.
 
 ## Architecture
 
 - `src/data/` holds the concepts, categories, prose, references, emergence years and the stored layout as typed modules.
 - `src/graph/` builds the graph (order, depth, ancestors and descendants) from the data.
-- `src/layout/` turns the graph and the stored layout into card positions and routed edge paths, with no DOM access. `src/layout/search/` is the search that produces a stored layout; it does not reproduce the current stored layout exactly (see issue 1 in this repository).
+- `src/layout/` turns the graph and the stored layout into card positions and routed edge paths, with no DOM access. `src/layout/search/` is the search that produces the stored layout. The layout records the options it was searched with, so the same code and options give the same layout again.
 - `src/visuals/` draws each concept's picture as SVG markup, and holds the colour tokens for the pictures.
 - `src/app/` is the DOM: pan and zoom, cards, the maximised card, edge labels, the timeline, search and the area filter.
 - `src/styles/` is the vanilla-extract styling. Class names are generated, so TypeScript imports them; do not write class names as strings.
@@ -40,7 +41,7 @@ The stored layout is checked against the graph by a signature, and a mismatch th
 
 ## Conventions and checks
 
-- `test/golden.json` records node positions, routed edge paths and the computed style of every card element in both colour schemes, taken from the original single-file page (commit 2961972). The tests and `scripts/compare-golden.ts` compare the build against it. A difference is a bug in the code, never a reason to edit the fixture.
+- `test/golden.json` records node positions, routed edge paths and the computed style of every card element in both colour schemes, taken from the original single-file page (commit 2961972) with the stored layout of this repository put in place of the one it shipped with, so the original renderer is the reference for the port (`scripts/original-page.ts` writes that page). The tests and `scripts/compare-golden.ts` compare the build against it. A difference is a bug in the code, never a reason to edit the fixture.
 - The page is an installable PWA. `vite-plugin-pwa` precaches every built file (page, script, stylesheet, manifest and icons) and serves the page for navigations inside `/ai/`, so it opens offline once it has loaded. A new version is fetched in the background and takes over on the next load. Edit `assets/icon.svg` and run `pnpm icons` to change the icons.
 - Pins keep a card or an edge highlighted whatever is selected or dimmed. Pin the selected card or edge with the Pin button, pin any card or edge with Shift-click, or toggle the focused card with `p`; the Areas panel lists the pins and clears them. The pins are in the address, so a link shares them: `#pin=linalg,stats&edge=prob~stats` pins two cards and one edge (an edge is `from~to`), and `sel=<id>` adds the selected card. A bare `#<id>` still selects a card, and ids that do not exist are ignored. A pin or unpin is announced through a polite status region, a pinned card's accessible name ends with "pinned", and the Pin button keeps the name "Pin" with its pressed state saying which way it toggles. `test/a11y.e2e.test.ts` runs axe on the page in both colour schemes, snapshots the accessibility tree and drives the pins from a touch screen.
 - The toolbar has an Auto, Light and Dark control. Auto follows the system setting and reacts when it changes; a choice is kept in `localStorage` and applied by `src/main.ts` before the page is built. The choice is the `data-theme` attribute on the root element, and the colour tokens in `src/styles` and `src/visuals` select on it, so Auto adds no script work to the styling.

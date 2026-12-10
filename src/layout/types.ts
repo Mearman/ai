@@ -89,9 +89,22 @@ export interface ChannelItem {
   readonly r: Route;
 }
 
+/** The settings of the search that produced a stored layout, so running it again reproduces the layout exactly. */
+export interface StoredOptions {
+  /** Pixels of edge length that one crossing is worth. */
+  readonly lambda: number;
+  /** Iterations of the slot annealing. */
+  readonly anneal: number;
+  /** Seed of the annealing's pseudo-random generator. */
+  readonly seed: number;
+  /** Whether the search moved cards between rows as well, instead of keeping the rows of `rows`. */
+  readonly freeRows: boolean;
+}
+
 /** A stored layout: the result of the search for the graph named by `sig`. */
 export interface StoredLayout {
   readonly sig: string;
+  readonly options: StoredOptions;
   readonly slots: Readonly<Record<string, number>>;
   readonly rows: Readonly<Record<string, number>>;
   readonly lanes: Readonly<Record<string, readonly [number, number]>>;
