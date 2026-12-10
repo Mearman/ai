@@ -1,4 +1,4 @@
-import { nth, lookup, R, C, L, D, A, T, G, GRID, CURVE, AXES, TOKS, rnd, flat, type Visual, type Colour } from "./helpers";
+import { nth, R, C, L, D, A, T, G, GRID, CURVE, AXES, TOKS, rnd, type Visual, type Colour } from "./helpers";
 
 export const batch3: Record<string, Visual> = {};
 
@@ -28,7 +28,7 @@ batch3.dotattn = {
 batch3.selfattn = {
   cap: "Every token attends to every other token in the same sequence at once. The highlighted token (pink) reads all four others with no step-by-step recurrence.",
   draw: function(){
-    let o=[], xs=[40,100,160,220,280], y=110, i, j;
+    const o=[], xs=[40,100,160,220,280], y=110; let i, j;
     for(i=0;i<5;i++) for(j=i+1;j<5;j++){
       const hi=(i===2||j===2), mx=(nth(xs, i)+nth(xs, j))/2, h=14+(nth(xs, j)-nth(xs, i))*0.3;
       o.push(D("M"+xs[i]+","+(y-12)+" Q"+mx+","+(y-12-h*1.6)+" "+xs[j]+","+(y-12),{s:hi?"d":"mut",sw:hi?2.5:1.5,op:hi?1:0.55}));
@@ -80,7 +80,7 @@ batch3.mha = {
 batch3.posenc = {
   cap: "Each position gets a vector of sines and cosines at different frequencies (fast on top, slow below). The column of values at a position is its unique fingerprint added to the token.",
   draw: function(){
-    let o=[], x0=30, w=250, h=20, fr=[8,4,2,1], k;
+    const o=[], x0=30, w=250, h=20, fr=[8,4,2,1];
     fr.forEach(function(f,i){
       const y=22+i*30;
       o.push(L({ x1: x0, y1: y+h/2, x2: x0+w, y2: y+h/2 },{s:"mut",sw:1,op:0.5}));
@@ -118,7 +118,7 @@ batch3.rope = {
 batch3.ffn = {
   cap: "Each token's vector is expanded to a much wider hidden layer (about 4x, or gated SwiGLU), passed through a nonlinearity, then projected back down. Most parameters live here.",
   draw: function(){
-    let o=[], i, j;
+    const o=[];
     o.push(GRID({ x: 24, y: 52, rows: 4, cols: 1, cw: 22, ch: 14 },function(){return {f:"a"};},{gap:2}), T(35,46,"d",{fs:11,b:1}));
     o.push(GRID({ x: 126, y: 20, rows: 4, cols: 4, cw: 16, ch: 16 },function(r,c){return {f:"b",op:(r*4+c)%3===0?0.25:0.9};},{gap:2}), T(160,14,"4d",{fs:11,b:1}));
     o.push(GRID({ x: 262, y: 52, rows: 4, cols: 1, cw: 22, ch: 14 },function(){return {f:"c"};},{gap:2}), T(273,46,"d",{fs:11,b:1}));
@@ -152,7 +152,6 @@ batch3.block.draw=function(){
   o.push(A({ x1: 60, y1: 142, x2: 60, y2: 16 },{s:"mut",sw:3,hs:8}));
   function box(y: number,t: string,f: Colour){ o.push(R({ x: 110, y, w: 100, h: 17 },{f:f,rx:5,s:f==="card"?"ink":null,sw:1.5}), T(160,y+12.5,t,{fs:10,f:f==="card"?"ink":"bg"})); }
   function add(y: number){ o.push(C(60,y,8,{f:"card",s:"ink",sw:1.5}), T(60,y+4,"+",{fs:12,b:1})); }
-  function skip(y1: number,y2: number){ o.push(D("M60,"+y1+" L60,"+y1+" L82,"+y1,{s:"ink",sw:1.5,dash:"3 3"})); }
   o.push(L({ x1: 60, y1: 122, x2: 160, y2: 122 },{s:"ink",sw:1.5,dash:"3 3"}), L({ x1: 160, y1: 122, x2: 160, y2: 118 },{s:"ink",sw:1.5,dash:"3 3"}));
   box(102,"Norm","card"); box(80,"Attention","a"); add(70);
   o.push(L({ x1: 160, y1: 102, x2: 160, y2: 97 },{s:"ink"}), L({ x1: 160, y1: 80, x2: 160, y2: 70 },{s:"ink",sw:1.5}), A({ x1: 160, y1: 70, x2: 69, y2: 70 },{s:"ink",sw:1.5,hs:6}));
@@ -225,7 +224,7 @@ batch3.block.cap="One block: normalize, attention, add the input back (residual)
 batch3.transformer = {
   cap: "Original encoder-decoder: the encoder reads the whole input (blue); the decoder (amber) writes the output one token at a time and consults the encoder through cross-attention.",
   draw: function(){
-    let o=[], i;
+    const o=[]; let i;
     o.push(R({ x: 30, y: 22, w: 80, h: 100 },{f:"card",s:"a",sw:2.5,rx:8}), R({ x: 190, y: 22, w: 80, h: 100 },{f:"card",s:"b",sw:2.5,rx:8}));
     for(i=0;i<3;i++){ o.push(R({ x: 40, y: 30+i*30, w: 60, h: 22 },{f:"a",rx:4,op:0.8}), R({ x: 200, y: 30+i*30, w: 60, h: 22 },{f:"b",rx:4,op:0.8})); }
     o.push(A({ x1: 110, y1: 62, x2: 190, y2: 62 },{s:"e",sw:3,hs:9}), T(150,54,"cross-attn",{fs:9,f:"e",b:1}));
@@ -240,13 +239,12 @@ batch3.transformer = {
 batch3.unembed = {
   cap: "The final hidden vector is normalized, multiplied by a (vocab x d) matrix, and each vocabulary word gets a logit. Often this matrix is the same table used to embed input tokens.",
   draw: function(){
-    let o=[], words=["the","cat","sat","dog","on"], lg=[1.2,3.1,0.4,2.2,-0.5], i;
+    const o=[], words=["the","cat","sat","dog","on"], lg=[1.2,3.1,0.4,2.2,-0.5];
     o.push(GRID({ x: 14, y: 40, rows: 5, cols: 1, cw: 20, ch: 14 },function(){return {f:"a"};},{gap:2}), T(24,32,"h",{fs:11,b:1}));
     o.push(A({ x1: 40, y1: 70, x2: 56, y2: 70 },{s:"ink",hs:6}), R({ x: 58, y: 52, w: 32, h: 36 },{f:"card",s:"ink",sw:1.5,rx:5}), T(74,74,"norm",{fs:9}));
     o.push(A({ x1: 92, y1: 70, x2: 106, y2: 70 },{s:"ink",hs:6}));
     o.push(GRID({ x: 108, y: 32, rows: 5, cols: 4, cw: 10, ch: 14 },function(r,c){return {f:"e",op:0.25+0.7*rnd(r*4+c+9)};},{gap:1.5}), T(131,26,"W_U",{fs:10,b:1}));
     o.push(A({ x1: 164, y1: 70, x2: 186, y2: 70 },{s:"ink",hs:6}));
-    const mx=3.1;
     words.forEach(function(w,k){ const y=30+k*20, bw=Math.max(3,(nth(lg, k)+1)*22/1); o.push(R({ x: 210, y, w: bw, h: 14 },{f:k===1?"c":"mut",rx:3}), T(206,y+11,w,{a:"e",fs:9}), T(214+bw,y+11,nth(lg, k).toFixed(1),{a:"s",fs:9})); });
     o.push(T(240,24,"logits",{fs:10,b:1}));
     o.push(D("M122,112 Q122,128 80,128 L40,128",{s:"e",sw:1.5,dash:"3 3"}), T(160,138,"tied with embedding table",{fs:9,f:"e"}));
@@ -258,7 +256,7 @@ batch3.unembed = {
 batch3.decoder = {
   cap: "Tokens are embedded, pass up through N causal blocks, and the last position's output predicts the next token. That token is appended and the loop repeats.",
   draw: function(){
-    let o=[], i;
+    const o=[]; let i;
     o.push(TOKS(30,112,["The","cat","sat"],{w:40,h:20,f:"card",fs:10}));
     for(i=0;i<3;i++) o.push(A({ x1: 50+i*44, y1: 110, x2: 50+i*44, y2: 100 },{s:"mut",sw:1.5,hs:4}));
     o.push(R({ x: 24, y: 56, w: 140, h: 44 },{f:"card",s:"ink",sw:1.5,rx:6}));
@@ -277,10 +275,10 @@ batch3.decoder = {
 batch3.encoder = {
   cap: "A random token is hidden ([MASK]) and the model fills it in using context from both sides, since attention here is bidirectional. Good for understanding and embeddings, not for writing.",
   draw: function(){
-    let o=[], xs=[20,76,132,188,244], t=["The","[MASK]","sat","on","mat"], i;
+    const o=[], xs=[20,76,132,188,244], t=["The","[MASK]","sat","on","mat"]; let i;
     for(i=0;i<5;i++){ o.push(R({ x: nth(xs, i), y: 96, w: 48, h: 24 },{f:i===1?"b":"card",s:"ink",sw:1.5,rx:5})); o.push(T(nth(xs, i)+24,112,nth(t, i),{fs:10,b:i===1})); }
     o.push(D("M44,92 Q64,60 100,92",{s:"a",sw:0}), A({ x1: 44, y1: 92, x2: 82, y2: 70 },{s:"a",sw:2.5,hs:7}));
-    [[44,92],[156,92],[212,92],[268,92]].forEach(function(p,k){ o.push(A({ x1: nth(p, 0), y1: nth(p, 1), x2: 100, y2: 76 },{s:"a",sw:2.5,hs:6})); });
+    [[44,92],[156,92],[212,92],[268,92]].forEach(function(p){ o.push(A({ x1: nth(p, 0), y1: nth(p, 1), x2: 100, y2: 76 },{s:"a",sw:2.5,hs:6})); });
     o.push(R({ x: 78, y: 44, w: 48, h: 22 },{f:"b",rx:5}), T(102,59,"cat",{fs:11,b:1,f:"ink"}));
     o.push(T(240,40,"sees left and",{fs:10}), T(240,54,"right context",{fs:10}));
     o.push(T(160,152,"bidirectional: no causal mask",{fs:10}));
@@ -294,7 +292,7 @@ batch3.gqa = {
   draw: function(){
     const o=[], cfg=[[4,"MHA",[0,1,2,3]],[2,"GQA",[0,0,1,1]],[1,"MQA",[0,0,0,0]]] as const;
     cfg.forEach(function(c,k){
-      let x0=22+k*100, kvx: number[]=[], i;
+      const x0=22+k*100, kvx: number[]=[]; let i;
       for(i=0;i<c[0];i++) kvx.push(x0+(c[0]===1?33:i*(66/(c[0]-1))));
       for(i=0;i<4;i++){ const qx=x0+i*22; o.push(L({ x1: qx, y1: 50, x2: nth(kvx, nth(c[2], i)), y2: 98 },{s:"mut",sw:1.5})); }
       for(i=0;i<4;i++) o.push(C(x0+i*22,44,8,{f:"a",s:"ink",sw:1.5}));
@@ -344,7 +342,7 @@ batch3.sparseattn = {
 batch3.linattn = {
   cap: "Tokens stream into a fixed-size state matrix S (it only ever gets updated), so memory stays flat. Softmax attention's KV cache grows with every token (bars below).",
   draw: function(){
-    let o=[], i;
+    const o=[]; let i;
     for(i=0;i<4;i++) o.push(R({ x: 14+i*30, y: 26, w: 24, h: 20 },{f:"card",s:"ink",sw:1.5,rx:4}), A({ x1: 26+i*30, y1: 48, x2: 26+i*30, y2: 56+0 },{s:"mut",sw:1.5,hs:4}));
     o.push(R({ x: 60, y: 58, w: 60, h: 40 },{f:"c",rx:6,op:0.35,s:"c",sw:2}), T(90,84,"S",{fs:16,b:1}));
     o.push(L({ x1: 30, y1: 56, x2: 120, y2: 56 },{s:"c",sw:2}));
@@ -361,7 +359,7 @@ batch3.linattn = {
 batch3.ssm = {
   cap: "A hidden state h is updated left to right: h_t = A·h_(t-1) + B·x_t. In Mamba the gate (pink dot) depends on the input, deciding how much to keep or overwrite.",
   draw: function(){
-    let o=[], xs=[30,100,170,240], i, g=[0.9,0.3,0.8,0.5];
+    const o=[], xs=[30,100,170,240]; let i; const g=[0.9,0.3,0.8,0.5];
     for(i=0;i<4;i++){
       o.push(R({ x: nth(xs, i), y: 62, w: 44, h: 30 },{f:"a",rx:7,op:0.5+0.1*i}), T(nth(xs, i)+22,82,"h"+(i+1),{fs:11,b:1,f:"ink"}));
       if(i<3) o.push(A({ x1: nth(xs, i)+44, y1: 77, x2: nth(xs, i+1), y2: 77 },{s:"ink",sw:1+nth(g, i)*3,hs:6}));
@@ -378,7 +376,7 @@ batch3.ssm = {
 batch3.moe = {
   cap: "A router scores 4 expert FFNs for the token and sends it only to the top 2 (green, weights 0.6 and 0.4). The other experts do no work, so compute stays small while parameters are many.",
   draw: function(){
-    let o=[], ex=[0.5,0.1,0.3,0.1], i;
+    const o=[]; let i;
     o.push(R({ x: 10, y: 64, w: 30, h: 28 },{f:"card",s:"ink",sw:1.5,rx:5}), T(25,82,"tok",{fs:10}));
     o.push(A({ x1: 40, y1: 78, x2: 64, y2: 78 },{s:"ink",hs:6}), R({ x: 66, y: 62, w: 44, h: 32 },{f:"d",rx:6}), T(88,82,"router",{fs:10,f:"bg"}));
     const sel=[0,2];
@@ -414,7 +412,7 @@ batch3.flash = {
 batch3.longctx = {
   cap: "Position interpolation squeezes the long range back into the trained one: with a 4x longer sequence, each position is divided by 4. Training then steps up in stages (4k, 32k, 128k).",
   draw: function(){
-    let o=[], i;
+    const o=[]; let i;
     o.push(R({ x: 20, y: 22, w: 60, h: 14 },{f:"a",rx:3}), T(20,18,"trained: 0..4k",{a:"s",fs:10}));
     o.push(R({ x: 20, y: 60, w: 240, h: 14 },{f:"b",rx:3,op:0.5}), T(262,86,"target: 0..16k",{a:"e",fs:10}));
     for(i=0;i<=4;i++){ const tx=20+i*60; o.push(L({ x1: tx, y1: 74, x2: 20+i*15, y2: 36 },{s:"e",sw:1.8,op:0.8}), L({ x1: tx, y1: 60, x2: tx, y2: 74 },{s:"ink",sw:1.5})); }
@@ -429,7 +427,7 @@ batch3.longctx = {
 batch3.vit = {
   cap: "The image is cut into a grid of patches; each patch is flattened into a vector and treated as a token (plus a class token), then fed to the same transformer used for text.",
   draw: function(){
-    let o=[], i, cols=["a","b","c","d","e"] as const;
+    const o=[]; let i; const cols=["a","b","c","d","e"] as const;
     o.push(R({ x: 14, y: 18, w: 70, h: 70 },{f:"card",s:"ink",sw:2,rx:3}));
     o.push(GRID({ x: 16, y: 20, rows: 3, cols: 3, cw: 22, ch: 22 },function(r,c){ return {f:cols[(r*3+c)%5],op:0.35+0.5*rnd(r*3+c+1)}; },{gap:2,rx:2}));
     o.push(A({ x1: 90, y1: 53, x2: 110, y2: 53 },{s:"ink",hs:6}), T(100,44,"flatten",{fs:8}));
@@ -446,13 +444,12 @@ batch3.vit = {
 batch3.pretrain = {
   cap: "At every position the model predicts a distribution over the next token. The loss is -log of the probability given to the true next word (green); training pushes that bar up.",
   draw: function(){
-    let o=[], t=["The","cat","sat","on"], nx=["cat","sat","on","mat"], p=[0.5,0.3,0.6,0.2], i;
+    const o=[], t=["The","cat","sat","on"], nx=["cat","sat","on","mat"], p=[0.5,0.3,0.6,0.2]; let i;
     for(i=0;i<4;i++){
       const x=20+i*72;
       o.push(R({ x, y: 14, w: 56, h: 20 },{f:"card",s:"ink",sw:1.5,rx:4}), T(x+28,28,nth(t, i),{fs:10}));
       o.push(A({ x1: x+28, y1: 36, x2: x+28, y2: 50 },{s:"mut",sw:1.5,hs:5}));
       o.push(R({ x: x+4, y: 52, w: 48, h: 28 },{f:"card",s:"mut",rx:4}));
-      const hs=[0.5,0.3,0.2];
       o.push(R({ x: x+9, y: 72-nth(p, i)*18, w: 10, h: nth(p, i)*18 },{f:"c",rx:1}), R({ x: x+22, y: 72-(1-nth(p, i))*8, w: 10, h: (1-nth(p, i))*8 },{f:"mut"}), R({ x: x+35, y: 72-(1-nth(p, i))*5, w: 10, h: (1-nth(p, i))*5 },{f:"mut"}));
       o.push(A({ x1: x+28, y1: 84, x2: x+28, y2: 98 },{s:"mut",sw:1.5,hs:5}));
       o.push(R({ x, y: 100, w: 56, h: 20 },{f:"c",rx:4,op:0.25,s:"c"}), T(x+28,114,nth(nx, i),{fs:10,b:1}));
@@ -483,7 +480,7 @@ batch3.flops = {
 batch3.scaling = {
   cap: "Left: on log-log axes loss falls along a straight line as compute grows (a power law). Right: compute-optimal training uses D ~ 20N (green line); small models are deliberately trained far above it (amber).",
   draw: function(){
-    let o=[], i;
+    const o=[]; let i;
     o.push(AXES({ x: 20, y: 18, w: 130, h: 100 }));
     o.push(L({ x1: 26, y1: 30, x2: 146, y2: 100 },{s:"mut",sw:2,dash:"5 4"}));
     for(i=0;i<6;i++){ const t=i/5.4; o.push(C(30+t*110,34+t*66+(rnd(i+5)-0.5)*4,4,{f:"a",s:"ink",sw:1})); }
@@ -501,7 +498,7 @@ batch3.scaling = {
 batch3.mixedprec = {
   cap: "Fewer bits per number (top) means less memory and faster math. Training keeps an fp32 master copy of the weights, computes forward/backward in bf16, then applies the update to the fp32 copy.",
   draw: function(){
-    let o=[], i;
+    const o=[];
     ([[32,"fp32","mut"],[16,"bf16","a"],[8,"fp8","c"]] as const).forEach(function(b,k){ o.push(R({ x: 40, y: 18+k*18, w: b[0]*3.2, h: 12 },{f:b[2],rx:3}), T(36,28+k*18,b[1],{a:"e",fs:10}), T(46+b[0]*3.2,28+k*18,b[0]+" bit",{a:"s",fs:9})); });
     o.push(R({ x: 24, y: 86, w: 76, h: 34 },{f:"mut",op:0.5,rx:6,s:"ink"}), T(62,107,"fp32 master",{fs:10,b:1}));
     o.push(R({ x: 124, y: 86, w: 70, h: 34 },{f:"a",rx:6}), T(159,107,"bf16 copy",{fs:10,b:1,f:"bg"}));
@@ -517,7 +514,7 @@ batch3.mixedprec = {
 batch3.gradaccum = {
   cap: "Four small micro-batches each compute a gradient; the gradients are summed in a buffer, and the weights are updated only once, as if one batch 4x larger had been used.",
   draw: function(){
-    let o=[], i, hs=[10,16,8,14];
+    const o=[]; let i; const hs=[10,16,8,14];
     for(i=0;i<4;i++){
       const x=14+i*52;
       o.push(R({ x, y: 16, w: 40, h: 22 },{f:"card",s:"ink",sw:1.5,rx:4}), T(x+20,31,"mb"+(i+1),{fs:10}));

@@ -1,4 +1,4 @@
-import { nth, lookup, R, C, L, P, D, A, T, GRID, CURVE, AXES, type Visual, type Markup } from "./helpers";
+import { nth, R, C, L, P, D, A, T, GRID, CURVE, AXES, type Visual, type Markup } from "./helpers";
 
 export const batch4: Record<string, Visual> = {};
 

@@ -1,4 +1,4 @@
-import { nth, lookup, R, C, L, P, D, A, T, GRID, BARS, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
+import { nth, R, C, L, P, D, A, T, GRID, BARS, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
 
 export const batch5: Record<string, Visual> = {};
 
@@ -26,15 +26,15 @@ batch5.beam = {
   cap: "Beam width k=2: at every step expand all kept sequences, score them by total log-probability, and keep only the best 2 (green). Pruned branches (dashed) are dropped.",
   draw: function(){
     const o=[], n=function(x: number,y: number,s: string,keep: number){ o.push(R({ x: x-20, y: y-10, w: 40, h: 20 },{f:keep?"c":"card",s:keep?"ink":"mut",sw:keep?1.5:1.5,rx:5,op:keep?0.9:1,dash:keep?null:"3 3"})); o.push(T(x,y+4,s,{fs:10,f:keep?"ink":"mut"})); };
-    const e=function(x1: number,y1: number,x2: number,y2: number,k: number){ o.push(L({ x1, y1, x2: x2-20, y2 },{s:k?"ink":"mut",sw:k?2:1.5,dash:k?null:"3 3"})); };
+    const e=function([x1,y1]: Point,[x2,y2]: Point,k: number){ o.push(L({ x1, y1, x2: x2-20, y2 },{s:k?"ink":"mut",sw:k?2:1.5,dash:k?null:"3 3"})); };
     // root
     o.push(C(30,75,8,{f:"b",s:"ink",sw:1.5}));
     const l1=[[100,35,"-0.4",1],[100,75,"-0.9",1],[100,115,"-2.3",0]] as const;
-    l1.forEach(function(q){ e(38,75,q[0],q[1],q[3]); });
+    l1.forEach(function(q){ e([38,75],[q[0],q[1]],q[3]); });
     l1.forEach(function(q){ n(q[0],q[1],q[2],q[3]); });
     const l2=[[200,20,"-0.7",1],[200,50,"-1.6",0],[200,75,"-1.1",1],[200,105,"-2.5",0]] as const;
     const par=[0,0,1,1];
-    l2.forEach(function(q,i){ const p=nth(l1, nth(par, i)); e(p[0]+20,p[1],q[0],q[1],q[3]); });
+    l2.forEach(function(q,i){ const p=nth(l1, nth(par, i)); e([p[0]+20,p[1]],[q[0],q[1]],q[3]); });
     l2.forEach(function(q){ n(q[0],q[1],q[2],q[3]); });
     o.push(T(100,138,"step 1",{fs:10,f:"mut"}), T(200,138,"step 2",{fs:10,f:"mut"}));
     o.push(T(275,45,"keep",{fs:11,f:"c",b:1}), T(275,60,"best 2",{fs:11,f:"c",b:1}));
@@ -91,16 +91,14 @@ batch5.contbatch = {
   cap: "Rows are GPU batch slots, time runs right. Static batching (top) idles until the longest request ends; continuous batching (bottom) slots a new request in the moment one finishes, so every weight read serves a full batch.",
   draw: function(){
     const o=[], cs=["a","b","c","d","e"] as const;
-    const st=[[[0,50,0],[0,90,1]],[[0,120,2]],[[0,70,3]]];
     o.push(T(14,17,"static",{fs:10,f:"mut",a:"s",b:1}));
     [[0,60,0],[0,120,1],[0,90,2]].forEach(function(q,i){
       const y=22+i*13; o.push(R({ x: 30, y, w: nth(q, 1)*1.7, h: 10 },{f:cs[nth(q, 2)],rx:2}));
       if(nth(q, 1)<120) o.push(R({ x: 30+nth(q, 1)*1.7, y, w: (120-nth(q, 1))*1.7, h: 10 },{s:"mut",sw:1,rx:2,dash:"2 2"}));
     });
     o.push(T(14,82,"continuous",{fs:10,f:"mut",a:"s",b:1}));
-    const rows=[[[60,0],[40,3],[20,4]],[[120,1]],[[90,2],[30,4]]];
     const rows2=[[[60,0],[60,3]],[[120,1]],[[90,2],[30,4]]];
-    rows2.forEach(function(r,i){ let x=30,y=88+i*13; r.forEach(function(s){ o.push(R({ x: x+0.5, y, w: nth(s, 0)*1.7-1, h: 10 },{f:cs[nth(s, 1)],rx:2})); x+=nth(s, 0)*1.7; }); });
+    rows2.forEach(function(r,i){ let x=30; const y=88+i*13; r.forEach(function(s){ o.push(R({ x: x+0.5, y, w: nth(s, 0)*1.7-1, h: 10 },{f:cs[nth(s, 1)],rx:2})); x+=nth(s, 0)*1.7; }); });
     o.push(L({ x1: 30+120*1.7, y1: 20, x2: 30+120*1.7, y2: 126 },{s:"mut",sw:1.5,dash:"4 3"}));
     o.push(T(30+120*1.7,138,"same time",{fs:9,f:"mut"}));
     o.push(T(250,56,"idle",{fs:10,f:"mut"}));
@@ -113,7 +111,7 @@ batch5.contbatch = {
 batch5.paged = {
   cap: "A sequence's KV cache is split into fixed-size blocks (left). A block table maps them to any free physical blocks (right), like OS virtual memory, so there is no fragmentation. Another request can share blocks.",
   draw: function(){
-    const o=[], f=function(i: number){return (["a","b","a","mut","b","a","mut","b"] as const)[i];};
+    const o=[];
     o.push(T(44,20,"logical",{fs:10,f:"mut"}));
     [0,1,2].forEach(function(i){ o.push(R({ x: 22, y: 28+i*26, w: 44, h: 20 },{f:"a",rx:3}), T(44,42+i*26,"blk "+i,{fs:9})); });
     [0,1].forEach(function(i){ o.push(R({ x: 22, y: 28+(i+3)*26, w: 44, h: 20 },{f:"b",rx:3,op:0.0})); });
@@ -121,13 +119,12 @@ batch5.paged = {
     const map=[4,2,0];
     const gx=214, gy=28;
     map.forEach(function(m,i){
-      const cx=gx+(m%2)*52+22, cy=gy+Math.floor(m/2)*26+10;
+      const cy=gy+Math.floor(m/2)*26+10;
       o.push(R({ x: 100, y: 28+i*26, w: 32, h: 20 },{f:"card",s:"ink",sw:1.5,rx:3}), T(116,42+i*26,String(m),{fs:10}));
       o.push(L({ x1: 66, y1: 38+i*26, x2: 100, y2: 38+i*26 },{s:"mut",sw:1.5}));
       o.push(L({ x1: 132, y1: 38+i*26, x2: gx+(m%2)*52, y2: cy },{s:"a",sw:1.5}));
     });
     o.push(T(gx+50,20,"physical memory",{fs:10,f:"mut"}));
-    const owner=[ "a","b","a","e","e","a","b","mut"] as const;
     for(let m=0;m<8;m++){
       const x=gx+(m%2)*52, y=gy+Math.floor(m/2)*26;
       const used=[0,1,2,4,5].includes(m);
@@ -145,7 +142,7 @@ batch5.paged = {
 batch5.prefix = {
   cap: "Three requests share the same long system prompt (green). Its keys and values are computed once and cached; later requests reuse them and only compute their own new tokens (colored).",
   draw: function(){
-    const o=[], cs=["a","b","d"] as const;
+    const o=[];
     o.push(R({ x: 24, y: 30, w: 150, h: 22 },{f:"c",rx:4}), T(99,45,"system prompt  (computed)",{fs:10}));
     o.push(R({ x: 176, y: 30, w: 30, h: 22 },{f:"a",rx:4}), R({ x: 208, y: 30, w: 22, h: 22 },{f:"a",rx:4,op:0.6}));
     o.push(R({ x: 24, y: 64, w: 150, h: 22 },{f:"card",s:"c",sw:2,rx:4,dash:"4 3"}), T(99,79,"reuse from cache",{fs:10,f:"c"}));
@@ -167,7 +164,7 @@ batch5.quant = {
     for(let i=0;i<n;i++){ const x=x0+i*w/(n-1); o.push(L({ x1: x, y1: 40, x2: x, y2: 60 },{s:"mut",sw:1.5})); }
     o.push(L({ x1: x0, y1: 50, x2: x0+w, y2: 50 },{s:"mut",sw:1}));
     const vals=[0.07,0.21,0.34,0.52,0.66,0.79,0.93];
-    vals.forEach(function(v,i){
+    vals.forEach(function(v){
       const x=x0+v*w, q=x0+Math.round(v*(n-1))/(n-1)*w;
       o.push(C(x,30,4,{f:"a"}), L({ x1: x, y1: 34, x2: q, y2: 48 },{s:"a",sw:1.5,dash:"2 2"}), C(q,50,3.5,{f:"b"}));
     });
@@ -183,7 +180,7 @@ batch5.quant = {
 batch5.spec = {
   cap: "A cheap draft model guesses 4 tokens (amber). The big model scores all of them in one pass: the first 3 match what it would have produced (green), the 4th does not (pink) and is replaced. Output is identical to the big model alone.",
   draw: function(){
-    const o=[], ws=["the","cat","sat","in"], fx=["the","cat","sat","on"];
+    const o=[], ws=["the","cat","sat","in"];
     o.push(R({ x: 20, y: 24, w: 50, h: 26 },{f:"b",rx:5}), T(45,41,"draft",{fs:11,b:1}));
     ws.forEach(function(w,i){ const x=90+i*52; o.push(R({ x, y: 26, w: 44, h: 22 },{f:"b",s:"ink",sw:1.5,rx:4,op:0.6}), T(x+22,41,w,{fs:11})); if(i<3) o.push(A({ x1: x+44, y1: 37, x2: x+52, y2: 37 },{s:"mut",sw:1.5,hs:4})); });
     o.push(T(160,68,"proposes 4 tokens quickly",{fs:10,f:"mut"}));
@@ -355,10 +352,6 @@ batch5.agents = {
   cap: "An agent repeats a loop: plan, act with a tool, observe the result, then revise the plan. A memory store sits in the middle, and the loop ends when the goal is met or it recovers from an error.",
   draw: function(){
     const o=[], cx=160, cy=76, r=48;
-    const nodes=[["plan","e",0],["act","b",90],["observe","c",180],["revise","d",270]] as const;
-    nodes.forEach(function(n,i){
-      const a=(n[2]-90)*Math.PI/180, x=cx+r*1.6*Math.cos(a), y=cy+r*Math.sin(a)*1.0;
-    });
     const ang=[-90,0,90,180];
     const pos=ang.map(function(d){ const a=d*Math.PI/180;
 
@@ -399,7 +392,6 @@ batch5.ctxeng = {
     const o=[], parts=[["rules","e",34],["memory","a",44],["retrieved","c",74],["tool out","b",52],["recent chat","d",40]] as const;
     o.push(R({ x: 14, y: 34, w: 246, h: 44 },{f:"card",s:"ink",sw:2,rx:6}));
     let x=18; parts.forEach(function(p){ const w=p[2]*0.93; o.push(R({ x, y: 38, w: w-2, h: 36 },{f:p[1],rx:3,op:0.85})); x+=w; });
-    parts.forEach(function(p,i){ });
     o.push(T(137,96,"fixed context window (budget)",{fs:10,f:"mut"}));
     o.push(T(34,58,"rules",{fs:9}), T(78,58,"memory",{fs:9}), T(150,58,"retrieved",{fs:9}), T(212,58,"tools",{fs:9}));
     o.push(R({ x: 264, y: 38, w: 0.1, h: 36 },{f:"c"}));
@@ -525,7 +517,7 @@ batch5.interp = {
     const ys=[28,48,68,88,108,128];
     o.push(C(176,60,0.1,{}));
     [0,1].forEach(function(i){ o.push(C(180,60+i*30,7,{f:"card",s:"ink",sw:1.5})); });
-    ys.forEach(function(y,i){ const on=(i==1||i==4); [0,1].forEach(function(j){ o.push(L({ x1: 187, y1: 60+j*30, x2: 276, y2: y },{s:"mut",sw:1,op:0.4})); }); });
+    ys.forEach(function(y){ [0,1].forEach(function(j){ o.push(L({ x1: 187, y1: 60+j*30, x2: 276, y2: y },{s:"mut",sw:1,op:0.4})); }); });
     ys.forEach(function(y,i){ const on=(i==1||i==4); o.push(C(282,y,7,{f:on?(i==1?"b":"a"):"card",s:"ink",sw:1.5})); });
     o.push(T(282,142,"sparse units",{fs:10,f:"mut"}));
 

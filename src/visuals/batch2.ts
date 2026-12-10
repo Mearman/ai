@@ -105,7 +105,7 @@ batch2.autodiff = {
 batch2.init = {
   cap: "Typical activation size layer by layer (bars). Weights too large blow up, too small die out, and variance-matched scaling (std ~ sqrt(2/fan_in)) keeps every layer at the same size.",
   draw: function(){
-    const out=[], rows=[["too large",44,function(i: number){return 5*Math.pow(1.7,i);},"d"],["scaled (He)",74,function(i: number){return 16;},"c"],["too small",104,function(i: number){return 22*Math.pow(0.55,i);},"b"]] as const;
+    const out=[], rows=[["too large",44,function(i: number){return 5*Math.pow(1.7,i);},"d"],["scaled (He)",74,function(){return 16;},"c"],["too small",104,function(i: number){return 22*Math.pow(0.55,i);},"b"]] as const;
     rows.forEach(function(r){
       const base=r[1]+12;
       out.push(T(12,base-8,r[0],{fs:10,a:"s",f:"mut"}));
@@ -123,7 +123,7 @@ batch2.norm = {
   cap: "One token's 5 activations: wildly different scales on the left; dividing by their RMS (8.1) gives values around +-1 on the right. Pre-norm places this before each sublayer.",
   draw: function(){
     const out=[], v=[8,-4,12,2,-10], rms=Math.sqrt(v.reduce(function(s,a){return s+a*a;},0)/5);
-    const zl=62, zr=62;
+    const zl=62;
     function bars(x0: number,sc: number,vals: readonly number[],f: Colour){ vals.forEach(function(a: number,i: number){ const h=a*sc; out.push(R({ x: x0+i*20, y: h>=0?zl-h:zl, w: 14, h: Math.abs(h) },{f:f,rx:2})); }); out.push(L({ x1: x0-4, y1: zl, x2: x0+98, y2: zl },{s:"mut",sw:1.5})); }
     bars(20,1.8,v,"b");
     bars(196,13,v.map(function(a){return a/rms;}),"a");
@@ -298,7 +298,7 @@ batch2.lrsched = {
     const out=[], x0=28,y0=20,w=268,h=104, wu=0.1;
     out.push(R({ x: x0, y: y0, w: w*wu, h },{f:"b",op:0.18,rx:0}));
     out.push(AXES({ x: x0, y: y0, w, h }));
-    out.push(CURVE({ x: x0, y: y0, w, h },function(t){ return t<wu?t/wu:1-(1-0.1)*0+0*0 - 0; },{s:"none",sw:0}));
+    out.push(CURVE({ x: x0, y: y0, w, h },function(t){ return t<wu?t/wu:1; },{s:"none",sw:0}));
     out.push(CURVE({ x: x0, y: y0, w, h },function(t){ if(t<wu) return t/wu; const u=(t-wu)/(1-wu);
 
  return 0.1+0.9*0.5*(1+Math.cos(Math.PI*u)); },{s:"a",sw:3}));

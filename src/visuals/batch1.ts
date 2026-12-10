@@ -1,10 +1,10 @@
-import { nth, lookup, DET, R, C, E, L, P, D, A, T, GRID, BARS, CURVE, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
+import { nth, lengthOrOne, DET, R, C, E, L, P, D, A, T, GRID, BARS, CURVE, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
 
 export const batch1: Record<string, Visual> = {};
 
-function head(x: number,y: number,ux: number,uy: number,col?: Colour){ const l=Math.hypot(ux,uy)||1; ux/=l; uy/=l; const bx=x-ux*8,by=y-uy*8,px=-uy*4.5,py=ux*4.5;
+function head([x,y]: Point,[dx,dy]: Point,col?: Colour){ const l=lengthOrOne(dx,dy), ux=dx/l, uy=dy/l; const bx=x-ux*8,by=y-uy*8,px=-uy*4.5,py=ux*4.5;
 
-  return P([[x,y],[bx+px,by+py],[bx-px,by-py]],{closed:true,f:col||"ink"}); }
+  return P([[x,y],[bx+px,by+py],[bx-px,by-py]],{closed:true,f:col??"ink"}); }
 function clamp(v: number,a: number,b: number){ return Math.max(a,Math.min(b,v)); }
 
 batch1.linalg = {
@@ -67,7 +67,7 @@ batch1.stats = {
     const out=[], x=20,w=280,y=20,h=105, s=0.17, g=function(t: number,sg: number){return Math.exp(-Math.pow((t-0.5)/sg,2)/2);};
     out.push(L({ x1: x, y1: y+h, x2: x+w, y2: y+h },{s:"mut",sw:1.5}));
     out.push(CURVE({ x, y, w, h },function(t){return 0.45*g(t,s);},{s:"a",sw:2.5}));
-    out.push(CURVE({ x, y, w, h },function(t){return 1.0*g(t,s/Math.sqrt(5));},{s:"c",sw:2.5}));
+    out.push(CURVE({ x, y, w, h },function(t){return g(t,s/Math.sqrt(5));},{s:"c",sw:2.5}));
     out.push(L({ x1: 160, y1: y+4, x2: 160, y2: y+h+8 },{s:"ink",sw:1.5,dash:"4 3"}));
     for(let i=0;i<6;i++){ const t=0.5+(rnd(i+11)-0.5)*0.62; out.push(C(x+t*w,y+h+9,4,{f:"a"})); }
     out.push(C(x+0.5*w+6,y+h+9,4,{f:"c",s:"ink",sw:1}));
@@ -97,8 +97,8 @@ batch1.optim = {
   cap: "Contours are equal-loss rings. The gradient (pink) points uphill, so we step the opposite way (green), toward the minimum. Too large a step overshoots and zig-zags across the narrow valley.",
   draw: function(){
     const out=[], cx=160, cy=80;
-    [20,45,70,95].forEach(function(r,i){ out.push(E({ x: cx, y: cy, rx: r, ry: r/2 },{s:"mut",sw:1.5,op:0.9})); });
-    let dx=-65, dy=-28, pts: Point[]=[[cx+dx,cy+dy]];
+    [20,45,70,95].forEach(function(r){ out.push(E({ x: cx, y: cy, rx: r, ry: r/2 },{s:"mut",sw:1.5,op:0.9})); });
+    let dx=-65, dy=-28; const pts: Point[]=[[cx+dx,cy+dy]];
     for(let i=0;i<4;i++){ dx=dx-0.6*dx/2; dy=dy-0.6*2*dy; pts.push([cx+dx,cy+dy]); }
     out.push(P(pts,{s:"mut",sw:1.5,dash:"3 3"}));
     pts.forEach(function(p,i){ out.push(C(p[0],p[1],i?3:4.5,{f:i?"mut":"ink"})); });
@@ -115,7 +115,7 @@ batch1.numerics = {
   draw: function(){
     const out=[], u=5.2, x0=58, rows=[["fp32",1,8,23,"±3e38 · 7 digits"],["bf16",1,8,7,"±3e38 · 2 digits"],["fp16",1,5,10,"±65504 · 3 digits"],["fp8",1,4,3,"±448 · 1 digit"]] as const;
     rows.forEach(function(r,i){
-      let y=22+i*27, x=x0;
+      const y=22+i*27; let x=x0;
       out.push(T(x0-6,y+14,r[0],{a:"e",fs:11,b:1}));
       out.push(R({ x, y, w: r[1]*u, h: 18 },{f:"d",s:"ink",sw:1.2})); x+=r[1]*u;
       out.push(R({ x, y, w: r[2]*u, h: 18 },{f:"b",s:"ink",sw:1.2})); x+=r[2]*u;
@@ -243,7 +243,7 @@ batch1.w2v = {
     t.forEach(function(s,i){ const ctx=i!=c&&Math.abs(i-c)<=2; out.push(R({ x: x0+i*(w+g), y, w, h: 22 },{f:i==c?"b":(ctx?"c":"card"),op:i==c?0.8:(ctx?0.5:1),s:ctx||i==c?"ink":"mut",sw:1.5,rx:4}), T(cxs(i),y+15,s,{fs:10})); });
     [1,2,4,5].forEach(function(i){ const dx=Math.abs(cxs(i)-cxs(c)), mx=(cxs(i)+cxs(c))/2;
       out.push(D("M"+cxs(c)+","+(y-2)+" Q"+mx+","+(y-2-dx*1.05)+" "+cxs(i)+","+(y-2),{s:"c",sw:2.5}));
-      out.push(head(cxs(i),y-2,cxs(i)-mx,dx*1.05,"c")); });
+      out.push(head([cxs(i),y-2],[cxs(i)-mx,dx*1.05],"c")); });
     out.push(T(160,30,"centre word predicts its neighbours",{fs:10,b:1}));
     out.push(T(160,150,"window = ±2 words",{fs:10,f:"mut"}));
 
@@ -254,11 +254,10 @@ batch1.w2v = {
 batch1.corpus = {
   cap: "A pretraining corpus is a mixture of sources; web crawl dominates by volume while code, books, reference and papers are smaller slices. Total size is on the order of trillions of tokens (mix shown is illustrative).",
   draw: function(){
-    let out=[], segs=[["web",70,"a"],["code",12,"c"],["books",8,"b"],["wiki",5,"e"],["papers",5,"d"]] as const, x=20;
+    const out=[], segs=[["web",70,"a"],["code",12,"c"],["books",8,"b"],["wiki",5,"e"],["papers",5,"d"]] as const; let x=20;
     for(let i=0;i<14;i++) out.push(R({ x: 20+i*20.6, y: 22, w: 14, h: 18 },{f:"card",s:"mut",sw:1.2,rx:2,op:1-i*0.04}), L({ x1: 23+i*20.6, y1: 28, x2: 31+i*20.6, y2: 28 },{s:"mut",sw:1.5}), L({ x1: 23+i*20.6, y1: 34, x2: 31+i*20.6, y2: 34 },{s:"mut",sw:1.5}));
     out.push(T(160,58,"≈ 10¹³ tokens of text",{fs:11,b:1}));
     segs.forEach(function(s){ const w=2.8*s[1]; out.push(R({ x, y: 68, w, h: 32 },{f:s[2],s:"bg",sw:1.5})); x+=w; });
-    const lx=[[20,0],[100,1],[170,2],[240,3]];
     segs.forEach(function(s,i){ const px=20+(i%3)*100, py=i<3?118:134; out.push(DET([R({ x: px, y: py-9, w: 10, h: 10 },{f:s[2]}), T(px+14,py,s[0]+" "+s[1]+"%",{a:"s",fs:10})])); });
 
     return out;
@@ -363,7 +362,7 @@ batch1.gd = {
     const out=[], ax=30, ay=20, w=260, h=105, f=function(t: number){return .05+.9*Math.pow(2*t-1,2);};
     out.push(AXES({ x: ax, y: ay, w, h }));
     out.push(CURVE({ x: ax, y: ay, w, h },f,{s:"mut",sw:3}));
-    let t=0.95, pts: Point[]=[];
+    let t=0.95; const pts: Point[]=[];
     for(var i=0;i<6;i++){ pts.push([ax+t*w, ay+h-f(t)*h]); t=t-0.05*3.6*(2*t-1); }
     for(i=0;i<pts.length-1;i++) out.push(A({ x1: nth(pts, i)[0]-1, y1: nth(pts, i)[1]-6, x2: nth(pts, i+1)[0]+2, y2: nth(pts, i+1)[1]-6 },{s:"d",sw:2,hs:6}));
     pts.forEach(function(p,i){ out.push(C(p[0],p[1],i?4:5,{f:i?"b":"d",s:"ink",sw:1.2})); });

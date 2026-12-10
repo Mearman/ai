@@ -1,4 +1,4 @@
-import { nth, lookup, R, C, L, P, A, T, GRID, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
+import { nth, R, C, L, P, A, T, GRID, AXES, rnd, type Visual, type Point, type Colour } from "./helpers";
 
 type Labelled = [number, number, Colour];
 type Measured = [number, number, Colour, number];
@@ -9,7 +9,7 @@ export const batch6: Record<string, Visual> = {};
 batch6.linreg = {
   cap: "Fit the straight line y = w x + b that minimises the sum of squared residuals (the pink vertical gaps between each point and the line). Least squares gives the slope and intercept in closed form.",
   draw: function(){
-    let out=[], pts: Point[]=[], N=12, i;
+    const out=[], pts: Point[]=[], N=12; let i;
     for(i=0;i<N;i++){ const t=(i+0.5)/N; pts.push([t, 0.12+0.72*t+(rnd(i+11)-0.5)*0.34]); }
     let mx=0,my=0; pts.forEach(function(p){mx+=p[0]/N;my+=p[1]/N;});
     let sxy=0,sxx=0; pts.forEach(function(p){sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)*(p[0]-mx);});
@@ -29,7 +29,7 @@ batch6.linreg = {
 batch6.knn = {
   cap: "To classify the new point (star), find its k nearest labelled neighbours and take a majority vote. Here k = 3 and the circle just reaches the third closest point.",
   draw: function(){
-    let out=[], pts: Measured[]=[], i, q: Point=[160,80];
+    const out=[], pts: Measured[]=[]; let i; const q: Point=[160,80];
     for(i=0;i<9;i++) pts.push([70+(rnd(i+1)-0.5)*110+ (i%3)*10, 75+(rnd(i+30)-0.5)*100, "a", 0]);
     for(i=0;i<9;i++) pts.push([245+(rnd(i+60)-0.5)*110-(i%3)*10, 80+(rnd(i+90)-0.5)*100, "b", 0]);
     pts.forEach(function(p){ p[3]=Math.hypot(p[0]-q[0],p[1]-q[1]); });
@@ -72,7 +72,7 @@ batch6.bayes = {
 batch6.tree = {
   cap: "A decision tree repeatedly splits the data with an axis-aligned threshold. Split 1 (x < 0.5) cuts the plane in two; split 2 (y < 0.5, left side only) isolates a pure region. Each leaf predicts its majority class.",
   draw: function(){
-    let out=[], x0=14, y0=14, w=150, h=118, i;
+    const out=[], x0=14, y0=14, w=150, h=118; let i;
     const X=function(t: number){return x0+t*w;}, Y=function(t: number){return y0+h-t*h;};
     out.push(R({ x: x0, y: y0, w, h },{f:"card",s:"mut",sw:1.5}));
     out.push(R({ x: x0, y: y0, w: 0.5*w, h: 0.5*h },{f:"b",op:0.15}), R({ x: x0, y: y0+0.5*h, w: 0.5*w, h: 0.5*h },{f:"a",op:0.15}), R({ x: X(0.5), y: y0, w: 0.5*w, h },{f:"c",op:0.15}));
@@ -98,8 +98,8 @@ batch6.tree = {
 batch6.ensemble = {
   cap: "Many weak trees, each fit on a different random sample, vote on the answer. Here 5 trees vote 3 to 2, so the forest predicts blue. Averaging their independent errors gives a steadier prediction than any single tree; boosting instead trains trees in sequence, each correcting the last.",
   draw: function(){
-    let out=[], votes=["a","b","a","a","b"] as const, i, ca=0;
-    votes.forEach(function(v,k){ if(v==="a") ca++; });
+    const out=[], votes=["a","b","a","a","b"] as const; let i, ca=0;
+    votes.forEach(function(v){ if(v==="a") ca++; });
     for(i=0;i<5;i++){
       const x=18+i*38, y=22, v=votes[i];
       out.push(L({ x1: x+14, y1: y, x2: x+4, y2: y+16 },{s:"mut",sw:1.5}),L({ x1: x+14, y1: y, x2: x+24, y2: y+16 },{s:"mut",sw:1.5}),L({ x1: x+4, y1: y+16, x2: x-2, y2: y+32 },{s:"mut",sw:1.5}),L({ x1: x+4, y1: y+16, x2: x+10, y2: y+32 },{s:"mut",sw:1.5}));
@@ -122,7 +122,7 @@ batch6.svm = {
   cap: "A linear SVM picks the separating line with the widest margin (dashed lines). Only the ringed support vectors, the points touching the margin, determine the line; moving any other point changes nothing.",
   draw: function(){
     const out=[], ang=-0.35, nx=-Math.sin(ang), ny=Math.cos(ang), tx=Math.cos(ang), ty=Math.sin(ang);
-    let cx=160, cy=72, m=20, i;
+    const cx=160, cy=72, m=20;
     const pt=function(d: number,s: number): Point{ return [cx+nx*d+tx*s, cy+ny*d+ty*s]; };
     const ext=130;
     // margin band
@@ -135,8 +135,7 @@ batch6.svm = {
     A_.forEach(function(p){ const q=pt(p[0],p[1]); if(q[1]>12&&q[1]<134&&q[0]>10&&q[0]<310){ out.push(C(q[0],q[1],5,{f:"a",s:"ink",sw:1})); if(p[0]===m) out.push(C(q[0],q[1],9,{s:"ink",sw:2})); }});
     B_.forEach(function(p){ const q=pt(p[0],p[1]); if(q[1]>12&&q[1]<134&&q[0]>10&&q[0]<310){ out.push(C(q[0],q[1],5,{f:"b",s:"ink",sw:1})); if(p[0]===-m) out.push(C(q[0],q[1],9,{s:"ink",sw:2})); }});
     // margin width arrow
-    const s0=pt(m,0), s1=pt(-m,0);
-    out.push(A({ x1: pt(-m,-5)[0], y1: pt(-m,-5)[1], x2: pt(m,-5)[0], y2: pt(m,-5)[1] },{s:"d",sw:2,hs:6}), A({ x1: pt(m,-5)[0], y1: pt(m,-5)[1], x2: pt(-m,-5)[0], y2: pt(-m,-5)[1] },{s:"d",sw:2,hs:6}));
+        out.push(A({ x1: pt(-m,-5)[0], y1: pt(-m,-5)[1], x2: pt(m,-5)[0], y2: pt(m,-5)[1] },{s:"d",sw:2,hs:6}), A({ x1: pt(m,-5)[0], y1: pt(m,-5)[1], x2: pt(-m,-5)[0], y2: pt(-m,-5)[1] },{s:"d",sw:2,hs:6}));
     out.push(T(160,152,"ringed = support vectors; pink arrow = margin width",{fs:10}));
 
     return out;
@@ -146,17 +145,10 @@ batch6.svm = {
 batch6.kmeans = {
   cap: "k-means alternates two steps: assign every point to its nearest centroid, then move each centroid (X) to the mean of its points. Left: points coloured by the nearest of 3 initial centroids. Right: centroids moved to the cluster means, with the move shown by arrows.",
   draw: function(){
-    let out=[], i, k, cen0=[[40,50],[78,112],[120,66]], cl=["a","b","c"] as const;
+    const out=[]; let i; const cen0=[[40,50],[78,112],[120,66]], cl=["a","b","c"] as const;
     const cts=[[44,40],[48,98],[108,68]];
     const pts: Point[]=[];
     cts.forEach(function(c,ki){ for(i=0;i<7;i++) pts.push([nth(c, 0)+(rnd(ki*20+i+1)-0.5)*54, nth(c, 1)+(rnd(ki*20+i+9)-0.5)*54]); });
-    const panels=[[0,0],[166,0]];
-    function draw(off: number,cen: readonly number[][],assign: readonly number[]){
-      const o=[]; o.push(R({ x: off+4, y: 14, w: 146, h: 120 },{f:"card",s:"mut",sw:1.5,rx:6}));
-      pts.forEach(function(p,j){ o.push(C(off+p[0]+4,p[1]+14*0+0,4.5,{f:cl[nth(assign, j)],s:"ink",sw:1})); });
-
-      return o.join("");
-    }
     function nearest(cen: readonly number[][]){ return pts.map(function(p){ let best=0,bd=1e9; cen.forEach(function(c,ci){ const d=Math.hypot(p[0]-nth(c, 0),p[1]-nth(c, 1)); if(d<bd){bd=d;best=ci;} });
 
  return best; }); }
