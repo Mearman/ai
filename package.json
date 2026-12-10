@@ -1,0 +1,21 @@
+{
+  "name": "ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "golden:capture": "node scripts/capture-golden.mjs"
+  },
+  "devDependencies": {
+    "@vanilla-extract/css": "1.21.3",
+    "@vanilla-extract/vite-plugin": "5.2.6",
+    "playwright": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  }
+}
