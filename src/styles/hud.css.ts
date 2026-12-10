@@ -1,9 +1,6 @@
-import { createVar, style } from "@vanilla-extract/css";
+import { style } from "@vanilla-extract/css";
 import * as states from "./states.css.ts";
 import { vars } from "./theme.css.ts";
-
-/** Category colour of the legend swatch or timeline column header it is set on. */
-export const swatch = createVar();
 
 export const hud = style({
   position: "absolute",
@@ -100,7 +97,6 @@ export const dot = style({
   borderRadius: "50%",
   display: "inline-block",
   flex: "none",
-  background: swatch,
 });
 
 export const areaPill = style({

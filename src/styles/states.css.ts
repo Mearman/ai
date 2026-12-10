@@ -10,7 +10,6 @@ export const dim = style({});
 export const faint = style({});
 export const hl = style({});
 export const sel = style({});
-export const late = style({});
 export const all = style({});
 export const open = style({});
 export const panning = style({});
