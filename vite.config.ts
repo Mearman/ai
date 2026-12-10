@@ -1,11 +1,13 @@
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vitest/config";
+import { themeBootstrap } from "./scripts/lib/theme-bootstrap.ts";
 
 export default defineConfig({
   base: "/ai/",
   // Readable class names let the interaction comparison read state classes such as "pre" and "dim".
   plugins: [
+    themeBootstrap(),
     vanillaExtractPlugin({ identifiers: process.env.VANILLA_EXTRACT_DEBUG_IDS === undefined ? "short" : "debug" }),
     VitePWA({
       registerType: "autoUpdate",
