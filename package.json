@@ -24,5 +24,8 @@
     "test:search": "SEARCH_TESTS=1 vitest run test/search.test.ts",
     "typecheck": "tsc"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@vanilla-extract/dynamic": "2.1.5"
+  }
 }
