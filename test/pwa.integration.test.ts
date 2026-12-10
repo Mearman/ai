@@ -22,20 +22,23 @@ interface Manifest {
   readonly icons: readonly ManifestIcon[];
 }
 
+/** Time allowed for a production build of the site. */
+const BUILD_TIMEOUT_MS = 120_000;
+
 let outDir = "";
 
 beforeAll(async () => {
   outDir = mkdtempSync(join(tmpdir(), "ai-pwa-test-"));
   // vitest sets NODE_ENV to "test", and the PWA plugin then writes a worker with an empty precache.
-  const previous = process.env["NODE_ENV"];
-  process.env["NODE_ENV"] = "production";
+  const previous = process.env.NODE_ENV;
+  process.env.NODE_ENV = "production";
   try {
     await build({ logLevel: "silent", build: { outDir, emptyOutDir: true } });
   } finally {
-    if (previous === undefined) delete process.env["NODE_ENV"];
-    else process.env["NODE_ENV"] = previous;
+    if (previous === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previous;
   }
-}, 120_000);
+}, BUILD_TIMEOUT_MS);
 
 function readManifest(): Manifest {
   return JSON.parse(readFileSync(join(outDir, "manifest.webmanifest"), "utf8")) as Manifest;
