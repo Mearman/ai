@@ -20,7 +20,7 @@ Prerequisites: Node.js 22.12 or later and pnpm. Install with `pnpm install`, the
 | `pnpm build` | Type-checks, then builds the site into `dist/`. |
 | `pnpm commitlint` | Checks commit messages against the Conventional Commits types in `release.config.ts`. |
 | `pnpm release` | Runs semantic-release, which tags the next version and creates a GitHub Release from the commits since the last tag. |
-| `pnpm check:pwa` | Serves the build, lets the service worker install, then reloads the page offline and checks every card renders. Needs the Playwright Chromium. |
+| `pnpm check:pwa [url]` | Checks Chromium's installability verdict and manifest parse, the service worker and its precache, the maskable icon's safe zone and the page at phone and desktop window sizes, then reloads offline and checks every card renders. Serves the build, or checks a deployed site given its URL. Needs the Playwright Chromium. |
 | `pnpm check:live-pins [url]` | Opens a shared pin address on the published site (or `url`) in light and dark and checks the pins are drawn in the pin colour and listed. Not part of CI. |
 | `pnpm icons` | Renders the PNG icons in `public/` from `assets/icon.svg`. |
 | `pnpm golden:capture` | Records the rendered graph of a page into a JSON fixture (see below). |
@@ -47,4 +47,4 @@ The stored layout is checked against the graph by a signature, and a mismatch th
 - The page makes no network requests of its own and has no analytics or third-party scripts.
 - `index.html` declares `darkreader-lock` and `color-scheme` meta tags so the Dark Reader extension leaves the page's own light and dark themes alone.
 - `dist/` is never committed. CI builds the site and deploys it to GitHub Pages on a push to `main`.
-- Commits use Conventional Commits. `release.config.ts` is the single list of accepted types and the release level each one triggers, and `commitlint.config.ts` reads it. A release makes only a tag and a GitHub Release: no commit is pushed back to `main`, and there is no changelog file.
+- Commits use Conventional Commits. `release.config.ts` is the single list of accepted types and the release level each one triggers, and `commitlint.config.ts` reads it. A release makes only a tag and a GitHub Release: no commit is pushed back to `main`, and there is no changelog file. The `release` job in CI runs `pnpm release` on a push to `main` once the build has passed, with only the workflow's own token.
