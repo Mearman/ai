@@ -19,11 +19,26 @@ await page.waitForSelector("#nodes > .node");
 
 const snapshot = () =>
   page.evaluate(() => {
+    // Class names are build-specific, so a node is described by its structure and the computed
+    // style of every element in it, which is what a class name exists to produce.
+    const properties = ["fill", "stroke", "stroke-width", "opacity", "display", "font-size", "font-weight", "fill-opacity", "visibility"];
+    const appearance = (root) =>
+      [root, ...root.querySelectorAll("*")]
+        .map((element) => {
+          const attributes = [...element.attributes]
+            .filter((attribute) => attribute.name !== "class")
+            .map((attribute) => `${attribute.name}=${attribute.value}`)
+            .sort()
+            .join(";");
+          const computed = getComputedStyle(element);
+          return `${element.tagName}[${attributes}]{${properties.map((property) => computed.getPropertyValue(property)).join(",")}}`;
+        })
+        .join("\n");
     const nodes = [...document.querySelectorAll("#nodes > .node")].map((node) => ({
       id: node.getAttribute("data-id"),
       label: node.getAttribute("aria-label"),
       transform: node.getAttribute("transform"),
-      html: node.outerHTML,
+      html: appearance(node),
     }));
     const paths = (selector) => [...document.querySelectorAll(selector)].map((path) => path.getAttribute("d"));
     return { nodes, edges: paths("#edges > path"), timelineEdges: paths("#tledges path") };
