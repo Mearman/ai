@@ -1,0 +1,97 @@
+/* Profiles a zoom gesture of 120 wheel events on the built page and prints the browser's own work: layouts, layout time, long frames.
+   Usage: node scripts/profile-zoom.ts [query, e.g. ?html] [--url <published site>]. Serves ./dist unless a URL is given. */
+import { z } from "zod";
+import { chromium } from "playwright";
+import { VIEWPORT } from "./lib/browser.ts";
+import { serveBuild } from "./lib/serve.ts";
+
+const WHEEL_EVENTS_EACH_WAY = 60;
+const WHEEL_STEP = 40;
+const WHEEL_GAP_MS = 16;
+/** A frame longer than this is a visible stutter at 60 Hz. */
+const LONG_FRAME_MS = 20;
+const MICROSECONDS_PER_MS = 1000;
+
+const traceEvent = z.object({ name: z.string(), ph: z.string(), dur: z.number().optional() });
+const collected = z.object({ value: z.array(traceEvent) });
+const frameStats = z.object({ frames: z.array(z.number()) });
+
+const args = process.argv.slice(2);
+const urlFlag = args.indexOf("--url");
+const published = urlFlag === -1 ? undefined : args[urlFlag + 1];
+const query = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--url") ?? "";
+/* `--detail` also prints the trace events that took longest. */
+
+const site = published === undefined ? await serveBuild() : undefined;
+const base = published ?? site?.url;
+if (base === undefined) throw new Error("No page to profile");
+/* `--gpu` uses the full browser with the machine's graphics instead of the headless shell's software drawing. */
+const browser = await chromium.launch(args.includes("--gpu") ? { channel: "chromium", args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=metal"] } : {});
+const page = await (await browser.newContext({ viewport: VIEWPORT })).newPage();
+await page.goto(`${base}${query}`);
+console.log("renderer:", await page.evaluate(() => {
+  const gl = document.createElement("canvas").getContext("webgl");
+  const info = gl?.getExtension("WEBGL_debug_renderer_info");
+
+  return gl !== null && info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "no webgl";
+}));
+await page.waitForSelector("#nodes > [data-id], #world > svg [data-id]");
+const box = await page.locator('[data-id="stats"]').first().boundingBox();
+if (box === null) throw new Error("The card is not on screen");
+await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+
+await page.evaluate(() => {
+  const w = window as unknown as { frames: number[] };
+  w.frames = [];
+  let last = performance.now();
+  const tick = (now: number): void => {
+    w.frames.push(now - last);
+    last = now;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+
+const cdp = await page.context().newCDPSession(page);
+const events: z.infer<typeof traceEvent>[] = [];
+cdp.on("Tracing.dataCollected", (payload) => {
+  events.push(...collected.parse(payload).value);
+});
+await cdp.send("Tracing.start", { categories: "devtools.timeline,disabled-by-default-devtools.timeline,cc,gpu,viz", transferMode: "ReportEvents" });
+for (const direction of [-1, 1]) {
+  for (let i = 0; i < WHEEL_EVENTS_EACH_WAY; i++) {
+    await page.mouse.wheel(0, direction * WHEEL_STEP);
+    await page.waitForTimeout(WHEEL_GAP_MS);
+  }
+}
+const finished = new Promise<void>((resolve) => {
+  cdp.on("Tracing.tracingComplete", () => { resolve(); });
+});
+await cdp.send("Tracing.end");
+await finished;
+
+const total = (name: string): { readonly count: number; readonly ms: number } => {
+  const matching = events.filter((event) => event.name === name && event.ph === "X");
+
+  return { count: matching.length, ms: Math.round(matching.reduce((sum, event) => sum + (event.dur ?? 0), 0) / MICROSECONDS_PER_MS) };
+};
+if (args.includes("--detail")) {
+  const byName = new Map<string, number>();
+  for (const event of events) if (event.ph === "X") byName.set(event.name, (byName.get(event.name) ?? 0) + (event.dur ?? 0));
+  for (const [name, dur] of [...byName.entries()].sort((a, b) => b[1] - a[1]).slice(0, 22)) console.log(`${String(Math.round(dur / MICROSECONDS_PER_MS)).padStart(7)} ms  ${name}`);
+}
+const { frames } = frameStats.parse(await page.evaluate(() => ({ frames: (window as unknown as { frames: number[] }).frames })));
+const sorted = [...frames].sort((a, b) => a - b);
+console.log(
+  JSON.stringify({
+    wheelEvents: 2 * WHEEL_EVENTS_EACH_WAY,
+    layout: total("Layout"),
+    styleRecalc: total("UpdateLayoutTree"),
+    paint: total("Paint"),
+    frames: frames.length,
+    framesOver20ms: frames.filter((frame) => frame > LONG_FRAME_MS).length,
+    p95FrameMs: Math.round((sorted[Math.floor(sorted.length * 0.95)] ?? 0) * 10) / 10,
+  }),
+);
+await browser.close();
+await site?.close();
