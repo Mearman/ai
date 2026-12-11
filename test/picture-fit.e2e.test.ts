@@ -67,7 +67,7 @@ async function maximisedFit(url: string, id: string): Promise<Fit> {
   await page.goto(`${url}#${id}`);
   await page.waitForSelector(`#nodes > [data-id="${id}"]`);
   /* the picture sits just before the card's explanation, in both structures */
-  const read = (): Promise<string | null> =>
+  const read = async (): Promise<string | null> =>
     page.evaluate((cardId) => {
       const card = document.querySelector(`#nodes > [data-id="${cardId}"]`);
       const text = card?.querySelector("foreignObject");
