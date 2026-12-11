@@ -143,6 +143,11 @@ interface NodeViewParts {
   readonly y: number;
 }
 
+/** Puts a card's svg root at (`x`, `y`) in the world. The position is a CSS transform, which moves the card without laying anything out. */
+export function placeCard(el: SVGSVGElement, x: number, y: number): void {
+  el.style.transform = `translate(${String(x)}px,${String(y)}px)`;
+}
+
 /** Creates the svg elements of one concept card, its overview title and its minimap block. */
 export function createNodeView(
   { shell, overviewGroup, overview, node, x, y }: NodeViewParts,
@@ -151,9 +156,10 @@ export function createNodeView(
   const label = node.label;
   const colour = categories[node.area].colour;
   const g = svgElement(
-    "g",
+    "svg",
     {
-      transform: `translate(${String(x)},${String(y)})`,
+      width: NODEW,
+      height: NODEH,
       tabindex: "0",
       role: CARD_ROLE,
       "aria-label": `${label}, ${categories[node.area].name}`,
@@ -162,6 +168,7 @@ export function createNodeView(
     shell.nodes,
   );
   g.setAttribute("class", graphStyles.node);
+  placeCard(g, x, y);
   const bodyEl = svgElement("rect", { width: NODEW, height: NODEH, rx: 9 }, g);
   bodyEl.setAttribute("class", graphStyles.nodeBody);
   const artClip = svgElement("g", { "clip-path": "url(#cardclip)" }, g);

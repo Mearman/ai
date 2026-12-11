@@ -22,14 +22,14 @@ const PIN_STROKE_WIDTH = "3px";
 
 async function zoomOf(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const transform = document.querySelector("#nodes")?.parentElement?.getAttribute("transform") ?? "";
+    const transform = document.querySelector("#vp")?.getAttribute("transform") ?? "";
 
     return Number((transform.match(/-?[\d.]+(?:e-?\d+)?/g) ?? [])[2] ?? 1);
   });
 }
 
 async function transformOf(page: Page): Promise<string> {
-  return page.evaluate(() => document.querySelector("#nodes")?.parentElement?.getAttribute("transform") ?? "");
+  return page.evaluate(() => document.querySelector("#vp")?.getAttribute("transform") ?? "");
 }
 
 /** Turns the wheel one notch at a time until the zoom is above the close-up level or the notches are used. */

@@ -67,7 +67,7 @@ async function desktop(): Promise<BrowserContext> {
 /** The zoom and offset of the drawing. */
 async function view(page: Page): Promise<{ readonly k: number; readonly x: number; readonly y: number }> {
   return page.evaluate(() => {
-    const transform = document.querySelector("#nodes")?.parentElement?.getAttribute("transform") ?? "";
+    const transform = document.querySelector("#vp")?.getAttribute("transform") ?? "";
     const [x = 0, y = 0, k = 1] = (transform.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number);
 
     return { x, y, k };

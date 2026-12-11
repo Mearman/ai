@@ -82,7 +82,7 @@ export function createCtx(root: HTMLElement): Ctx {
   const graph = buildGraph();
   const layout = computeLayout(graph);
   const shell = buildShell(root);
-  const { svg, viewport } = shell;
+  const { svg, overlay } = shell;
 
   const labelOf = (id: string): string => graph.node(id).label;
   const edges: EdgeView[] = layout.edges.map((route, i) => {
@@ -99,7 +99,7 @@ export function createCtx(root: HTMLElement): Ctx {
   const clip = svgElement("clipPath", { id: "cardclip" }, defs);
   const cardClipRect = svgElement("rect", { width: NODEW, height: NODEH, rx: 9 }, clip);
 
-  const overviewLabels = svgElement("g", { id: "olabels", display: "none" }, viewport);
+  const overviewLabels = svgElement("g", { id: "olabels", display: "none" }, overlay);
   const overview = overviewText(new Map(graph.nodes.map((n) => [n.id, n.label])));
   shell.minimapSvg.setAttribute("viewBox", `0 0 ${String(layout.width)} ${String(layout.height)}`);
   const nodes: NodeView[] = graph.nodes.map((node) => {

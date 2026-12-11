@@ -95,12 +95,12 @@ function updateLOD(ctx: Ctx): void {
   const lod = k < OVERVIEW_ZOOM ? LOD_OVERVIEW : fill > DETAIL_FILL ? LOD_DETAIL : k > CLOSE_UP_ZOOM ? LOD_CLOSE_UP : LOD_CARDS;
   if (lod !== ctx.lod) {
     ctx.lod = lod;
-    ctx.shell.svg.classList.toggle(states.lod0, lod === LOD_OVERVIEW);
-    ctx.shell.svg.classList.toggle(detailVisible, lod >= LOD_CLOSE_UP);
+    ctx.shell.plane.classList.toggle(states.lod0, lod === LOD_OVERVIEW);
+    ctx.shell.plane.classList.toggle(detailVisible, lod >= LOD_CLOSE_UP);
     ctx.shell.detailLevel.textContent = LOD_NAMES[lod];
   }
   /* from here the card's pin button carries the pin, gliding from the corner to the title bar, so the corner marker steps aside */
-  ctx.shell.svg.classList.toggle(states.cardPinsShown, k > PIN_GLIDE_START_ZOOM);
+  ctx.shell.plane.classList.toggle(states.cardPinsShown, k > PIN_GLIDE_START_ZOOM);
   updateLabels(ctx);
   const wantPlain = k < OVERVIEW_ZOOM;
   if (wantPlain !== ctx.plainEdges) {
@@ -114,7 +114,9 @@ function updateLOD(ctx: Ctx): void {
 /** Applies the view transform to the drawing and everything that follows it. */
 export function apply(ctx: Ctx): void {
   const t = ctx.view;
+  /* the edge layer is an svg that follows the camera by its own transform; the cards are in the world, which follows it by a CSS transform the browser composites */
   ctx.shell.viewport.setAttribute("transform", `translate(${String(t.x)},${String(t.y)}) scale(${String(t.k)})`);
+  ctx.shell.world.style.transform = `translate(${String(t.x)}px,${String(t.y)}px) scale(${String(t.k)})`;
   /* corner radius stays a few pixels on screen however far you zoom, so a sticky title bar is never cut by a huge curve */
   const rx = Math.min(CARD_CORNER_RADIUS, CORNER_SCREEN_RADIUS / t.k);
   if (Math.abs(rx - ctx.cornerRadius) > CORNER_RADIUS_EPSILON) {
@@ -263,16 +265,16 @@ function closest(target: EventTarget | null, selector: string): Element | null {
 
 /** Wires pan, zoom, pinch, the zoom buttons and the minimap. */
 export function bindViewportEvents(ctx: Ctx): void {
-  const { svg, stage, zoomIn, zoomOut, zoomFit, minimap, minimapSvg } = ctx.shell;
+  const { plane, stage, zoomIn, zoomOut, zoomFit, minimap, minimapSvg } = ctx.shell;
   const t = ctx.view;
-  svg.addEventListener("wheel", () => { cancelFly(ctx); }, true);
-  svg.addEventListener("pointerdown", () => { cancelFly(ctx); }, true);
+  plane.addEventListener("wheel", () => { cancelFly(ctx); }, true);
+  plane.addEventListener("pointerdown", () => { cancelFly(ctx); }, true);
 
-  svg.addEventListener(
+  plane.addEventListener(
     "wheel",
     (e) => {
       e.preventDefault();
-      const r = cachedRect(svg);
+      const r = cachedRect(plane);
       const d = e.deltaMode === WHEEL_DELTA_LINES ? e.deltaY * WHEEL_LINE_PIXELS : e.deltaY;
       if (d < 0 && ctx.focusProgress > FILLED_PROGRESS) return; /* a card that fills the window has nothing further to zoom into */
       zoomAt(ctx, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey ? WHEEL_ZOOM_PINCH : WHEEL_ZOOM_SCROLL)));
@@ -281,7 +283,7 @@ export function bindViewportEvents(ctx: Ctx): void {
     { passive: false },
   );
 
-  svg.addEventListener("pointerdown", (e) => {
+  plane.addEventListener("pointerdown", (e) => {
     ctx.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ctx.pointers.size === 1) {
       const nd = closest(e.target, "[data-id]");
@@ -306,14 +308,14 @@ export function bindViewportEvents(ctx: Ctx): void {
     }
   });
 
-  svg.addEventListener("pointermove", (e) => {
+  plane.addEventListener("pointermove", (e) => {
     if (!ctx.pointers.has(e.pointerId)) return;
     ctx.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ctx.pointers.size === 2 && ctx.pinch !== null) {
       const [a, b] = Array.from(ctx.pointers.values());
       if (a === undefined || b === undefined) throw new Error("Pinch needs two pointers");
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      const r = cachedRect(svg);
+      const r = cachedRect(plane);
       zoomAt(ctx, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / ctx.pinch.d);
       settleSoon(ctx);
       ctx.pinch.d = d;
@@ -326,8 +328,8 @@ export function bindViewportEvents(ctx: Ctx): void {
       const dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
         drag.moved = true;
-        svg.setPointerCapture(e.pointerId);
-        svg.classList.add(states.panning);
+        plane.setPointerCapture(e.pointerId);
+        plane.classList.add(states.panning);
       }
       if (drag.moved && ctx.focusProgress < FILLED_PROGRESS) {
         t.x = drag.tx + dx;
@@ -359,12 +361,12 @@ export function bindViewportEvents(ctx: Ctx): void {
         }
       }
       ctx.drag = null;
-      svg.classList.remove(states.panning);
+      plane.classList.remove(states.panning);
     }
     settleSoon(ctx);
   };
-  svg.addEventListener("pointerup", endPointer);
-  svg.addEventListener("pointercancel", endPointer);
+  plane.addEventListener("pointerup", endPointer);
+  plane.addEventListener("pointercancel", endPointer);
 
   zoomIn.onclick = () => {
     const r = cachedRect(stage);

@@ -71,7 +71,7 @@ async function open(address: string, options: { readonly scheme?: Theme } = {}):
 /** The zoom of the drawing. */
 async function zoomOf(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const transform = document.querySelector("#nodes")?.parentElement?.getAttribute("transform") ?? "";
+    const transform = document.querySelector("#vp")?.getAttribute("transform") ?? "";
 
     return Number((transform.match(/-?[\d.]+(?:e-?\d+)?/g) ?? [])[2] ?? 1);
   });
@@ -151,7 +151,7 @@ describe("assistive technology", () => {
       expect(toolbar).toContain('- button "Areas"');
       expect(toolbar).not.toContain("Pinned");
       expect(await page.locator(`#nodes > [data-id="${CARD}"]`).ariaSnapshot()).toBe(`- button "${CARD_NAME}"`);
-      expect(await page.locator("#svg").getAttribute("role")).toBe("group");
+      expect(await page.locator("#plane").getAttribute("role")).toBe("group");
       expect(await page.locator(`#nodes > [data-id="${CARD}"]`).getAttribute("role")).toBe("button");
       await context.close();
     },

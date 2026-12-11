@@ -44,7 +44,7 @@ async function open(): Promise<Page> {
 /** The zoom of the drawing. */
 async function zoomOf(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const transform = document.querySelector("#nodes")?.parentElement?.getAttribute("transform") ?? "";
+    const transform = document.querySelector("#vp")?.getAttribute("transform") ?? "";
     const [, , k = 1] = (transform.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number);
 
     return k;
@@ -62,7 +62,7 @@ async function zoomTo(page: Page, k: number, notches: number): Promise<void> {
 async function culled(page: Page): Promise<{ readonly count: number; readonly insideWindow: number }> {
   return page.evaluate(() => {
     const stage = document.querySelector("#svg")?.getBoundingClientRect();
-    const cards = [...document.querySelectorAll<SVGGElement>("#nodes > [data-id]")];
+    const cards = [...document.querySelectorAll<SVGSVGElement>("#nodes > [data-id]")];
     const hidden = cards.filter((card) => card.querySelector(":scope g[display='none']") !== null);
     const inside = hidden.filter((card) => {
       const r = card.getBoundingClientRect();
@@ -106,7 +106,7 @@ describe("zooming", () => {
       /* the fitted map fits the narrowed window: the drawing is no wider than the stage */
       const after = await page.evaluate(() => ({
         stage: document.querySelector("#svg")?.getBoundingClientRect().width ?? 0,
-        outline: document.querySelector("#nodes")?.parentElement?.getBoundingClientRect().width ?? 0,
+        outline: Math.max(...[...document.querySelectorAll("#nodes > [data-id]")].map((card) => card.getBoundingClientRect().right)) - Math.min(...[...document.querySelectorAll("#nodes > [data-id]")].map((card) => card.getBoundingClientRect().left)),
       }));
       expect(after.stage).toBe(VIEWPORT.width / 2);
       expect(after.outline).toBeLessThanOrEqual(after.stage);
