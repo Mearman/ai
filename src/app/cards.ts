@@ -9,7 +9,7 @@ import { detailVisible, fillClass, visualRoot } from "../visuals/visuals.css.ts"
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
-import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, placeCardPin, showsCardPins } from "./cardpin.ts";
+import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, glidePlace, pinGlide, placeCardPin, showsCardPins } from "./cardpin.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
@@ -564,9 +564,12 @@ function placeStrip(ctx: Ctx, n: NodeView, r: Readonly<DOMRect>): StripGeometry 
   const title = n.titleEl;
   /* above the close-up zoom the bar carries a pin button at its right end, and the title keeps clear of it */
   const pinSize = showsCardPins(ctx) ? CARD_PIN_SCREEN_SIZE / k : 0;
-  const pinRoom = pinSize === 0 ? 0 : pinSize + pad;
+  /* between the zoom where the bar sticks and the close-up one the pin glides in from the card's corner, and the title makes room as it arrives */
+  const glide = pinGlide(k);
+  const fullPin = CARD_PIN_SCREEN_SIZE / k;
+  const pinRoom = (fullPin + pad) * glide;
   const avail = Math.max(TITLE_MIN_AVAILABLE_WIDTH, visR - visL - 2 * pad - pinRoom);
-  placeCardPin(ctx, n, pinSize === 0 ? null : { x: visR - pad - pinSize / 2, y: stripY + sh / 2, opacity: 1 });
+  placeCardPin(ctx, n, glidePlace(k, glide, { x: visR - pad - fullPin / 2, y: stripY + sh / 2 }, ctx.pinnedNodes.has(n.id)));
   title.setAttribute("x", String(visL + pad));
   title.setAttribute("y", String(stripY + sh / 2 + TITLE_BASELINE_FACTOR * fs));
   title.style.fontSize = `${String(fs)}px`;
@@ -672,7 +675,7 @@ function growFocus(frame: TitleFrame, n: NodeView, strip: StripGeometry): void {
   /* the corner marker belongs to the card on the map: it fades as the card grows to fill the window */
   if (n.pinMark !== undefined) n.pinMark.style.opacity = String(1 - ip);
   /* the pin button rides at the right end of the bar and dissolves with it; the maximised layout has its own beside the heading */
-  placeCardPin(ctx, n, pinSize === 0 || bo <= 0 ? null : { x: L(visR, lx + vw) - pad - pinSize / 2, y: bb - sh / 2, opacity: bo });
+  placeCardPin(ctx, n, pinSize === 0 || bo <= 0 ? null : { x: L(visR, lx + vw) - pad - pinSize / 2, y: bb - sh / 2, opacity: bo, size: CARD_PIN_SCREEN_SIZE, live: true });
   const headingPinLive = tp > HEADING_PIN_LIVE;
   fo.pinButton.style.pointerEvents = headingPinLive ? "auto" : "none";
   fo.pinButton.tabIndex = headingPinLive ? 0 : -1;

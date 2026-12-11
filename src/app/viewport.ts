@@ -1,9 +1,8 @@
 import { NODEH, NODEW } from "../layout/constants.ts";
 import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
-import { CONTROLS_INSET, LOD_CARDS, LOD_CLOSE_UP, LOD_DETAIL, LOD_OVERVIEW } from "./constants.ts";
+import { CLOSE_UP_ZOOM, CONTROLS_INSET, LOD_CARDS, LOD_CLOSE_UP, LOD_DETAIL, LOD_OVERVIEW, PIN_GLIDE_START_ZOOM } from "./constants.ts";
 import { easeInOutCubic, prefersReducedMotion } from "./motion.ts";
-import { showsCardPins } from "./cardpin.ts";
 import { buildNearPictures, stickTitles } from "./cards.ts";
 import { placeColumns } from "./timeline.ts";
 import { placeEndChips, selectEdge, select, syncHits, render } from "./selection.ts";
@@ -16,9 +15,6 @@ export const KMAX = 14;
 
 /** Below this zoom the cards collapse to flat blocks (the overview), and edges are drawn without their line hops. */
 const OVERVIEW_ZOOM = 0.6;
-
-/** Above this zoom the labels inside the pictures appear. */
-const CLOSE_UP_ZOOM = 1.3;
 
 /** When one card fills more than this fraction of the view, its explanation is shown. */
 const DETAIL_FILL = 0.6;
@@ -100,9 +96,10 @@ function updateLOD(ctx: Ctx): void {
     ctx.lod = lod;
     ctx.shell.svg.classList.toggle(states.lod0, lod === LOD_OVERVIEW);
     ctx.shell.svg.classList.toggle(detailVisible, lod >= LOD_CLOSE_UP);
-    ctx.shell.svg.classList.toggle(states.cardPinsShown, showsCardPins(ctx));
     ctx.shell.detailLevel.textContent = LOD_NAMES[lod];
   }
+  /* from here the card's pin button carries the pin, gliding from the corner to the title bar, so the corner marker steps aside */
+  ctx.shell.svg.classList.toggle(states.cardPinsShown, k > PIN_GLIDE_START_ZOOM);
   updateLabels(ctx);
   const wantPlain = k < OVERVIEW_ZOOM;
   if (wantPlain !== ctx.plainEdges) {

@@ -26,6 +26,12 @@ const CARDS_ZOOM = 0.7;
 const WHEEL_STEP = -240;
 const WHEEL_LIMIT = 40;
 
+/** A gentle wheel notch for watching the glide, the most the pin may move between two notches as a fraction of the card's height, and where it must start and end within the card. */
+const GLIDE_WHEEL_STEP = -40;
+const MAX_PIN_STEP = 0.15;
+const CORNER_HEIGHT = 0.3;
+const BAR_HEIGHT = 0.7;
+
 /** The smallest side, in pixels, of the pin button's hit area when zoomed in. */
 const MIN_HIT_SIDE = 24;
 
@@ -219,6 +225,40 @@ describe("the pin button on a card's title bar", () => {
       await zoomOnCard(page, CARD, CARDS_ZOOM);
       expect(await mark.isVisible()).toBe(true);
       expect(await visibleIndicators()).toBe(1);
+      await context.close();
+    },
+    SESSION_TIMEOUT_MS,
+  );
+
+  it(
+    "glides from the corner to the title bar as the zoom grows, never jumping between the two",
+    async () => {
+      const context = await desktop();
+      const page = await open(context, `${site.url}#pin=${CARD}`);
+      const card = page.locator(`#nodes > [data-id="${CARD}"]`);
+      const mark = card.locator('> g[class*="nodePin"]');
+      const box = await card.boundingBox();
+      if (box === null) throw new Error("The card is not on screen");
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+
+      /* where the visible pin sits within the card, from 0 at its top edge to 1 at its bottom edge */
+      const heightWithinCard = async (): Promise<number> => {
+        const cardBox = await card.boundingBox();
+        const pin = (await pinButton(page, CARD).isVisible()) ? await pinButton(page, CARD).boundingBox() : await mark.boundingBox();
+        if (cardBox === null || pin === null) throw new Error("The pin is not on screen");
+
+        return (pin.y + pin.height / 2 - cardBox.y) / cardBox.height;
+      };
+
+      const heights: number[] = [await heightWithinCard()];
+      for (let notch = 0; notch < WHEEL_LIMIT && (await view(page)).k < COMFORTABLE_ZOOM; notch++) {
+        await page.mouse.wheel(0, GLIDE_WHEEL_STEP);
+        heights.push(await heightWithinCard());
+      }
+      const steps = heights.slice(1).map((height, i) => Math.abs(height - (heights[i] ?? height)));
+      expect(Math.max(...steps)).toBeLessThan(MAX_PIN_STEP);
+      expect(heights[0]).toBeLessThan(CORNER_HEIGHT);
+      expect(heights.at(-1)).toBeGreaterThan(BAR_HEIGHT);
       await context.close();
     },
     SESSION_TIMEOUT_MS,
