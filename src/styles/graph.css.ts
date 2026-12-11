@@ -18,12 +18,18 @@ export const padBottom = createVar();
 
 export const main = style({ position: "fixed", inset: 0 });
 
-export const stage = style({ position: "absolute", inset: 0, overflow: "hidden" });
+/** The stage is a stacking context so that the plane can sit below the controls and the labels, which are positioned too. */
+export const stage = style({ position: "absolute", inset: 0, overflow: "hidden", isolation: "isolate" });
 
+/**
+ * The plane the map lives on. It takes the pointer and the wheel, and carries the state classes (zoom level, panning) that
+ * the edges' and cards' styles select on. It holds the edge layer and the world, which are drawn apart so that moving the
+ * world is the browser's own compositing and not a layout of everything in it.
+ */
 export const canvas = style({
-  width: "100%",
-  height: "100%",
-  display: "block",
+  position: "absolute",
+  inset: 0,
+  zIndex: -1,
   touchAction: "none",
   cursor: "grab",
   userSelect: "none",
@@ -32,6 +38,18 @@ export const canvas = style({
     [`&${states.panning}`]: { cursor: "grabbing" },
   },
 });
+
+/** The edges, the timeline and the edge hit areas: one svg that fills the plane and is moved by its own transform. */
+export const edgeLayer = style({ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" });
+
+/** The cards' coordinate space: an element with no size at the plane's origin, moved and scaled by one CSS transform that the browser composites. */
+export const world = style({ position: "absolute", left: 0, top: 0, width: 0, height: 0, transformOrigin: "0 0", willChange: "transform" });
+
+/** Holds the cards in drawing order, and what is drawn over them (the overview titles). */
+export const cardLayer = style({ position: "absolute", left: 0, top: 0, width: 0, height: 0 });
+
+/** An svg root with no size of its own at the world's origin, whose drawing overflows it, for what is drawn over the cards. */
+export const overlay = style({ position: "absolute", left: 0, top: 0, width: 1, height: 1, overflow: "visible", pointerEvents: "none" });
 
 // Edges
 
@@ -139,7 +157,21 @@ export const timelineColumn = style({
 
 // Cards
 
-export const node = style({ cursor: "pointer", outline: "none" });
+/**
+ * A card is its own svg root, placed in the world by a CSS transform, so that a change inside it is laid out and painted
+ * apart from every other card. Its drawing overflows the box when the card grows to fill the window.
+ */
+export const node = style({
+  position: "absolute",
+  left: 0,
+  top: 0,
+  display: "block",
+  overflow: "visible",
+  transformOrigin: "0 0",
+  contain: "layout style",
+  cursor: "pointer",
+  outline: "none",
+});
 
 export const nodeBody = style({
   fill: visualVars.bg,
@@ -218,7 +250,15 @@ export const infoPin = style({
 globalStyle(`${infoPin} svg`, { display: "block", width: "100%", height: "100%", overflow: "visible" });
 
 /** A card's pin button on its title bar: a disc with the pin glyph, outlined while the card is not pinned. */
-export const cardPin = style({ cursor: "pointer", outline: "none" });
+export const cardPin = style({
+  position: "absolute",
+  left: 0,
+  top: 0,
+  overflow: "visible",
+  transformOrigin: "50% 50%",
+  cursor: "pointer",
+  outline: "none",
+});
 
 export const cardPinDisc = style({
   fill: "transparent",

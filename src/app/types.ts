@@ -56,7 +56,8 @@ export interface NodeView {
   ty: number;
   year: number;
   row: number;
-  readonly el: SVGGElement;
+  /** The card's own svg root, placed in the world by a CSS transform. */
+  readonly el: SVGSVGElement;
   readonly bodyEl: SVGRectElement;
   readonly artClip: SVGGElement;
   readonly artBg: SVGRectElement;
@@ -69,7 +70,7 @@ export interface NodeView {
   /** The pin marker, present only while the card is pinned. */
   pinMark: SVGGElement | undefined;
   /** The pin button on the card's title bar, created the first time the view is zoomed in far enough to show it. */
-  cardPin: SVGGElement | undefined;
+  cardPin: SVGSVGElement | undefined;
   readonly titleEl: SVGTextElement;
   /** The estimated width of the label at 12px. */
   readonly titleEstimate: number;

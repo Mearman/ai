@@ -5,7 +5,7 @@ import { NODEH, NODEW, PAD } from "../layout/constants.ts";
 import type { Point } from "../layout/types.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
-import { setVar } from "./cards.ts";
+import { placeCard, setVar } from "./cards.ts";
 import { CONTROLS_INSET } from "./constants.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { elementAt } from "./lists.ts";
@@ -805,7 +805,7 @@ export function setMode(ctx: Ctx, m: Mode): void {
       const ty = to === "t" ? n.ty : n.dy;
       n.x = f[0] + (tx - f[0]) * e;
       n.y = f[1] + (ty - f[1]) * e;
-      n.el.setAttribute("transform", `translate(${String(n.x)},${String(n.y)})`);
+      placeCard(n.el, n.x, n.y);
       n.minimapRect.setAttribute("x", String(n.x));
       n.minimapRect.setAttribute("y", String(n.y));
       n.overviewLabel.setAttribute("transform", `translate(${String(n.x + NODEW / 2)},${String(n.y + NODEH / 2)})`);

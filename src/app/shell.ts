@@ -6,14 +6,23 @@ import type { ThemePreference } from "./theme.ts";
 
 export interface Shell {
   readonly stage: HTMLDivElement;
+  /** The plane the map lives on: takes the pointer and the wheel and carries the state classes. */
+  readonly plane: HTMLDivElement;
+  /** The edge layer's svg root: edges, timeline and edge hit areas. */
   readonly svg: SVGSVGElement;
+  /** The edge layer's own transform, which follows the camera. */
   readonly viewport: SVGGElement;
   readonly edges: SVGGElement;
   readonly timeline: SVGGElement;
   readonly timelineAxis: SVGGElement;
   readonly timelineEdges: SVGGElement;
   readonly edgeHits: SVGGElement;
-  readonly nodes: SVGGElement;
+  /** The cards' coordinate space, moved and scaled by one CSS transform that follows the camera. */
+  readonly world: HTMLDivElement;
+  /** Holds each card as its own svg root, in drawing order. */
+  readonly nodes: HTMLDivElement;
+  /** An svg root over the cards, for what is drawn on them. */
+  readonly overlay: SVGSVGElement;
   readonly hud: HTMLDivElement;
   readonly search: HTMLInputElement;
   readonly modeButtons: readonly HTMLButtonElement[];
@@ -46,8 +55,8 @@ const GRAPH_LABEL =
 
 /** Builds the page's fixed structure inside `root` and returns handles to the parts the app drives. */
 export function buildShell(root: HTMLElement): Shell {
-  const svg = svgElement("svg", { id: "svg", role: "group", "aria-label": GRAPH_LABEL });
-  svg.classList.add(graph.canvas);
+  const svg = svgElement("svg", { id: "svg", role: "none" });
+  svg.classList.add(graph.edgeLayer);
   const viewport = svgElement("g", { id: "vp" }, svg);
   const edges = svgElement("g", { id: "edges" }, viewport);
   const timeline = svgElement("g", { id: "tl" }, viewport);
@@ -55,7 +64,14 @@ export function buildShell(root: HTMLElement): Shell {
   const timelineAxis = svgElement("g", { id: "tlaxis" }, timeline);
   const timelineEdges = svgElement("g", { id: "tledges" }, timeline);
   const edgeHits = svgElement("g", { id: "ehits" }, viewport);
-  const nodes = svgElement("g", { id: "nodes" }, viewport);
+  const nodes = htmlElement("div", { attributes: { id: "nodes" } });
+  nodes.classList.add(graph.cardLayer);
+  const overlay = svgElement("svg", { id: "overlay", role: "none", "aria-hidden": "true" });
+  overlay.classList.add(graph.overlay);
+  const world = htmlElement("div", { attributes: { id: "world" }, children: [nodes, overlay] });
+  world.classList.add(graph.world);
+  const plane = htmlElement("div", { attributes: { id: "plane", role: "group", "aria-label": GRAPH_LABEL }, children: [svg, world] });
+  plane.classList.add(graph.canvas);
 
   const title = htmlElement("h1", { children: ["Machine learning & neural networks, from first principles"] });
   title.classList.add(hud.title);
@@ -139,16 +155,16 @@ export function buildShell(root: HTMLElement): Shell {
   endChips.classList.add(graph.endChips);
   const announcer = htmlElement("div", { attributes: { id: "announce", role: "status", "aria-live": "polite" } });
   announcer.classList.add(hud.visuallyHidden);
-  /* The controls come before the graph in the document so keyboard focus reaches them before the cards. The graph is not positioned, so
-     moving it in the document does not change what is painted over it. */
-  const stage = htmlElement("div", { attributes: { id: "stage" }, children: [hudElement, zoom, svg, labels, minimap, timelineColumns, endChips, announcer] });
+  /* The controls come before the graph in the document so keyboard focus reaches them before the cards. What is drawn over the graph
+     is either given a z-index or comes after it, since the plane is positioned and so is painted in document order among those. */
+  const stage = htmlElement("div", { attributes: { id: "stage" }, children: [hudElement, zoom, plane, labels, minimap, timelineColumns, endChips, announcer] });
   stage.classList.add(graph.stage);
   const main = htmlElement("main", { children: [stage] });
   main.classList.add(graph.main);
   root.append(main);
 
   return {
-    stage, svg, viewport, edges, timeline, timelineAxis, timelineEdges, edgeHits, nodes,
+    stage, plane, svg, viewport, edges, timeline, timelineAxis, timelineEdges, edgeHits, world, nodes, overlay,
     hud: hudElement, search, modeButtons, themeButtons, pinButton, panelToggle, areaPill, panel, clearArea, legend, pinned, pinnedList, clearPins, key,
     zoomIn, zoomOut, zoomFit, detailLevel, labels, minimap, minimapSvg, endChips, timelineColumns, announcer,
   };

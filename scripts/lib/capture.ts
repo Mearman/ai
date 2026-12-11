@@ -60,31 +60,49 @@ const readSnapshot = (): RawSnapshot => {
      style of every element in it, which is what a class name exists to produce. Inline custom
      property names are build-specific too, so only their values are kept. */
   const properties = ["fill", "stroke", "stroke-width", "opacity", "display", "font-size", "font-weight", "fill-opacity", "visibility"];
+  /* The original page draws a card as a group placed by a transform attribute. This build draws it as its own svg root placed by a CSS transform,
+     so the card's root is read as the group it stands for: same tag, same transform, none of the size and box properties an svg root adds. */
+  const translation = (card: Element): string | null => {
+    const attribute = card.getAttribute("transform");
+    if (attribute !== null) return attribute;
+    const match = /translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)/.exec(card instanceof HTMLElement || card instanceof SVGElement ? card.style.transform : "");
+
+    return match === null ? null : `translate(${match[1] ?? ""},${match[2] ?? ""})`;
+  };
   const appearance = (root: Element): string =>
     [root, ...root.querySelectorAll("*")]
       .map((element) => {
+        const isCard = element === root;
         /* a picture left out of the drawing because its card is far outside the window is still the same picture:
            what marks it is not part of the card's appearance */
         const culled = element.hasAttribute("data-culled");
-        const attributes = [...element.attributes]
+        const own = [...element.attributes]
           .filter((attribute) => attribute.name !== "class" && !(culled && (attribute.name === "display" || attribute.name === "data-culled")))
-          .map((attribute) => `${attribute.name}=${attribute.name === "style" ? attribute.value.replace(/--[\w-]+:/g, "--var:") : attribute.value}`)
+          .filter((attribute) => !(isCard && element.tagName === "svg" && (attribute.name === "width" || attribute.name === "height")))
+          .map((attribute) => ({
+            name: attribute.name,
+            value: attribute.name === "style" ? attribute.value.replace(/transform:[^;]*;\s*/, "").replace(/--[\w-]+:/g, "--var:") : attribute.value,
+          }));
+        const placed = isCard && element.getAttribute("transform") === null ? [{ name: "transform", value: translation(element) ?? "" }] : [];
+        const attributes = [...own, ...placed]
+          .filter((attribute) => !(attribute.name === "style" && attribute.value === ""))
+          .map((attribute) => `${attribute.name}=${attribute.value}`)
           .sort()
           .join(";");
         /* what the picture's style would be in the drawing: lift the mark while reading it */
         const mark = element.getAttribute("display");
         if (culled) element.removeAttribute("display");
         const computed = getComputedStyle(element);
-        const values = properties.map((property) => computed.getPropertyValue(property)).join(",");
+        const values = properties.map((property) => (isCard && property === "display" && computed.display !== "none" ? "inline" : computed.getPropertyValue(property))).join(",");
         if (culled && mark !== null) element.setAttribute("display", mark);
 
-        return `${element.tagName}[${attributes}]{${values}}`;
+        return `${isCard ? "g" : element.tagName}[${attributes}]{${values}}`;
       })
       .join("\n");
   const nodes = [...document.querySelectorAll("#nodes > [data-id]")].map((node) => ({
     id: node.getAttribute("data-id"),
     label: node.getAttribute("aria-label"),
-    transform: node.getAttribute("transform"),
+    transform: translation(node),
     html: appearance(node),
   }));
   const paths = (selector: string): (string | null)[] => [...document.querySelectorAll(selector)].map((path) => path.getAttribute("d"));

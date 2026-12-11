@@ -60,16 +60,19 @@ function pinButtonName(n: NodeView): string {
  * Creates a card's pin button. It is a sibling of the card, not a child, because a card is itself a button and a
  * button must not hold another focusable control. Placed straight after the card, so Tab reaches it next.
  */
-function createCardPin(ctx: Ctx, n: NodeView): SVGGElement {
-  const el = svgElement("g", {
+function createCardPin(ctx: Ctx, n: NodeView): SVGSVGElement {
+  const el = svgElement("svg", {
     role: "button",
     tabindex: "0",
     "aria-label": pinButtonName(n),
     "aria-pressed": String(ctx.pinnedNodes.has(n.id)),
     "data-pin-id": n.id,
-    display: "none",
+    width: CARD_PIN_SCREEN_SIZE,
+    height: CARD_PIN_SCREEN_SIZE,
+    viewBox: `${String(-CARD_PIN_SCREEN_SIZE / 2)} ${String(-CARD_PIN_SCREEN_SIZE / 2)} ${String(CARD_PIN_SCREEN_SIZE)} ${String(CARD_PIN_SCREEN_SIZE)}`,
   });
   el.setAttribute("class", graphStyles.cardPin);
+  el.style.display = "none";
   /* the layer carries the fade with the title bar, so the card's dimming on the button itself can stay a class */
   const layer = svgElement("g", {}, el);
   svgElement("circle", { r: CARD_PIN_SCREEN_SIZE / 2 }, layer).setAttribute("class", graphStyles.cardPinDisc);
@@ -97,14 +100,16 @@ function createCardPin(ctx: Ctx, n: NodeView): SVGGElement {
  */
 export function placeCardPin(ctx: Ctx, n: NodeView, place: CardPinPlace | null): void {
   if (place === null) {
-    n.cardPin?.setAttribute("display", "none");
+    if (n.cardPin !== undefined) n.cardPin.style.display = "none";
 
     return;
   }
   const el = n.cardPin ?? createCardPin(ctx, n);
   n.cardPin = el;
-  el.setAttribute("display", "inline");
-  el.setAttribute("transform", `translate(${String(n.x + place.x)},${String(n.y + place.y)}) scale(${String(place.size / (CARD_PIN_SCREEN_SIZE * ctx.view.k))})`);
+  el.style.display = "";
+  /* the button is a box of CARD_PIN_SCREEN_SIZE units centred on its place, scaled about its centre to `place.size` pixels on screen */
+  const half = CARD_PIN_SCREEN_SIZE / 2;
+  el.style.transform = `translate(${String(n.x + place.x - half)}px,${String(n.y + place.y - half)}px) scale(${String(place.size / (CARD_PIN_SCREEN_SIZE * ctx.view.k))})`;
   el.style.pointerEvents = place.live ? "" : "none";
   el.tabIndex = place.live ? 0 : -1;
   const layer = el.firstElementChild;
