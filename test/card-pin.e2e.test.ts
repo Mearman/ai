@@ -20,6 +20,9 @@ const COMFORTABLE_ZOOM = 2;
 
 /** The zoom below which the cards collapse to blocks, and a zoom inside the cards level between that and the close-up one. */
 const OVERVIEW_ZOOM = 0.6;
+
+/** The zoom above which a card's pin has left the corner for the title bar. */
+const GLIDE_START_ZOOM = 1;
 const CARDS_ZOOM = 0.7;
 
 /** One notch of the mouse wheel, and the most notches a zoom may take. */
@@ -223,7 +226,9 @@ describe("the pin button on a card's title bar", () => {
 
       await page.locator("#zfit").click();
       await zoomOnCard(page, CARD, CARDS_ZOOM);
-      expect(await mark.isVisible()).toBe(true);
+      const again = (await view(page)).k;
+      /* the marker is the pin until the title bar sticks, and the button is from then on */
+      expect(await mark.isVisible(), `zoom ${String(again)}`).toBe(again <= GLIDE_START_ZOOM);
       expect(await visibleIndicators()).toBe(1);
       await context.close();
     },
@@ -252,12 +257,15 @@ describe("the pin button on a card's title bar", () => {
 
       /* one gentle notch at a time, collecting where the pin is after each, until the zoom reaches the comfortable one or the notches run out */
       const sample = async (notches: number, found: readonly number[]): Promise<readonly number[]> => {
-        if (notches === 0 || (await view(page)).k >= COMFORTABLE_ZOOM) return found;
+        const { k } = await view(page);
+        if (notches === 0 || k >= COMFORTABLE_ZOOM) return found;
         await page.mouse.wheel(0, GLIDE_WHEEL_STEP);
+        /* below the overview zoom the cards are flat blocks with no pin to follow */
+        const seen = k < OVERVIEW_ZOOM ? found : [...found, await heightWithinCard()];
 
-        return sample(notches - 1, [...found, await heightWithinCard()]);
+        return sample(notches - 1, seen);
       };
-      const heights = await sample(WHEEL_LIMIT, [await heightWithinCard()]);
+      const heights = await sample(WHEEL_LIMIT, []);
       const steps = heights.slice(1).map((height, i) => Math.abs(height - (heights[i] ?? height)));
       expect(Math.max(...steps)).toBeLessThan(MAX_PIN_STEP);
       expect(heights[0]).toBeLessThan(CORNER_HEIGHT);
