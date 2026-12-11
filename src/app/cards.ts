@@ -4,13 +4,14 @@ import { prose } from "../data/prose.ts";
 import { references } from "../data/references.ts";
 import { years } from "../data/years.ts";
 import { NODEH, NODEW } from "../layout/constants.ts";
+import { LOD_CARDS } from "./constants.ts";
 import { caption, renderVisual } from "../visuals/render.ts";
 import { detailVisible, fillClass, visualRoot } from "../visuals/visuals.css.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { MINIMAP_MINIMISE_PROGRESS, syncMinimap } from "./minimap.ts";
-import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, glidePlace, pinGlide, placeCardPin, showsCardPins } from "./cardpin.ts";
+import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, pinReveal, pinScreenSize, placeCardPin, ribbonPinPlace, showsCardPins } from "./cardpin.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
@@ -245,7 +246,6 @@ export function createNodeView(
     stripGroup,
     stripBg,
     stripAccent,
-    pinMark: undefined,
     cardPin: undefined,
     titleEl,
     titleEstimate: estimate,
@@ -315,7 +315,6 @@ export function infoOff(n: NodeView): void {
     n.artBg.style.opacity = "";
     n.stripGroup.style.opacity = "";
     n.titleEl.style.opacity = "";
-    if (n.pinMark !== undefined) n.pinMark.style.opacity = "";
     n.stripGroup.setAttribute("clip-path", "url(#cardclip)");
     n.titleEl.setAttribute("clip-path", "url(#cardclip)");
     n.stripBg.setAttribute("x", "0");
@@ -552,6 +551,19 @@ function findFocus(ctx: Ctx, r: Readonly<DOMRect>): { focus: NodeView | null; ip
   return { focus, ip };
 }
 
+/** Puts a pinned card's pin at the right end of the card's own title bar, and shortens the title to clear it. */
+function placeStaticPin(ctx: Ctx, n: NodeView): void {
+  const k = ctx.view.k;
+  const pinUnits = pinScreenSize(k) / k;
+  placeCardPin(ctx, n, ribbonPinPlace(k, { x: NODEW - TITLE_PADDING_MAX - pinUnits / 2, y: NODEH - STRIP / 2 }, true));
+  /* the title starts one padding in, and keeps one clear of the pin and one of the card's edge */
+  const room = NODEW - TITLE_PADDING_MAX - TITLE_PADDING_MAX - pinUnits - TITLE_PADDING_MAX;
+  if (n.titleEstimate > room) {
+    n.titleEl.setAttribute("textLength", String(room));
+    n.titleEl.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  }
+}
+
 /** Sizes the card's picture and title bar for the window and sets the title, shortened to what is visible. */
 function placeStrip(ctx: Ctx, n: NodeView, r: Readonly<DOMRect>): StripGeometry {
   const t = ctx.view;
@@ -581,12 +593,12 @@ function placeStrip(ctx: Ctx, n: NodeView, r: Readonly<DOMRect>): StripGeometry 
   const title = n.titleEl;
   /* above the close-up zoom the bar carries a pin button at its right end, and the title keeps clear of it */
   const pinSize = showsCardPins(ctx) ? CARD_PIN_SCREEN_SIZE / k : 0;
-  /* between the zoom where the bar sticks and the close-up one the pin glides in from the card's corner, and the title makes room as it arrives */
-  const glide = pinGlide(k);
-  const fullPin = CARD_PIN_SCREEN_SIZE / k;
-  const pinRoom = (fullPin + pad) * glide;
+  /* the pin is part of the bar: always at its right end, pinned or not, and the title keeps clear of it. A pin that is not pinned fades in there as the zoom grows. */
+  const pinned = ctx.pinnedNodes.has(n.id);
+  const pinUnits = pinScreenSize(k) / k;
+  const pinRoom = (pinUnits + pad) * (pinned ? 1 : pinReveal(k));
   const avail = Math.max(TITLE_MIN_AVAILABLE_WIDTH, visR - visL - 2 * pad - pinRoom);
-  placeCardPin(ctx, n, glidePlace(k, glide, { x: visR - pad - fullPin / 2, y: stripY + sh / 2 }, ctx.pinnedNodes.has(n.id)));
+  placeCardPin(ctx, n, ctx.lod >= LOD_CARDS ? ribbonPinPlace(k, { x: visR - pad - pinUnits / 2, y: stripY + sh / 2 }, pinned) : null);
   title.setAttribute("x", String(visL + pad));
   title.setAttribute("y", String(stripY + sh / 2 + TITLE_BASELINE_FACTOR * fs));
   title.style.fontSize = `${String(fs)}px`;
@@ -689,8 +701,6 @@ function growFocus(frame: TitleFrame, n: NodeView, strip: StripGeometry): void {
   n.titleEl.setAttribute("y", String(bb - sh / 2 + TITLE_BASELINE_FACTOR * fs + (hy + TITLE_BASELINE_FACTOR * tfs - (bb - sh / 2 + TITLE_BASELINE_FACTOR * fs)) * qt));
   n.stripGroup.style.opacity = String(bo);
   n.titleEl.style.opacity = "1";
-  /* the corner marker belongs to the card on the map: it fades as the card grows to fill the window */
-  if (n.pinMark !== undefined) n.pinMark.style.opacity = String(1 - ip);
   /* the pin button rides at the right end of the bar and dissolves with it; the maximised layout has its own beside the heading */
   placeCardPin(ctx, n, pinSize === 0 || bo <= 0 ? null : { x: L(visR, lx + vw) - pad - pinSize / 2, y: bb - sh / 2, opacity: bo, size: CARD_PIN_SCREEN_SIZE, live: true });
   const headingPinLive = tp > HEADING_PIN_LIVE;
@@ -751,8 +761,17 @@ function stickTitle(frame: TitleFrame, n: NodeView): void {
   const k = t.k;
   const sx = n.x * k + t.x;
   const sy = n.y * k + t.y;
-  const vis = k > 1 && sx < r.width && sy < r.height && sx + NODEW * k > 0 && sy + NODEH * k > 0;
+  const onScreen = sx < r.width && sy < r.height && sx + NODEW * k > 0 && sy + NODEH * k > 0;
+  const vis = k > 1 && onScreen;
   if (!vis) {
+    /* below the zoom where the bar sticks it stays on the card, but a pinned card still carries its pin on it */
+    if (onScreen && ctx.lod >= LOD_CARDS && ctx.pinnedNodes.has(n.id)) {
+      n.stuck = true;
+      stripBlank(n);
+      placeStaticPin(ctx, n);
+
+      return;
+    }
     if (n.stuck) {
       n.stuck = false;
       stripBlank(n);

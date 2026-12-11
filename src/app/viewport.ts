@@ -2,7 +2,7 @@ import { bindMinimapToggle } from "./minimap.ts";
 import { NODEH, NODEW } from "../layout/constants.ts";
 import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
-import { CLOSE_UP_ZOOM, CONTROLS_INSET, LOD_CARDS, LOD_CLOSE_UP, LOD_DETAIL, LOD_OVERVIEW, PIN_GLIDE_START_ZOOM } from "./constants.ts";
+import { CLOSE_UP_ZOOM, CONTROLS_INSET, LOD_CARDS, LOD_CLOSE_UP, LOD_DETAIL, LOD_OVERVIEW } from "./constants.ts";
 import { easeInOutCubic, prefersReducedMotion } from "./motion.ts";
 import { buildNearPictures, stickTitles } from "./cards.ts";
 import { placeColumns } from "./timeline.ts";
@@ -100,8 +100,6 @@ function updateLOD(ctx: Ctx): void {
     ctx.shell.plane.classList.toggle(detailVisible, lod >= LOD_CLOSE_UP);
     ctx.shell.detailLevel.textContent = LOD_NAMES[lod];
   }
-  /* from here the card's pin button carries the pin, gliding from the corner to the title bar, so the corner marker steps aside */
-  ctx.shell.plane.classList.toggle(states.cardPinsShown, k > PIN_GLIDE_START_ZOOM);
   updateLabels(ctx);
   const wantPlain = k < OVERVIEW_ZOOM;
   if (wantPlain !== ctx.plainEdges) {

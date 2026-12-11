@@ -1,14 +1,12 @@
-import { NODEW } from "../layout/constants.ts";
-import * as graphStyles from "../styles/graph.css.ts";
 import * as hudStyles from "../styles/hud.css.ts";
-import { htmlElement, svgElement } from "./dom.ts";
+import { htmlElement } from "./dom.ts";
 import { edgeKey, isEmpty, parseFragment, serialiseFragment, toggled } from "./pins.ts";
 import type { KnownIds, Pins } from "./pins.ts";
-import { CARD_PIN_SCREEN_SIZE, GLYPH_SCALE, MARK_INSET, MARK_RADIUS, syncCardPins } from "./cardpin.ts";
+import { syncCardPins } from "./cardpin.ts";
 import { render, select, selectEdge } from "./selection.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
 
-/** The outline of the pin drawn inside the marker's disc, centred on the disc. */
+/** The outline of the pin drawn inside a pin button's disc, centred on the disc. */
 export const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
 
 /** What a card's accessible name ends with while the card is pinned, so a screen reader says so. */
@@ -44,22 +42,12 @@ function announce(ctx: Ctx, message: string): void {
   ctx.shell.announcer.textContent = message;
 }
 
-/** Draws or removes the pin marker in a card's top corner, and adds or removes "pinned" in the card's accessible name. */
-export function setPinMark(n: NodeView, pinned: boolean): void {
+/** Adds or removes "pinned" in a card's accessible name, and keeps the card's pin buttons in step. */
+export function setPinnedState(n: NodeView, pinned: boolean): void {
   const name = n.el.getAttribute("aria-label");
   if (name === null) throw new Error(`Card ${n.id} has no accessible name`);
   if (pinned && !name.endsWith(PINNED_NAME_SUFFIX)) n.el.setAttribute("aria-label", `${name}${PINNED_NAME_SUFFIX}`);
   else if (!pinned && name.endsWith(PINNED_NAME_SUFFIX)) n.el.setAttribute("aria-label", name.slice(0, -PINNED_NAME_SUFFIX.length));
-  if (pinned && n.pinMark === undefined) {
-    const mark = svgElement("g", { transform: `translate(${String(NODEW - MARK_INSET)},${String(MARK_INSET)})` }, n.el);
-    mark.setAttribute("class", graphStyles.nodePin);
-    svgElement("circle", { r: MARK_RADIUS }, mark).setAttribute("class", graphStyles.nodePinDisc);
-    svgElement("path", { d: PIN_OUTLINE, transform: `scale(${String(GLYPH_SCALE * MARK_RADIUS / (CARD_PIN_SCREEN_SIZE / 2))})` }, mark).setAttribute("class", graphStyles.nodePinGlyph);
-    n.pinMark = mark;
-  } else if (!pinned && n.pinMark !== undefined) {
-    n.pinMark.remove();
-    n.pinMark = undefined;
-  }
   syncCardPins(n, pinned);
 }
 

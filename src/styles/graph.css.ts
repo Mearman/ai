@@ -218,22 +218,6 @@ export const nodeStripGroup = style({
 });
 
 
-/**
- * The pin marker drawn in a pinned card's top corner; it is added to the card only while the card is pinned. It is hidden
- * once the title bar sticks (the zoom above 1), where the card's pin button takes over from the same place and glides to the bar.
- */
-export const nodePin = style({
-  pointerEvents: "none",
-  selectors: {
-    [`${lod0} ${node} &`]: { display: "none" },
-    [`${states.cardPinsShown} ${node} &`]: { display: "none" },
-  },
-});
-
-export const nodePinDisc = style({ fill: vars.pin });
-
-export const nodePinGlyph = style({ fill: vars.card });
-
 /** The pin button beside a maximised card's heading, sized with the heading. */
 export const infoPin = style({
   flex: "none",

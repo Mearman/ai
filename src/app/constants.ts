@@ -5,8 +5,8 @@ export const CONTROLS_INSET = 64;
 /** Above this zoom the labels inside the pictures appear, and the pin button sits fully on the card's title bar. */
 export const CLOSE_UP_ZOOM = 1.3;
 
-/** Above this zoom a card's title bar sticks to the window, and its pin starts to glide from the corner to the bar. */
-export const PIN_GLIDE_START_ZOOM = 1;
+/** Above this zoom a card's title bar sticks to the window, and the pin of a card that is not pinned starts to fade in on it. */
+export const PIN_REVEAL_START_ZOOM = 1;
 
 export const LOD_OVERVIEW = 0;
 export const LOD_CARDS = 1;

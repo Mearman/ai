@@ -21,18 +21,17 @@ const COMFORTABLE_ZOOM = 2;
 /** The zoom below which the cards collapse to blocks, and a zoom inside the cards level between that and the close-up one. */
 const OVERVIEW_ZOOM = 0.6;
 
-/** The zoom above which a card's pin has left the corner for the title bar. */
-const GLIDE_START_ZOOM = 1;
+/** A zoom inside the cards level, where the title bar shows and the pin is not yet full size. */
 const CARDS_ZOOM = 0.7;
 
 /** One notch of the mouse wheel, and the most notches a zoom may take. */
 const WHEEL_STEP = -240;
 const WHEEL_LIMIT = 40;
 
-/** A gentle wheel notch for watching the glide, the most the pin may move between two notches as a fraction of the card's height (well under the distance from the corner to the bar, which a swap would cover in one step), and where it must start and end within the card. */
+/** A gentle wheel notch for following the pin, the most it may move between two notches as a fraction of the card's height, and how far down and along the card the title bar's right end is at least. */
 const GLIDE_WHEEL_STEP = -40;
 const MAX_PIN_STEP = 0.35;
-const CORNER_HEIGHT = 0.3;
+const BAR_END = 0.7;
 const BAR_HEIGHT = 0.7;
 
 /** The smallest side, in pixels, of the pin button's hit area when zoomed in. */
@@ -202,74 +201,65 @@ describe("the pin button on a card's title bar", () => {
   );
 
   it(
-    "shows the pinned state in one place: the corner marker at the cards level, the title bar's button once zoomed in",
+    "shows the pinned state on the title bar at every zoom where the bar shows, with no marker on the card itself",
     async () => {
       const context = await desktop();
       const page = await open(context, `${site.url}#pin=${CARD}`);
-      const mark = page.locator(`#nodes > [data-id="${CARD}"] > g[class*="nodePin"]`);
-      expect(await mark.count()).toBe(1);
-      const visibleIndicators = async (): Promise<number> => [await mark.isVisible(), await pinButton(page, CARD).isVisible()].filter(Boolean).length;
+      expect(await page.locator(`#nodes > [data-id="${CARD}"] > g[class*="nodePin"]`).count()).toBe(0);
 
       await zoomOnCard(page, CARD, CARDS_ZOOM);
       const cards = (await view(page)).k;
       expect(cards).toBeGreaterThan(OVERVIEW_ZOOM);
       expect(cards).toBeLessThan(CLOSE_UP_ZOOM);
-      expect(await mark.isVisible()).toBe(true);
-      expect(await pinButton(page, CARD).count()).toBe(0);
-      expect(await visibleIndicators()).toBe(1);
-
-      await zoomOnCard(page, CARD, COMFORTABLE_ZOOM);
-      expect(await mark.evaluate((el) => getComputedStyle(el).display)).toBe("none");
       expect(await pinButton(page, CARD).isVisible()).toBe(true);
       expect(await pinButton(page, CARD).getAttribute("aria-pressed")).toBe("true");
-      expect(await visibleIndicators()).toBe(1);
 
-      await page.locator("#zfit").click();
-      await zoomOnCard(page, CARD, CARDS_ZOOM);
-      const again = (await view(page)).k;
-      /* the marker is the pin until the title bar sticks, and the button is from then on */
-      expect(await mark.isVisible(), `zoom ${String(again)}`).toBe(again <= GLIDE_START_ZOOM);
-      expect(await visibleIndicators()).toBe(1);
+      await zoomOnCard(page, CARD, COMFORTABLE_ZOOM);
+      expect(await pinButton(page, CARD).isVisible()).toBe(true);
+      expect(await pinButton(page, CARD).getAttribute("aria-pressed")).toBe("true");
       await context.close();
     },
     SESSION_TIMEOUT_MS,
   );
 
   it(
-    "glides from the corner to the title bar as the zoom grows, never jumping between the two",
+    "keeps a pin at the right end of the title bar as the zoom grows, never moving it",
     async () => {
       const context = await desktop();
       const page = await open(context, `${site.url}#pin=${CARD}`);
       const card = page.locator(`#nodes > [data-id="${CARD}"]`);
-      const mark = card.locator('> g[class*="nodePin"]');
       const box = await card.boundingBox();
       if (box === null) throw new Error("The card is not on screen");
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 
-      /* where the visible pin sits within the card, from 0 at its top edge to 1 at its bottom edge */
-      const heightWithinCard = async (): Promise<number> => {
+      /* where the pin sits within the card, from 0 at its top left corner to 1 at its bottom right */
+      const placeWithinCard = async (): Promise<{ readonly x: number; readonly y: number }> => {
         const cardBox = await card.boundingBox();
-        const pin = (await pinButton(page, CARD).isVisible()) ? await pinButton(page, CARD).boundingBox() : await mark.boundingBox();
+        const pin = await pinButton(page, CARD).boundingBox();
         if (cardBox === null || pin === null) throw new Error("The pin is not on screen");
 
-        return (pin.y + pin.height / 2 - cardBox.y) / cardBox.height;
+        return { x: (pin.x + pin.width / 2 - cardBox.x) / cardBox.width, y: (pin.y + pin.height / 2 - cardBox.y) / cardBox.height };
       };
 
       /* one gentle notch at a time, collecting where the pin is after each, until the zoom reaches the comfortable one or the notches run out */
-      const sample = async (notches: number, found: readonly number[]): Promise<readonly number[]> => {
+      const sample = async (notches: number, found: readonly { readonly x: number; readonly y: number }[]): Promise<readonly { readonly x: number; readonly y: number }[]> => {
         const { k } = await view(page);
         if (notches === 0 || k >= COMFORTABLE_ZOOM) return found;
         await page.mouse.wheel(0, GLIDE_WHEEL_STEP);
-        /* below the overview zoom the cards are flat blocks with no pin to follow */
-        const seen = k < OVERVIEW_ZOOM ? found : [...found, await heightWithinCard()];
+        /* below the overview zoom the cards are flat blocks with no title bar to carry a pin */
+        const seen = k < OVERVIEW_ZOOM ? found : [...found, await placeWithinCard()];
 
         return sample(notches - 1, seen);
       };
-      const heights = await sample(WHEEL_LIMIT, []);
-      const steps = heights.slice(1).map((height, i) => Math.abs(height - (heights[i] ?? height)));
+      const places = await sample(WHEEL_LIMIT, []);
+      expect(places.length).toBeGreaterThan(1);
+      /* on the bar at every sample, at its right end, and the card's own growth moves it only a little between notches */
+      for (const place of places) {
+        expect(place.y).toBeGreaterThan(BAR_HEIGHT);
+        expect(place.x).toBeGreaterThan(BAR_END);
+      }
+      const steps = places.slice(1).map((place, i) => Math.abs(place.y - (places[i]?.y ?? place.y)));
       expect(Math.max(...steps)).toBeLessThan(MAX_PIN_STEP);
-      expect(heights[0]).toBeLessThan(CORNER_HEIGHT);
-      expect(heights.at(-1)).toBeGreaterThan(BAR_HEIGHT);
       await context.close();
     },
     SESSION_TIMEOUT_MS,

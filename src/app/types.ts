@@ -67,9 +67,7 @@ export interface NodeView {
   readonly stripGroup: SVGGElement;
   readonly stripBg: SVGRectElement;
   readonly stripAccent: SVGRectElement;
-  /** The pin marker, present only while the card is pinned. */
-  pinMark: SVGGElement | undefined;
-  /** The pin button on the card's title bar, created the first time the view is zoomed in far enough to show it. */
+  /** The pin button on the card's title bar, created the first time the title bar shows. */
   cardPin: SVGSVGElement | undefined;
   readonly titleEl: SVGTextElement;
   /** The estimated width of the label at 12px. */
