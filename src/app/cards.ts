@@ -260,14 +260,23 @@ export function createNodeView(
   };
 }
 
-/** The drawing's own extent, labels included, so the picture can be centred on both axes and fill its space rather than sit on a fixed 320x180 canvas. */
-export function measureArt(n: NodeView): void {
+/**
+ * The drawing's own extent, labels included, so the picture can be centred on both axes and fill its space rather than sit on a fixed 320x180 canvas.
+ * The browser sets SVG text with a font scaled by the transforms between the text and its svg root, and rounds the glyph advances at that scale,
+ * so the extent depends on the scale it is measured under. The camera's zoom `k` is a CSS transform outside the card's own svg root, which the
+ * browser leaves out of that scaling, so it is put back for the measurement as a transform on the picture, where the original page had it.
+ */
+export function measureArt(n: NodeView, k: number): void {
   const a = n.art;
   const bg = a.firstChild;
   if (!(bg instanceof SVGElement)) throw new Error(`Picture of ${n.id} has no background`);
   bg.style.display = "none";
   a.classList.add(detailVisible);
+  const own = a.getAttribute("transform");
+  a.setAttribute("transform", `scale(${String(k)}) ${own ?? ""}`);
   const b = a.getBBox();
+  if (own === null) a.removeAttribute("transform");
+  else a.setAttribute("transform", own);
   if (b.width > MIN_MEASURED_EXTENT && b.height > MIN_MEASURED_EXTENT) {
     n.contentBox = {
       x: b.x - MEASURED_PADDING,
@@ -792,6 +801,6 @@ export function buildNearPictures(ctx: Ctx): void {
     if (sx + NODEW * k < -PICTURE_PREBUILD_MARGIN || sy + NODEH * k < -PICTURE_PREBUILD_MARGIN || sx > r.width + PICTURE_PREBUILD_MARGIN || sy > r.height + PICTURE_PREBUILD_MARGIN) continue;
     n.built = true;
     n.art.innerHTML = renderVisual(n.id);
-    measureArt(n);
+    measureArt(n, k);
   }
 }

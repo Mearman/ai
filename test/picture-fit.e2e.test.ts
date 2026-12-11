@@ -18,13 +18,17 @@ const SESSION_TIMEOUT_MS = 90_000;
 /** Cards whose pictures differ in kind: curves, a network, a matrix, a graph and a chart with labels. */
 const CARDS = ["stats", "backprop", "linalg", "prob", "sgd"] as const;
 
+/** The width of a picture's own coordinate space, which no point of the drawing lies further than from the origin. */
+const PICTURE_WIDTH = 320;
+
 /**
- * How far a picture's fitted translate (in card units) or scale may differ from the original page's. The fit is
- * computed from the same measured extent in the same slot, so only floating point rounding may differ: a ten-thousandth
- * of a unit is far below the 0.1% the measurement drifted by when the drawing was measured in another coordinate scale.
+ * How far a picture's fitted scale may differ from the original page's, as a fraction: the fit comes from the same
+ * measured extent in the same slot, so only floating point rounding may remain. The translate then differs by that
+ * fraction of the furthest the drawing reaches, so its tolerance follows from the scale's. The measurement drifted by
+ * about a thousandth when the drawing was measured without the camera's zoom, which is far outside both.
  */
-const TRANSLATE_TOLERANCE = 1e-4;
 const SCALE_TOLERANCE = 1e-6;
+const TRANSLATE_TOLERANCE = SCALE_TOLERANCE * PICTURE_WIDTH;
 
 /** Polls to wait for the maximised card to settle, and the gap between them. */
 const SETTLE_POLLS = 40;
