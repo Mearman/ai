@@ -36,6 +36,7 @@
     "check:live-pins": "node scripts/check-live-pins.ts",
     "check:live-update": "node scripts/check-live-update.ts",
     "check:pwa": "node scripts/check-pwa.ts",
+    "profile:zoom": "node scripts/profile-zoom.ts",
     "commitlint": "commitlint",
     "compare:golden": "node scripts/compare-golden.ts",
     "compare:interaction": "node scripts/compare-interaction.ts",
