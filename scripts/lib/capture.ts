@@ -63,14 +63,22 @@ const readSnapshot = (): RawSnapshot => {
   const appearance = (root: Element): string =>
     [root, ...root.querySelectorAll("*")]
       .map((element) => {
+        /* a picture left out of the drawing because its card is far outside the window is still the same picture:
+           what marks it is not part of the card's appearance */
+        const culled = element.hasAttribute("data-culled");
         const attributes = [...element.attributes]
-          .filter((attribute) => attribute.name !== "class")
+          .filter((attribute) => attribute.name !== "class" && !(culled && (attribute.name === "display" || attribute.name === "data-culled")))
           .map((attribute) => `${attribute.name}=${attribute.name === "style" ? attribute.value.replace(/--[\w-]+:/g, "--var:") : attribute.value}`)
           .sort()
           .join(";");
+        /* what the picture's style would be in the drawing: lift the mark while reading it */
+        const mark = element.getAttribute("display");
+        if (culled) element.removeAttribute("display");
         const computed = getComputedStyle(element);
+        const values = properties.map((property) => computed.getPropertyValue(property)).join(",");
+        if (culled && mark !== null) element.setAttribute("display", mark);
 
-        return `${element.tagName}[${attributes}]{${properties.map((property) => computed.getPropertyValue(property)).join(",")}}`;
+        return `${element.tagName}[${attributes}]{${values}}`;
       })
       .join("\n");
   const nodes = [...document.querySelectorAll("#nodes > [data-id]")].map((node) => ({

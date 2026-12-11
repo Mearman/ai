@@ -10,6 +10,7 @@ import { bindPins, keyOfEdge, setPinMark, syncHash, updatePinButton } from "./pi
 import { tlLines } from "./timeline.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
 import { flyTo, KMAX, KMIN, updateLabels } from "./viewport.ts";
+import { cachedRect } from "./rect-cache.ts";
 
 /** How opaque a dimmed card's overview title and minimap block are drawn. */
 const DIMMED_TITLE_OPACITY = 0.25;
@@ -133,7 +134,7 @@ export function syncHits(ctx: Ctx): void {
 
 /** The two cards of the focused edge are always named, however far out the view is or however small their own text has become. */
 export function placeEndChips(ctx: Ctx): void {
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   const fe = ctx.focusedEdge;
   for (const w of ["from", "to"] as const) {
     const d = ctx.endChipEls[w];
@@ -192,7 +193,7 @@ export function selectEdge(ctx: Ctx, i: number): void {
     /* bring both cards of the edge into view, clear of the controls */
     const A = nodeOf(ctx, e.edge.from);
     const B = nodeOf(ctx, e.edge.to);
-    const r = ctx.shell.stage.getBoundingClientRect();
+    const r = cachedRect(ctx.shell.stage);
     const top = 72;
     const pad = 70;
     const x0 = Math.min(A.x, B.x);
@@ -221,7 +222,7 @@ export function select(ctx: Ctx, idIn: string | null): void {
   render(ctx);
   if (id !== null) {
     /* zoom so the card fills the whole view */
-    const r = ctx.shell.stage.getBoundingClientRect();
+    const r = cachedRect(ctx.shell.stage);
     const n = nodeOf(ctx, id);
     const k = Math.min(KMAX, Math.min(r.width / NODEW, (r.height * SELECTED_CARD_HEIGHT_FILL) / NODEH));
     flyTo(ctx, { x: n.x + NODEW / 2, y: n.y + NODEH / 2, k }, SELECT_FLIGHT_MS);

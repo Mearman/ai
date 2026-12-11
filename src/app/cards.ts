@@ -15,6 +15,7 @@ import { select } from "./selection.ts";
 import type { Shell } from "./shell.ts";
 import type { GraphNode } from "../graph/graph.ts";
 import type { Box, Ctx, InfoView, NodeView, Rect } from "./types.ts";
+import { cachedRect } from "./rect-cache.ts";
 
 /** What a card is to assistive technology: a button that selects it. */
 const CARD_ROLE = "button";
@@ -234,6 +235,7 @@ export function createNodeView(
     artClip,
     artBg,
     art,
+    artCulled: false,
     stripGroup,
     stripBg,
     stripAccent,
@@ -706,6 +708,27 @@ function glidePicture(frame: TitleFrame, n: NodeView, fo: InfoView, ah: number):
   n.art.setAttribute("transform", `translate(${String(LA(q0.x, q1.x))},${String(LA(q0.y, q1.y))}) scale(${String(LA(q0.s, q1.s))})`);
 }
 
+/**
+ * Leaves the picture of a card that is further than the prebuild margin outside the window out of the drawing, and puts it
+ * back as the card comes within that margin. The browser lays out the whole drawing again on every zoom step, so what is
+ * out of the drawing costs nothing. Only a change is written.
+ */
+function cullPicture(ctx: Ctx, n: NodeView, r: Readonly<DOMRect>): void {
+  const t = ctx.view;
+  const sx = n.x * t.k + t.x;
+  const sy = n.y * t.k + t.y;
+  const outside = sx + NODEW * t.k < -PICTURE_PREBUILD_MARGIN || sy + NODEH * t.k < -PICTURE_PREBUILD_MARGIN || sx > r.width + PICTURE_PREBUILD_MARGIN || sy > r.height + PICTURE_PREBUILD_MARGIN;
+  if (outside === n.artCulled) return;
+  n.artCulled = outside;
+  if (outside) {
+    n.art.setAttribute("display", "none");
+    n.art.setAttribute("data-culled", "");
+  } else {
+    n.art.removeAttribute("display");
+    n.art.removeAttribute("data-culled");
+  }
+}
+
 /** Positions one card's title bar, or puts it back in the card when the card is off screen or not zoomed. */
 function stickTitle(frame: TitleFrame, n: NodeView): void {
   const { ctx, r, focus } = frame;
@@ -734,7 +757,7 @@ function stickTitle(frame: TitleFrame, n: NodeView): void {
  * window's bottom edge. The picture fills whatever is left above the strip, so everything changes continuously.
  */
 export function stickTitles(ctx: Ctx): void {
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   ctx.focusProgress = 0;
   const { focus, ip } = findFocus(ctx, r);
   ctx.focusProgress = focus === null ? 0 : ip;
@@ -745,6 +768,7 @@ export function stickTitles(ctx: Ctx): void {
   const frame: TitleFrame = { ctx, r, focus, ip };
   for (const n of ctx.nodes) {
     if (n !== focus) infoOff(n);
+    cullPicture(ctx, n, r);
     stickTitle(frame, n);
   }
 }
@@ -753,7 +777,7 @@ export function stickTitles(ctx: Ctx): void {
 export function buildNearPictures(ctx: Ctx): void {
   const t = ctx.view;
   const k = t.k;
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   for (const n of ctx.nodes) {
     if (n.built) continue;
     const sx = n.x * k + t.x;

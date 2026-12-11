@@ -9,6 +9,7 @@ import { elementAt } from "./lists.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
 import type { Chip, Ctx, Dock, EdgeView, Exit, NodeView, Rect } from "./types.ts";
+import { cachedRect } from "./rect-cache.ts";
 
 /** The height of a chip. */
 const EH = 24;
@@ -268,7 +269,7 @@ function chipDraw(ctx: Ctx, d: Chip, now: number): void {
   const nh = NODEH * k;
   let nx = n.x * k + t.x;
   let ny = n.y * k + t.y;
-  const r0 = ctx.shell.stage.getBoundingClientRect();
+  const r0 = cachedRect(ctx.shell.stage);
   nx = Math.max(-r0.width - nw, Math.min(2 * r0.width, nx));
   ny = Math.max(-r0.height - nh, Math.min(2 * r0.height, ny));
   const px = d.placedX;
@@ -844,7 +845,7 @@ function placeEdgeChips(frame: LabelFrame): boolean {
   }
   const bandL: { y: number; w: number }[] = [];
   const bandR: { y: number; w: number }[] = [];
-  const hudRc = ctx.shell.hud.getBoundingClientRect();
+  const hudRc = cachedRect(ctx.shell.hud);
   const hudB: HudBox = { top: hudRc.top - r.top, bottom: hudRc.bottom - r.top, right: hudRc.right - r.left };
   let again = false;
   for (const sd of ["left", "right"] as const) {
@@ -967,7 +968,7 @@ export function updateEdgeLabels(ctx: Ctx): void {
     ctx.labelFocus = f;
     ctx.glideAll = true;
   }
-  const stage = ctx.shell.stage.getBoundingClientRect();
+  const stage = cachedRect(ctx.shell.stage);
   const frame: LabelFrame = {
     ctx,
     selected: f,

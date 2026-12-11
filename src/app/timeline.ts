@@ -14,6 +14,7 @@ import { keyOfEdge } from "./pinning.ts";
 import { render, select } from "./selection.ts";
 import type { Ctx, EdgeView, Mode, NodeView } from "./types.ts";
 import { apply, flyTo, KMIN } from "./viewport.ts";
+import { cachedRect } from "./rect-cache.ts";
 
 /** The timeline's left margin, where the years are written. */
 const TLX0 = 190;
@@ -786,7 +787,7 @@ export function setMode(ctx: Ctx, m: Mode): void {
   for (const b of ctx.shell.modeButtons) b.setAttribute("aria-pressed", b.getAttribute("data-m") === m ? "true" : "false");
   const to = m === "time" ? "t" : "d";
   const from = ctx.nodes.map((n): [number, number] => [n.x, n.y]);
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   let t0: number | null = null;
   const ms = prefersReducedMotion() ? 0 : MORPH_MS;
   ctx.morphing = true;
