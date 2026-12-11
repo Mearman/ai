@@ -2,11 +2,11 @@ import { categories } from "../data/categories.ts";
 import { NODEH, NODEW } from "../layout/constants.ts";
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
-import { setVar } from "./cards.ts";
+import { setVar, stickTitles } from "./cards.ts";
 import { setArea } from "./hud.ts";
 import { updateEdgeLabels } from "./labels.ts";
 import { dimCardPin } from "./cardpin.ts";
-import { bindPins, keyOfEdge, setPinMark, syncHash, updatePinButton } from "./pinning.ts";
+import { bindPins, keyOfEdge, setPinnedState, syncHash, updatePinButton } from "./pinning.ts";
 import { tlLines } from "./timeline.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
 import { flyTo, KMAX, KMIN, updateLabels } from "./viewport.ts";
@@ -84,7 +84,7 @@ export function render(ctx: Ctx): void {
       dim = false;
       c.push(states.pinned);
     }
-    setPinMark(n, pinnedNode);
+    setPinnedState(n, pinnedNode);
     if (dim) c.push(states.dim);
     n.el.setAttribute("class", nodeClasses(...c));
     dimCardPin(n, dim);
@@ -108,6 +108,8 @@ export function render(ctx: Ctx): void {
     }
     e.el.setAttribute("class", [graphStyles.edge, ...c].join(" "));
   }
+  /* a card newly pinned or unpinned gets or loses its pin on the title bar at once, wherever the zoom */
+  stickTitles(ctx);
   syncHits(ctx);
   setEnds(ctx, fe);
   updatePinButton(ctx);

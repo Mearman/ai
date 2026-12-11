@@ -20,5 +20,3 @@ export const portrait = style({});
 /** Set on the map's plane while the zoom shows the overview: cards collapse to flat coloured blocks. */
 export const lod0 = style({});
 
-/** Set on the map's plane while the cards carry a pin button on their title bar, which then shows the pinned state. */
-export const cardPinsShown = style({});

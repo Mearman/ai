@@ -1,6 +1,5 @@
 import * as graphStyles from "../styles/graph.css.ts";
-import { NODEW } from "../layout/constants.ts";
-import { CLOSE_UP_ZOOM, LOD_CLOSE_UP, PIN_GLIDE_START_ZOOM } from "./constants.ts";
+import { CLOSE_UP_ZOOM, LOD_CLOSE_UP, PIN_REVEAL_START_ZOOM } from "./constants.ts";
 import { svgElement } from "./dom.ts";
 import { smoothstep } from "./motion.ts";
 import { PIN_OUTLINE, togglePinNode } from "./pinning.ts";
@@ -9,12 +8,11 @@ import type { Ctx, NodeView } from "./types.ts";
 /** The pin button's size on screen, in pixels, whatever the zoom: large enough to hit with a finger. */
 export const CARD_PIN_SCREEN_SIZE = 24;
 
-/** How much larger than the pin marker's own outline the glyph inside the button is drawn. */
+/** How much larger than the pin outline's own size the glyph inside the button is drawn. */
 export const GLYPH_SCALE = 1.5;
 
-/** Where the pin marker sits on a pinned card, measured from the card's top right corner, and its radius, in the card's own units. */
-export const MARK_INSET = 16;
-export const MARK_RADIUS = 9;
+/** The pin button's diameter, in the card's own units, while the card is too small on screen for the full size: the button then scales with the card. */
+export const PIN_RIBBON_DIAMETER = 18;
 
 /** Where a card's pin button sits on its title bar, in the card's own units, and how visible it is. */
 export interface CardPinPlace {
@@ -23,7 +21,7 @@ export interface CardPinPlace {
   readonly opacity: number;
   /** The button's diameter on screen, in pixels. */
   readonly size: number;
-  /** Whether the button takes presses and focus: false while it is still gliding in from the corner. */
+  /** Whether the button takes presses and focus: false while it is too small to press. */
   readonly live: boolean;
 }
 
@@ -32,23 +30,21 @@ export function showsCardPins(ctx: Ctx): boolean {
   return ctx.lod >= LOD_CLOSE_UP;
 }
 
-/** How far a pin has glided from the card's corner to the title bar at zoom `k`, from 0 to 1: the two are the same place and size at the zoom where the bar starts to stick. */
-export function pinGlide(k: number): number {
-  return smoothstep(Math.min(1, Math.max(0, (k - PIN_GLIDE_START_ZOOM) / (CLOSE_UP_ZOOM - PIN_GLIDE_START_ZOOM))));
+/** How far an unpinned card's pin button has faded in at zoom `k`, from 0 to 1. It fades in place and never moves. */
+export function pinReveal(k: number): number {
+  return smoothstep(Math.min(1, Math.max(0, (k - PIN_REVEAL_START_ZOOM) / (CLOSE_UP_ZOOM - PIN_REVEAL_START_ZOOM))));
 }
 
-/** Where a pin is between the card's corner and the title bar's right end (`bar`, in card units), at glide `g`, for zoom `k`. */
-export function glidePlace(k: number, g: number, bar: { readonly x: number; readonly y: number }, pinned: boolean): CardPinPlace {
-  const lerp = (a: number, b: number): number => a + (b - a) * g;
+/** The button's diameter on screen at zoom `k`: it scales with the card until it reaches the full size, which it keeps. */
+export function pinScreenSize(k: number): number {
+  return Math.min(CARD_PIN_SCREEN_SIZE, PIN_RIBBON_DIAMETER * k);
+}
 
-  return {
-    x: lerp(NODEW - MARK_INSET, bar.x),
-    y: lerp(MARK_INSET, bar.y),
-    /* an unpinned card has no marker in the corner, so its button fades in while it glides */
-    opacity: pinned ? 1 : g,
-    size: lerp(2 * MARK_RADIUS * k, CARD_PIN_SCREEN_SIZE),
-    live: g === 1,
-  };
+/** Where a card's pin sits on its title bar: always at the bar's right end (`bar`, in card units), pinned or not, at every zoom. */
+export function ribbonPinPlace(k: number, bar: { readonly x: number; readonly y: number }, pinned: boolean): CardPinPlace {
+  const reveal = pinReveal(k);
+
+  return { x: bar.x, y: bar.y, opacity: pinned ? 1 : reveal, size: pinScreenSize(k), live: reveal === 1 };
 }
 
 /** The accessible name of a card's pin button, which stays the same whichever way it toggles: its pressed state says which. */
