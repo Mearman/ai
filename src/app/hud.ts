@@ -8,6 +8,7 @@ import { matches, render, select } from "./selection.ts";
 import { setMode } from "./timeline.ts";
 import type { Ctx } from "./types.ts";
 import { apply, fit, flyTo, KMIN, leaveFocus } from "./viewport.ts";
+import { cachedRect } from "./rect-cache.ts";
 
 /** The largest zoom an area is brought into view at. */
 const AREA_ZOOM_MAX = 1.1;
@@ -32,7 +33,7 @@ function showArea(ctx: Ctx, k: CategoryKey): void {
     y0 = Math.min(y0, n.y);
     y1 = Math.max(y1, n.y + NODEH);
   }
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   const top = 72;
   const pad = 48;
   const k2 = Math.max(KMIN, Math.min(AREA_ZOOM_MAX, (r.width - 2 * pad) / (x1 - x0), (r.height - top - pad) / (y1 - y0)));

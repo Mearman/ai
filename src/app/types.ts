@@ -61,6 +61,8 @@ export interface NodeView {
   readonly artClip: SVGGElement;
   readonly artBg: SVGRectElement;
   readonly art: SVGGElement;
+  /** Whether the picture is left out of the drawing because the card is well outside the window, which spares the browser laying it out. */
+  artCulled: boolean;
   readonly stripGroup: SVGGElement;
   readonly stripBg: SVGRectElement;
   readonly stripAccent: SVGRectElement;
