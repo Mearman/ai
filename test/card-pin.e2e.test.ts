@@ -250,11 +250,14 @@ describe("the pin button on a card's title bar", () => {
         return (pin.y + pin.height / 2 - cardBox.y) / cardBox.height;
       };
 
-      const heights: number[] = [await heightWithinCard()];
-      for (let notch = 0; notch < WHEEL_LIMIT && (await view(page)).k < COMFORTABLE_ZOOM; notch++) {
+      /* one gentle notch at a time, collecting where the pin is after each, until the zoom reaches the comfortable one or the notches run out */
+      const sample = async (notches: number, found: readonly number[]): Promise<readonly number[]> => {
+        if (notches === 0 || (await view(page)).k >= COMFORTABLE_ZOOM) return found;
         await page.mouse.wheel(0, GLIDE_WHEEL_STEP);
-        heights.push(await heightWithinCard());
-      }
+
+        return sample(notches - 1, [...found, await heightWithinCard()]);
+      };
+      const heights = await sample(WHEEL_LIMIT, [await heightWithinCard()]);
       const steps = heights.slice(1).map((height, i) => Math.abs(height - (heights[i] ?? height)));
       expect(Math.max(...steps)).toBeLessThan(MAX_PIN_STEP);
       expect(heights[0]).toBeLessThan(CORNER_HEIGHT);
