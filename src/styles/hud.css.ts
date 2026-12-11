@@ -304,10 +304,32 @@ export const detailLevel = style({
   marginTop: 2,
 });
 
-export const minimap = style({
+export const minimapHost = style({
   position: "absolute",
   right: 12,
-  bottom: 82,
+  bottom: 12,
+});
+
+export const minimapToggle = style({
+  width: 34,
+  height: 34,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: 0,
+  font: "600 16px system-ui",
+  color: vars.fg,
+  background: vars.card,
+  border: `1px solid ${vars.line}`,
+  borderRadius: 8,
+  cursor: "pointer",
+  selectors: {
+    /* open, it is a small button on the map's top left corner; minimised, it is the icon that stands in for the map */
+    '&[aria-expanded="true"]': { position: "absolute", top: 8, left: 8, width: 22, height: 22, borderRadius: 6, fontSize: 14 },
+  },
+});
+
+export const minimap = style({
   width: 150,
   background: vars.card,
   border: `1px solid ${vars.line}`,

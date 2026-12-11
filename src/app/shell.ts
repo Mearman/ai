@@ -42,7 +42,10 @@ export interface Shell {
   readonly zoomFit: HTMLButtonElement;
   readonly detailLevel: HTMLDivElement;
   readonly labels: HTMLDivElement;
+  /** The corner the minimap lives in: the map itself and the button that minimises it to an icon. */
+  readonly minimapHost: HTMLDivElement;
   readonly minimap: HTMLDivElement;
+  readonly minimapToggle: HTMLButtonElement;
   readonly minimapSvg: SVGSVGElement;
   readonly endChips: HTMLDivElement;
   readonly timelineColumns: HTMLDivElement;
@@ -148,6 +151,10 @@ export function buildShell(root: HTMLElement): Shell {
   const minimap = htmlElement("div", { attributes: { id: "mini", "aria-hidden": "true" } });
   minimap.classList.add(hud.minimap);
   minimap.append(minimapSvg);
+  const minimapToggle = htmlElement("button", { attributes: { id: "minitog", type: "button", "aria-controls": minimap.id, "aria-expanded": "true", "aria-label": "Hide minimap" }, children: ["\u2212"] });
+  minimapToggle.classList.add(hud.minimapToggle);
+  const minimapHost = htmlElement("div", { attributes: { id: "minihost" }, children: [minimap, minimapToggle] });
+  minimapHost.classList.add(hud.minimapHost);
 
   const timelineColumns = htmlElement("div", { attributes: { id: "tlcols" } });
   timelineColumns.classList.add(graph.timelineColumns);
@@ -157,7 +164,7 @@ export function buildShell(root: HTMLElement): Shell {
   announcer.classList.add(hud.visuallyHidden);
   /* The controls come before the graph in the document so keyboard focus reaches them before the cards. What is drawn over the graph
      is either given a z-index or comes after it, since the plane is positioned and so is painted in document order among those. */
-  const stage = htmlElement("div", { attributes: { id: "stage" }, children: [hudElement, zoom, plane, labels, minimap, timelineColumns, endChips, announcer] });
+  const stage = htmlElement("div", { attributes: { id: "stage" }, children: [hudElement, zoom, plane, labels, minimapHost, timelineColumns, endChips, announcer] });
   stage.classList.add(graph.stage);
   const main = htmlElement("main", { children: [stage] });
   main.classList.add(graph.main);
@@ -166,7 +173,7 @@ export function buildShell(root: HTMLElement): Shell {
   return {
     stage, plane, svg, viewport, edges, timeline, timelineAxis, timelineEdges, edgeHits, world, nodes, overlay,
     hud: hudElement, search, modeButtons, themeButtons, pinButton, panelToggle, areaPill, panel, clearArea, legend, pinned, pinnedList, clearPins, key,
-    zoomIn, zoomOut, zoomFit, detailLevel, labels, minimap, minimapSvg, endChips, timelineColumns, announcer,
+    zoomIn, zoomOut, zoomFit, detailLevel, labels, minimapHost, minimap, minimapToggle, minimapSvg, endChips, timelineColumns, announcer,
   };
 }
 

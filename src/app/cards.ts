@@ -9,6 +9,7 @@ import { detailVisible, fillClass, visualRoot } from "../visuals/visuals.css.ts"
 import * as graphStyles from "../styles/graph.css.ts";
 import * as states from "../styles/states.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
+import { MINIMAP_MINIMISE_PROGRESS, syncMinimap } from "./minimap.ts";
 import { CARD_PIN_SCREEN_SIZE, createHeadingPin, followCard, glidePlace, pinGlide, placeCardPin, showsCardPins } from "./cardpin.ts";
 import { smoothstep } from "./motion.ts";
 import { select } from "./selection.ts";
@@ -87,8 +88,6 @@ const FIT_SCALE_MIN = 0.5;
 const INFO_START = 0.6;
 const INFO_SPAN = 0.25;
 
-/** Above this growth progress the minimap is hidden. */
-const MINIMAP_HIDE_PROGRESS = 0.5;
 
 /** How the title bar, the heading, the layout text and the picture each progress over the card's growth. */
 const BAR_DISSOLVE_START = 0.15;
@@ -778,9 +777,7 @@ export function stickTitles(ctx: Ctx): void {
   const { focus, ip } = findFocus(ctx, r);
   ctx.focusProgress = focus === null ? 0 : ip;
   ctx.focusNode = focus;
-  const miniEl = ctx.shell.minimap;
-  miniEl.style.opacity = ctx.focusProgress > MINIMAP_HIDE_PROGRESS ? "0" : "";
-  miniEl.style.pointerEvents = ctx.focusProgress > MINIMAP_HIDE_PROGRESS ? "none" : "";
+  syncMinimap(ctx, ctx.focusProgress > MINIMAP_MINIMISE_PROGRESS);
   const frame: TitleFrame = { ctx, r, focus, ip };
   for (const n of ctx.nodes) {
     if (n !== focus) infoOff(n);

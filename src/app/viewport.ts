@@ -1,3 +1,4 @@
+import { bindMinimapToggle } from "./minimap.ts";
 import { NODEH, NODEW } from "../layout/constants.ts";
 import { detailVisible } from "../visuals/visuals.css.ts";
 import * as states from "../styles/states.css.ts";
@@ -389,6 +390,7 @@ export function bindViewportEvents(ctx: Ctx): void {
     t.y = s.height / 2 - wy * t.k;
     apply(ctx);
   };
+  bindMinimapToggle(ctx);
   minimap.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     minimap.setPointerCapture(e.pointerId);
