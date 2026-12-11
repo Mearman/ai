@@ -216,6 +216,12 @@ export interface Ctx {
   drag: Drag | null;
   pinch: { d: number } | null;
   minimapDragging: boolean;
+  /** What the user chose for the minimap, or null to leave it to the view: it minimises itself while a card fills the window. */
+  minimapChoice: "open" | "closed" | null;
+  /** Whether a card fills the window, as of the last time the minimap was laid out. */
+  minimapFocused: boolean;
+  /** Whether the minimap is minimised to its icon. */
+  minimapCollapsed: boolean;
   readonly chips: Map<string, Chip>;
   chipFrame: number;
   glideAll: boolean;
