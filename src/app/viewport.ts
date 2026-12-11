@@ -9,6 +9,7 @@ import { placeEndChips, selectEdge, select, syncHits, render } from "./selection
 import { updateEdgeLabels } from "./labels.ts";
 import { togglePinEdge, togglePinNode } from "./pinning.ts";
 import type { Ctx, NodeView, ViewTransform } from "./types.ts";
+import { cachedRect } from "./rect-cache.ts";
 
 export const KMIN = 0.1;
 export const KMAX = 14;
@@ -88,7 +89,7 @@ export function updateLabels(ctx: Ctx): void {
  */
 function updateLOD(ctx: Ctx): void {
   const k = ctx.view.k;
-  const rr = ctx.shell.stage.getBoundingClientRect();
+  const rr = cachedRect(ctx.shell.stage);
   const fill = Math.max((NODEH * k) / rr.height, (NODEW * k) / rr.width);
   /* detail: one card fills the view and its explanation is shown */
   const lod = k < OVERVIEW_ZOOM ? LOD_OVERVIEW : fill > DETAIL_FILL ? LOD_DETAIL : k > CLOSE_UP_ZOOM ? LOD_CLOSE_UP : LOD_CARDS;
@@ -126,7 +127,7 @@ export function apply(ctx: Ctx): void {
   placeColumns(ctx);
   stickTitles(ctx);
   updateEdgeLabels(ctx);
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   ctx.minimapViewport.setAttribute("x", String(-t.x / t.k));
   ctx.minimapViewport.setAttribute("y", String(-t.y / t.k));
   ctx.minimapViewport.setAttribute("width", String(r.width / t.k));
@@ -145,7 +146,7 @@ export function zoomAt(ctx: Ctx, px: number, py: number, factor: number): void {
 
 export function fit(ctx: Ctx): void {
   const t = ctx.view;
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   
   const k = Math.min(r.width / ctx.width, (r.height - CONTROLS_INSET) / ctx.height);
   t.k = k;
@@ -156,7 +157,7 @@ export function fit(ctx: Ctx): void {
 
 export function startView(ctx: Ctx): void {
   const t = ctx.view;
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   let k = Math.min(START_ZOOM_MAX, (r.width / ctx.width) * START_ZOOM_WIDTH_FILL);
   k = Math.max(k, START_ZOOM_MIN);
   t.k = k;
@@ -178,7 +179,7 @@ export interface CameraTarget {
  */
 export function flyTo(ctx: Ctx, { x: wx, y: wy, k }: CameraTarget, msIn: number): void {
   const t = ctx.view;
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   const cx = r.width / 2;
   const cy = r.height / 2;
   const w0x = (cx - t.x) / t.k;
@@ -252,7 +253,7 @@ function settle(ctx: Ctx): void {
 
     return;
   }
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   flyTo(ctx, { x: n.x + NODEW / 2, y: n.y + NODEH / 2, k: SETTLE_CARD_FILL / Math.max(NODEH / r.height, NODEW / r.width) }, SETTLE_FLIGHT_MS);
 }
 
@@ -271,7 +272,7 @@ export function bindViewportEvents(ctx: Ctx): void {
     "wheel",
     (e) => {
       e.preventDefault();
-      const r = svg.getBoundingClientRect();
+      const r = cachedRect(svg);
       const d = e.deltaMode === WHEEL_DELTA_LINES ? e.deltaY * WHEEL_LINE_PIXELS : e.deltaY;
       if (d < 0 && ctx.focusProgress > FILLED_PROGRESS) return; /* a card that fills the window has nothing further to zoom into */
       zoomAt(ctx, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey ? WHEEL_ZOOM_PINCH : WHEEL_ZOOM_SCROLL)));
@@ -312,7 +313,7 @@ export function bindViewportEvents(ctx: Ctx): void {
       const [a, b] = Array.from(ctx.pointers.values());
       if (a === undefined || b === undefined) throw new Error("Pinch needs two pointers");
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      const r = svg.getBoundingClientRect();
+      const r = cachedRect(svg);
       zoomAt(ctx, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / ctx.pinch.d);
       settleSoon(ctx);
       ctx.pinch.d = d;
@@ -366,22 +367,22 @@ export function bindViewportEvents(ctx: Ctx): void {
   svg.addEventListener("pointercancel", endPointer);
 
   zoomIn.onclick = () => {
-    const r = stage.getBoundingClientRect();
+    const r = cachedRect(stage);
     zoomAt(ctx, r.width / 2, r.height / 2, ZOOM_BUTTON_STEP);
     settleSoon(ctx);
   };
   zoomOut.onclick = () => {
-    const r = stage.getBoundingClientRect();
+    const r = cachedRect(stage);
     zoomAt(ctx, r.width / 2, r.height / 2, 1 / ZOOM_BUTTON_STEP);
     settleSoon(ctx);
   };
   zoomFit.onclick = () => { fit(ctx); };
 
   const miniMove = (e: PointerEvent): void => {
-    const r = minimapSvg.getBoundingClientRect();
+    const r = cachedRect(minimapSvg);
     const wx = ((e.clientX - r.left) / r.width) * ctx.width;
     const wy = ((e.clientY - r.top) / r.height) * ctx.height;
-    const s = stage.getBoundingClientRect();
+    const s = cachedRect(stage);
     t.x = s.width / 2 - wx * t.k;
     t.y = s.height / 2 - wy * t.k;
     apply(ctx);
@@ -407,7 +408,7 @@ export function bindViewportEvents(ctx: Ctx): void {
 export function leaveFocus(ctx: Ctx): void {
   if (ctx.selected === null && ctx.focusProgress < LEAVE_FOCUS_PROGRESS) return;
   if (ctx.selected !== null) select(ctx, null);
-  const r = ctx.shell.stage.getBoundingClientRect();
+  const r = cachedRect(ctx.shell.stage);
   
   const k = Math.min(r.width / ctx.width, (r.height - CONTROLS_INSET) / ctx.height);
   const ty = CONTROLS_INSET + (r.height - CONTROLS_INSET - ctx.height * k) / 2;
