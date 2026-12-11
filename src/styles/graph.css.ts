@@ -188,7 +188,7 @@ export const nodeStripGroup = style({
 
 /**
  * The pin marker drawn in a pinned card's top corner; it is added to the card only while the card is pinned. It is hidden
- * while the cards carry a pin button on their title bar, which shows the pinned state there.
+ * once the title bar sticks (the zoom above 1), where the card's pin button takes over from the same place and glides to the bar.
  */
 export const nodePin = style({
   pointerEvents: "none",

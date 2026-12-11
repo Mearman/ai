@@ -4,13 +4,9 @@ import * as hudStyles from "../styles/hud.css.ts";
 import { htmlElement, svgElement } from "./dom.ts";
 import { edgeKey, isEmpty, parseFragment, serialiseFragment, toggled } from "./pins.ts";
 import type { KnownIds, Pins } from "./pins.ts";
-import { syncCardPins } from "./cardpin.ts";
+import { CARD_PIN_SCREEN_SIZE, GLYPH_SCALE, MARK_INSET, MARK_RADIUS, syncCardPins } from "./cardpin.ts";
 import { render, select, selectEdge } from "./selection.ts";
 import type { Ctx, EdgeView, NodeView } from "./types.ts";
-
-/** Where the pin marker sits on a pinned card, measured from the card's top right corner. */
-const MARK_INSET = 16;
-const MARK_RADIUS = 9;
 
 /** The outline of the pin drawn inside the marker's disc, centred on the disc. */
 export const PIN_OUTLINE = "M-2.6 -4.5h5.2l-.7 3 1.8 1.7v.8h-3.6v3.4l-.5.9-.5-.9v-3.4h-3.6v-.8l1.8-1.7z";
@@ -58,7 +54,7 @@ export function setPinMark(n: NodeView, pinned: boolean): void {
     const mark = svgElement("g", { transform: `translate(${String(NODEW - MARK_INSET)},${String(MARK_INSET)})` }, n.el);
     mark.setAttribute("class", graphStyles.nodePin);
     svgElement("circle", { r: MARK_RADIUS }, mark).setAttribute("class", graphStyles.nodePinDisc);
-    svgElement("path", { d: PIN_OUTLINE }, mark).setAttribute("class", graphStyles.nodePinGlyph);
+    svgElement("path", { d: PIN_OUTLINE, transform: `scale(${String(GLYPH_SCALE * MARK_RADIUS / (CARD_PIN_SCREEN_SIZE / 2))})` }, mark).setAttribute("class", graphStyles.nodePinGlyph);
     n.pinMark = mark;
   } else if (!pinned && n.pinMark !== undefined) {
     n.pinMark.remove();
