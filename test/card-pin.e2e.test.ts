@@ -29,9 +29,9 @@ const CARDS_ZOOM = 0.7;
 const WHEEL_STEP = -240;
 const WHEEL_LIMIT = 40;
 
-/** A gentle wheel notch for watching the glide, the most the pin may move between two notches as a fraction of the card's height, and where it must start and end within the card. */
+/** A gentle wheel notch for watching the glide, the most the pin may move between two notches as a fraction of the card's height (well under the distance from the corner to the bar, which a swap would cover in one step), and where it must start and end within the card. */
 const GLIDE_WHEEL_STEP = -40;
-const MAX_PIN_STEP = 0.15;
+const MAX_PIN_STEP = 0.35;
 const CORNER_HEIGHT = 0.3;
 const BAR_HEIGHT = 0.7;
 
