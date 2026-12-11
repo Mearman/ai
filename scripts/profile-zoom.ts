@@ -17,8 +17,10 @@ const MICROSECONDS_PER_MS = 1000;
 const TENTHS = 10;
 const DETAIL_ROWS = 22;
 const DURATION_COLUMN_WIDTH = 7;
+const ROOT_NAME_LENGTH = 60;
 
-const traceEvent = z.object({ name: z.string(), ph: z.string(), dur: z.number().optional() });
+const layoutArgs = z.object({ endData: z.object({ layoutRoots: z.array(z.object({ nodeName: z.string() })) }) });
+const traceEvent = z.object({ name: z.string(), ph: z.string(), dur: z.number().optional(), args: z.unknown().optional() });
 const collected = z.object({ value: z.array(traceEvent) });
 const frameDurations = z.array(z.number());
 
@@ -90,6 +92,17 @@ if (args.includes("--detail")) {
   const byName = new Map<string, number>();
   for (const event of events) if (event.ph === "X") byName.set(event.name, (byName.get(event.name) ?? 0) + (event.dur ?? 0));
   for (const [name, dur] of [...byName.entries()].sort((a, b) => b[1] - a[1]).slice(0, DETAIL_ROWS)) console.log(`${String(Math.round(dur / MICROSECONDS_PER_MS)).padStart(DURATION_COLUMN_WIDTH)} ms  ${name}`);
+}
+if (args.includes("--detail")) {
+  const roots = new Map<string, number>();
+  for (const event of events) {
+    if (event.name !== "Layout" || event.ph !== "X") continue;
+    for (const root of layoutArgs.safeParse(event.args).data?.endData.layoutRoots ?? []) {
+      const kind = root.nodeName.replace(/data-id='[^']*'|aria-label='[^']*'/g, "").slice(0, ROOT_NAME_LENGTH);
+      roots.set(kind, (roots.get(kind) ?? 0) + 1);
+    }
+  }
+  for (const [kind, count] of roots) console.log(`${String(count).padStart(DURATION_COLUMN_WIDTH)} layouts rooted at ${kind}`);
 }
 const frames = frameDurations.parse(await page.evaluate(() => Reflect.get(window, "frames")));
 const sorted = [...frames].sort((a, b) => a - b);

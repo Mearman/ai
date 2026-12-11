@@ -55,7 +55,7 @@ const summarise = (shot: RawSnapshot): Capture["light"]["deps"] => ({
 });
 
 /** Reads the cards and edge paths the page currently shows. Runs in the page. */
-const readSnapshot = (): RawSnapshot => {
+export const readSnapshot = (): RawSnapshot => {
   /* Class names are build-specific, so a node is described by its structure and the computed
      style of every element in it, which is what a class name exists to produce. Inline custom
      property names are build-specific too, so only their values are kept. */
