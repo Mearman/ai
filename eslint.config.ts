@@ -3,8 +3,8 @@ import { defineConfig } from "eslint/config";
 
 export default defineConfig(
   {
-    // Recorded output of the original page, written by scripts/capture-*.mjs: never edited by hand.
-    ignores: ["dist/", "test/golden.json", "test/layout-original.json", "test/visuals-original.json"],
+    // Recorded output of the original page, written by scripts/capture-layout.ts: never edited by hand.
+    ignores: ["dist/", "test/layout-original.json"],
   },
   {
     languageOptions: {

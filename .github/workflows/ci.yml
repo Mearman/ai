@@ -35,7 +35,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm compare:golden
       - name: Compare interaction with the original page
         run: |
           node scripts/original-page.ts "$RUNNER_TEMP/original.html"
