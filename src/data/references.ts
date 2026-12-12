@@ -86,7 +86,7 @@ export const references: Readonly<Record<string, Reference>> = {
   },
   "init": {
     "wiki": "Weight initialization",
-    "paper": { "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification", "authors": "He et al.", "year": 2015, "url": "https://arxiv.org/abs/1502.01852" }
+    "paper": { "title": "Understanding the difficulty of training deep feedforward neural networks", "authors": "Glorot & Bengio", "year": 2010, "url": "https://proceedings.mlr.press/v9/glorot10a.html" }
   },
   "norm": {
     "wiki": "Normalization (machine learning)",
@@ -122,7 +122,7 @@ export const references: Readonly<Record<string, Reference>> = {
   },
   "momentum": {
     "wiki": "Stochastic gradient descent",
-    "paper": { "title": "Adam: A Method for Stochastic Optimization", "authors": "Kingma & Ba", "year": 2014, "url": "https://arxiv.org/abs/1412.6980" }
+    "paper": { "title": "Some methods of speeding up the convergence of iteration methods", "authors": "Polyak", "year": 1964, "url": "https://doi.org/10.1016/0041-5553(64)90137-5" }
   },
   "adam": {
     "wiki": "Stochastic gradient descent",
@@ -137,11 +137,11 @@ export const references: Readonly<Record<string, Reference>> = {
   },
   "dotattn": {
     "wiki": "Attention (machine learning)",
-    "paper": { "title": "Attention Is All You Need", "authors": "Vaswani et al.", "year": 2017, "url": "https://arxiv.org/abs/1706.03762" }
+    "paper": { "title": "Effective Approaches to Attention-based Neural Machine Translation", "authors": "Luong et al.", "year": 2015, "url": "https://arxiv.org/abs/1508.04025" }
   },
   "selfattn": {
     "wiki": "Attention (machine learning)",
-    "paper": { "title": "Attention Is All You Need", "authors": "Vaswani et al.", "year": 2017, "url": "https://arxiv.org/abs/1706.03762" }
+    "paper": { "title": "Long Short-Term Memory-Networks for Machine Reading", "authors": "Cheng et al.", "year": 2016, "url": "https://arxiv.org/abs/1601.06733" }
   },
   "causal": {
     "paper": { "title": "Generating Wikipedia by Summarizing Long Sequences", "authors": "Liu et al.", "year": 2018, "url": "https://arxiv.org/abs/1801.10198" }
@@ -284,7 +284,7 @@ export const references: Readonly<Record<string, Reference>> = {
   },
   "reasoning": {
     "wiki": "Reasoning model",
-    "paper": { "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", "authors": "Wei et al.", "year": 2022, "url": "https://arxiv.org/abs/2201.11903" }
+    "paper": { "title": "OpenAI o1 System Card", "authors": "OpenAI", "year": 2024, "url": "https://arxiv.org/abs/2412.16720" }
   },
   "tts": {
     "wiki": "Neural scaling law",
@@ -385,6 +385,14 @@ export const references: Readonly<Record<string, Reference>> = {
     "wiki": "AI safety",
     "paper": { "title": "Red Teaming Language Models with Language Models", "authors": "Perez et al.", "year": 2022, "url": "https://arxiv.org/abs/2202.03286" }
   },
+  "template": {
+    "paper": { "title": "Training language models to follow instructions with human feedback", "authors": "Ouyang et al.", "year": 2022, "url": "https://arxiv.org/abs/2203.02155" }
+  },
+  "gradaccum": { "wiki": "Stochastic gradient descent" },
+  "contbatch": {
+    "paper": { "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models", "authors": "Yu et al.", "year": 2022, "url": "https://www.usenix.org/conference/osdi22/presentation/yu" }
+  },
+  "ctxeng": { "wiki": "Prompt engineering" },
   "linreg": { "wiki": "Linear regression", "simple": "Linear regression" },
   "knn": {
     "wiki": "K-nearest neighbors algorithm",

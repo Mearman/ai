@@ -216,7 +216,7 @@ batch1.bpe = {
 };
 
 batch1.embed = {
-  cap: "A token ID selects one row of a learned table: that row is the token's vector. Training places similar tokens (cat, dog) close together and unrelated ones (car, bus) far away.",
+  cap: "A token ID selects one row of a learned table: that row is the token's vector. Training places similar tokens (cat, dog) close together and unrelated ones (cat, car) far apart.",
   draw: function(){
     const out=[], row=3;
     out.push(R({ x: 6, y: 64, w: 40, h: 24 },{f:"card",s:"ink",sw:1.5,rx:4}), T(26,80,"cat",{fs:11}), T(26,58,"id 3",{fs:9,f:"mut"}));
@@ -252,7 +252,7 @@ batch1.w2v = {
 };
 
 batch1.corpus = {
-  cap: "A pretraining corpus is a mixture of sources; web crawl dominates by volume while code, books, reference and papers are smaller slices. Total size is on the order of trillions of tokens (mix shown is illustrative).",
+  cap: "A pretraining corpus is a mixture of sources; web crawl dominates by volume while code, books, reference and papers are smaller slices. The mix shown is illustrative.",
   draw: function(){
     const out=[], segs=[["web",70,"a"],["code",12,"c"],["books",8,"b"],["wiki",5,"e"],["papers",5,"d"]] as const; let x=20;
     for(let i=0;i<14;i++) out.push(R({ x: 20+i*20.6, y: 22, w: 14, h: 18 },{f:"card",s:"mut",sw:1.2,rx:2,op:1-i*0.04}), L({ x1: 23+i*20.6, y1: 28, x2: 31+i*20.6, y2: 28 },{s:"mut",sw:1.5}), L({ x1: 23+i*20.6, y1: 34, x2: 31+i*20.6, y2: 34 },{s:"mut",sw:1.5}));
