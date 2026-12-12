@@ -7,7 +7,7 @@ import { build } from "vite";
 const TITLE = "Machine learning and neural networks, from first principles: dependency graph";
 
 /** Hosts the built files may name: the sources linked from concept data, and namespace or schema identifiers. */
-const NAMED_HOSTS = new Set(["arxiv.org", "doi.org", "en.wikipedia.org", "simple.wikipedia.org", "www.w3.org", "json-schema.org"]);
+const NAMED_HOSTS = new Set(["arxiv.org", "doi.org", "en.wikipedia.org", "simple.wikipedia.org", "proceedings.mlr.press", "www.usenix.org", "www.w3.org", "json-schema.org"]);
 
 /** The most a full production build of the page may take inside `beforeAll`. */
 const BUILD_TIMEOUT_MS = 120_000;
