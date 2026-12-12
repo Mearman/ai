@@ -279,7 +279,7 @@ batch2.momentum = {
 };
 
 batch2.adam = {
-  cap: "For every weight AdamW stores the weight w, gradient g, momentum m and squared-gradient average v: four copies, so optimizer state dwarfs the model. The step is m / sqrt(v), plus weight decay applied separately.",
+  cap: "For every weight AdamW stores the weight w, its gradient g, a momentum average m and a squared-gradient average v: four numbers per weight, so the two averages double the memory the weights and gradients need. The step is m / sqrt(v), plus weight decay applied separately.",
   draw: function(){
     const out=[], items=[["w","a","weight"],["g","d","grad"],["m","b","momentum"],["v","e","sq. avg"]] as const;
     items.forEach(function(it,i){ const x=22+i*72; out.push(R({ x, y: 24, w: 58, h: 44 },{f:it[1],op:0.8,rx:6}),T(x+29,52,it[0],{fs:20,b:1}),T(x+29,82,it[2],{fs:10,f:"mut"})); });

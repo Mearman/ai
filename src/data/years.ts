@@ -148,9 +148,9 @@ export const years: Readonly<Record<string, Emergence>> = {
     "Rumelhart, Hinton and Williams"
   ],
   "autodiff": [
-    2015,
+    1970,
     0,
-    "Baydin et al., survey; framework autodiff (reverse mode: Linnainmaa 1970)"
+    "Linnainmaa, reverse-mode automatic differentiation (survey: Baydin et al. 2015)"
   ],
   "init": [
     2010,
@@ -270,7 +270,7 @@ export const years: Readonly<Record<string, Emergence>> = {
   "decoder": [
     2018,
     0,
-    "Radford et al., GPT"
+    "Liu et al. and Radford et al., decoder-only transformers (GPT)"
   ],
   "encoder": [
     2018,
@@ -323,9 +323,9 @@ export const years: Readonly<Record<string, Emergence>> = {
     "Dosovitskiy et al."
   ],
   "pretrain": [
-    2020,
+    2015,
     0,
-    "Brown et al., GPT-3 (GPT: 2018, GPT-2: 2019)"
+    "Dai and Le, pretraining a sequence model (GPT: 2018, GPT-3: 2020)"
   ],
   "flops": [
     2020,
@@ -358,9 +358,9 @@ export const years: Readonly<Record<string, Emergence>> = {
     "Bozinovski and Fulgosi"
   ],
   "sft": [
-    2022,
+    2021,
     0,
-    "Ouyang et al., InstructGPT (instruction tuning: Wei et al. 2021)"
+    "Wei et al., FLAN (InstructGPT: 2022)"
   ],
   "peft": [
     2021,

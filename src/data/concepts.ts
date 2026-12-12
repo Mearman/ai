@@ -68,7 +68,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "corpus", "label": "Web-scale text corpora", "area": "D", "prerequisites": ["symbols"],
-    "description": "Very large collections of crawled web pages, books, code and papers, often trillions of tokens. They are the training data from which language models acquire most of their knowledge."
+    "description": "Very large collections of crawled web pages, books, code and papers, far larger than anyone could read. They are the training data from which language models acquire most of their knowledge."
   },
   {
     "id": "curation", "label": "Data curation & mixtures", "area": "D", "prerequisites": ["corpus", "bpe"],
@@ -208,7 +208,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "ffn", "label": "Feed-forward block", "area": "A", "prerequisites": ["mlp", "act"],
-    "description": "A per-token two-layer multilayer perceptron (MLP) in each transformer block. It holds most of the parameters and much of the stored knowledge."
+    "description": "A per-token two-layer multilayer perceptron (MLP) in each transformer block. It holds most of the parameters and, interpretability work suggests, much of the stored factual knowledge."
   },
   {
     "id": "block", "label": "Transformer block", "area": "A", "prerequisites": ["mha", "ffn", "residual", "norm"],
@@ -260,7 +260,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "longctx", "label": "Long-context extension", "area": "A", "prerequisites": ["rope", "flash"],
-    "description": "Techniques that extend a model's usable context to hundreds of thousands of tokens, such as position interpolation, frequency rescaling and staged long-sequence training."
+    "description": "Techniques that extend a model's usable context to far beyond the length it was first trained on, such as position interpolation, frequency rescaling and staged long-sequence training."
   },
   {
     "id": "vit", "label": "Vision transformer", "area": "A", "prerequisites": ["transformer", "cnn"],
@@ -268,7 +268,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "pretrain", "label": "Pretraining (next token)", "area": "T", "prerequisites": ["decoder", "xent", "curation", "selfsup", "mixedprec", "tp", "gradaccum", "lrsched"],
-    "description": "Training a large model on broad unlabeled data with a self-supervised objective; for large language models (LLMs), next-token cross-entropy over trillions of tokens."
+    "description": "Training a large model on broad unlabeled data with a self-supervised objective; for large language models (LLMs), next-token cross-entropy over very large text corpora."
   },
   {
     "id": "flops", "label": "Compute accounting (6ND)", "area": "T", "prerequisites": ["mlp", "gpu"],
@@ -280,7 +280,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "mixedprec", "label": "Mixed precision (bf16/fp8)", "area": "T", "prerequisites": ["numerics", "gpu"],
-    "description": "Computing in low precision while keeping master weights and accumulators in 32-bit precision. It roughly halves memory and raises throughput."
+    "description": "Computing in low precision while keeping master weights and accumulators in 32-bit precision. It cuts the memory and bandwidth that activations need and raises arithmetic throughput."
   },
   {
     "id": "gradaccum", "label": "Gradient accumulation", "area": "T", "prerequisites": ["sgd"],
@@ -388,7 +388,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "kvcache", "label": "Key-value cache", "area": "I", "prerequisites": ["selfattn", "causal"],
-    "description": "Stores every past token's keys and values so each new token needs O(n) attention work instead of recomputation, at a large memory cost."
+    "description": "Stores every past token's keys and values so each new token computes only its own query, key and value and attends over the stored ones, instead of recomputing every earlier token, at a large memory cost."
   },
   {
     "id": "roofline", "label": "Memory-bound decoding", "area": "I", "prerequisites": ["gpu", "kvcache"],
@@ -428,7 +428,7 @@ export const concepts: readonly ConceptRecord[] = [
   },
   {
     "id": "cot", "label": "Chain-of-thought", "area": "X", "prerequisites": ["prompting"],
-    "description": "Prompting a model to write out intermediate steps, which improves multi-step problems because the generated tokens act as working memory."
+    "description": "Prompting a model to write out intermediate steps, which improves multi-step problems. One explanation is that the generated tokens act as working memory."
   },
   {
     "id": "selfcons", "label": "Self-consistency & best-of-n", "area": "X", "prerequisites": ["cot", "sampling"],
