@@ -6,10 +6,5 @@ export const COLOUR_SCHEMES = ["light", "dark"] as const;
 
 export type ColourScheme = (typeof COLOUR_SCHEMES)[number];
 
-/** How the concept graph can be arranged. */
-export const ARRANGEMENTS = ["deps", "time"] as const;
-
-export type Arrangement = (typeof ARRANGEMENTS)[number];
-
 /** Indent of the JSON fixtures the scripts write. */
 export const FIXTURE_INDENT = 1;
