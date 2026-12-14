@@ -343,6 +343,15 @@ export function bindViewportEvents(ctx: Ctx): void {
     ctx.pointers.delete(e.pointerId);
     if (ctx.pointers.size < 2) ctx.pinch = null;
     const drag = ctx.drag;
+    const [remaining] = ctx.pointers.entries();
+    if (remaining !== undefined && ctx.pointers.size === 1 && drag?.moved === true) {
+      /* a pinch ends with one finger still down: it carries on as a pan from where it is now, measured from the camera as the pinch left it, not from the press that began the gesture */
+      const [id, at] = remaining;
+      ctx.drag = { x: at.x, y: at.y, tx: t.x, ty: t.y, moved: true, node: null, edge: null, id };
+      settleSoon(ctx);
+
+      return;
+    }
     if (drag?.id === e.pointerId) {
       if (!drag.moved && e.type === "pointerup") {
         if (drag.node !== null) {
